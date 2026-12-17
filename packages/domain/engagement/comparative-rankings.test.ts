@@ -15,9 +15,9 @@ describe("computeComparativeRankings", () => {
     expect(rankings).toHaveLength(2)
     expect(rankings[0]?.metric).toBe("streak")
     expect(rankings[1]?.metric).toBe("winRate")
-    expect(rankings.every((r) => r.percentile >= 0 && r.percentile <= 100)).toBe(
-      true,
-    )
+    expect(
+      rankings.every((r) => r.percentile >= 0 && r.percentile <= 100)
+    ).toBe(true)
   })
 
   it("treats lower solve times as better", () => {
@@ -33,10 +33,10 @@ describe("computeComparativeRankings", () => {
     }
 
     const fastRank = computeComparativeRankings("crossword", fast).find(
-      (r) => r.metric === "solveTime",
+      (r) => r.metric === "solveTime"
     )
     const slowRank = computeComparativeRankings("crossword", slow).find(
-      (r) => r.metric === "solveTime",
+      (r) => r.metric === "solveTime"
     )
 
     expect(fastRank).toBeDefined()
@@ -46,6 +46,46 @@ describe("computeComparativeRankings", () => {
 
   it("returns empty for unknown games", () => {
     expect(computeComparativeRankings("unknown", {})).toEqual([])
+  })
+
+  it("includes solitaire streak ranking", () => {
+    const rankings = computeComparativeRankings("solitaire", {
+      winRate: 0.5,
+      dailyStreak: { current: 5, longest: 5 },
+    })
+
+    expect(
+      rankings.find((ranking) => ranking.metric === "streak")
+    ).toMatchObject({
+      label: "Your streak is longer than",
+    })
+  })
+
+  it("ranks faster solitaire solve times above slower ones", () => {
+    const fast: StatsSnapshot = {
+      winRate: 0.5,
+      averageTime: 120,
+      lowestMovesOnWin: 120,
+    }
+    const slow: StatsSnapshot = {
+      winRate: 0.5,
+      averageTime: 1200,
+      lowestMovesOnWin: 120,
+    }
+
+    const fastRank = computeComparativeRankings("solitaire", fast).find(
+      (r) => r.metric === "solveTime"
+    )
+    const slowRank = computeComparativeRankings("solitaire", slow).find(
+      (r) => r.metric === "solveTime"
+    )
+
+    expect(fastRank).toMatchObject({
+      metric: "solveTime",
+      label: "Your solve time is faster than",
+    })
+    expect(slowRank).toBeDefined()
+    expect(fastRank!.percentile).toBeGreaterThan(slowRank!.percentile)
   })
 
   it("ranks fewer word-guess tries above more tries", () => {
@@ -93,7 +133,7 @@ describe("computeComparativeRankings", () => {
 
     for (const gameId of ["crossword", "solitaire", "sudoku"]) {
       expect(computeComparativeRankings(gameId, stats, { tries: 2 })).toEqual(
-        computeComparativeRankings(gameId, stats),
+        computeComparativeRankings(gameId, stats)
       )
     }
   })

@@ -23,9 +23,12 @@ function formatUtcDateLabel(date: Date): string {
   return `${y}-${m}-${d}`
 }
 
-function guessRowsToEmoji(guesses: readonly WordGuessGuessEvaluation[]): string[] {
+/** Wordle-style emoji rows (green/yellow/white) with no letters. */
+export function buildWordGuessShareGridLines(
+  guesses: readonly WordGuessGuessEvaluation[]
+): string[] {
   return guesses.map((guess) =>
-    guess.letters.map((letter) => EMOJI_BY_STATE[letter.state]).join(""),
+    guess.letters.map((letter) => EMOJI_BY_STATE[letter.state]).join("")
   )
 }
 
@@ -45,7 +48,7 @@ export function buildWordGuessShareText({
     `Daily · ${formatUtcDateLabel(puzzleDate)}`,
     `${guesses.length}/${maxTries}`,
     "",
-    ...guessRowsToEmoji(guesses),
+    ...buildWordGuessShareGridLines(guesses),
   ]
 
   if (shareUrl) {

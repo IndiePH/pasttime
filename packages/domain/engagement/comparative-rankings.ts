@@ -15,7 +15,7 @@ type MetricSpec = {
   direction: MetricDirection
   getValue: (
     stats: StatsSnapshot,
-    overrides?: CurrentSolveOverrides,
+    overrides?: CurrentSolveOverrides
   ) => number | null | undefined
 }
 
@@ -35,9 +35,7 @@ const GAME_METRICS: Record<string, MetricSpec[]> = {
       label: "Your win rate beats",
       direction: "higher",
       getValue: (stats) =>
-        stats.winRate !== undefined && stats.winRate > 0
-          ? stats.winRate
-          : null,
+        stats.winRate !== undefined && stats.winRate > 0 ? stats.winRate : null,
     },
     {
       metric: "solveTime",
@@ -51,19 +49,35 @@ const GAME_METRICS: Record<string, MetricSpec[]> = {
   ],
   solitaire: [
     {
+      metric: "streak",
+      label: "Your streak is longer than",
+      direction: "higher",
+      getValue: (stats) =>
+        stats.dailyStreak && stats.dailyStreak.current > 0
+          ? stats.dailyStreak.current
+          : null,
+    },
+    {
       metric: "winRate",
       label: "Your win rate beats",
       direction: "higher",
       getValue: (stats) =>
-        stats.winRate !== undefined && stats.winRate > 0
-          ? stats.winRate
-          : null,
+        stats.winRate !== undefined && stats.winRate > 0 ? stats.winRate : null,
     },
     {
       metric: "moves",
       label: "Your best win used fewer moves than",
       direction: "lower",
       getValue: (stats) => stats.lowestMovesOnWin,
+    },
+    {
+      metric: "solveTime",
+      label: "Your solve time is faster than",
+      direction: "lower",
+      getValue: (stats) =>
+        stats.averageTime !== undefined && stats.averageTime !== null
+          ? stats.averageTime
+          : null,
     },
   ],
   "word-guess": [
@@ -81,9 +95,7 @@ const GAME_METRICS: Record<string, MetricSpec[]> = {
       label: "Your win rate beats",
       direction: "higher",
       getValue: (stats) =>
-        stats.winRate !== undefined && stats.winRate > 0
-          ? stats.winRate
-          : null,
+        stats.winRate !== undefined && stats.winRate > 0 ? stats.winRate : null,
     },
     {
       metric: "tries",
@@ -110,9 +122,7 @@ const GAME_METRICS: Record<string, MetricSpec[]> = {
       label: "Your win rate beats",
       direction: "higher",
       getValue: (stats) =>
-        stats.winRate !== undefined && stats.winRate > 0
-          ? stats.winRate
-          : null,
+        stats.winRate !== undefined && stats.winRate > 0 ? stats.winRate : null,
     },
     {
       metric: "solveTime",
@@ -129,7 +139,7 @@ const GAME_METRICS: Record<string, MetricSpec[]> = {
 function percentileForDirection(
   playerValue: number,
   distribution: number[],
-  direction: MetricDirection,
+  direction: MetricDirection
 ): number {
   if (direction === "higher") {
     return computePercentile(playerValue, distribution)
@@ -156,7 +166,7 @@ function percentileForDirection(
 export function computeComparativeRankings(
   gameId: string,
   stats: StatsSnapshot,
-  overrides?: CurrentSolveOverrides,
+  overrides?: CurrentSolveOverrides
 ): ComparativeRanking[] {
   const specs = GAME_METRICS[gameId]
   const distributions = DISTRIBUTION_DATA[gameId]

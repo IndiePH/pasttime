@@ -4,10 +4,10 @@ milestone: v1.1
 milestone_name: Three Games + Engagement
 current_phase: 8
 current_phase_name: Rankings & Share Cards
-status: in_progress
-stopped_at: Daily Klondike and text share cards shipped 2026-11-04; Phase 8 visual share cards remain
-last_updated: "2026-11-04T11:05:00.000Z"
-last_activity: 2026-11-04
+status: complete
+stopped_at: Phase 8 visual share cards and rankings gaps finished 2026-12-17; distribution arrays are bundled static JSON starter values
+last_updated: "2026-12-17T00:00:00.000Z"
+last_activity: 2026-12-17
 progress:
   total_phases: 5
   completed_phases: 4
@@ -39,7 +39,7 @@ See: .planning/PROJECT.md (updated 2026-07-20)
 |------|-------|
 | Phase | 8 — Rankings & Share Cards |
 | Plans | 08-01 complete, 08-02 complete |
-| Status | In progress |
+| Status | Complete |
 | Branch | `phase/8-rankings-share-cards` |
 | Last activity | 2026-07-20 |
 
@@ -63,7 +63,7 @@ See: .planning/PROJECT.md (updated 2026-07-20)
 | 5 — Solitaire Klondike | Complete playable Klondike with draw-1/draw-3 modes | 9 (SOL-01—SOL-09) | ✅ Complete |
 | 6 — Word Guess | Word-guessing game with all modes | 8 (WRD-01—WRD-08) | ✅ Complete |
 | 7 — Streaks, Stats & Crossword Engagement | Per-game streaks, stats pages, crossword wiring | 13 (STK-01—STK-05, STA-01—STA-05, ENH-01—ENH-03) | ✅ Complete |
-| 8 — Rankings & Share Cards | Comparative rankings and share cards | 9 (CMP-01—CMP-04, SHR-01—SHR-05) | 🚧 In progress |
+| 8 — Rankings & Share Cards | Comparative rankings and share cards | 9 (CMP-01—CMP-04, SHR-01—SHR-05) | ✅ Complete |
 
 **Post-roadmap extension:** Sudoku v1 shipped 2026-07-19 with Daily/Random
 Easy/Medium/Hard play, candidates, undo, timer, persistence, stats, and a
@@ -110,10 +110,12 @@ v1.1 requirement IDs in `docs/superpowers/specs/2026-07-18-sudoku-design.md`.
 
 **Last session:** 2026-11-04
 **Current session:** 2026-11-04
-**Stopped at:** Daily Klondike deals, text share cards, and Type Rush solo
-typing shipped. Sudoku daily wins copy difficulty and time. Phase 8 visual
-share cards (Word Guess emoji grid, Crossword mini grid) are still open.
-**Next action:** Finish Phase 8 visual share cards.
+**Stopped at:** Phase 8 finished. Word Guess shows an emoji-square share
+card, Crossword shows a mini filled/empty grid card, post-solve rankings
+refresh after daily completions, and Solitaire ranks streak, moves, and time.
+Distribution arrays are bundled static JSON starter values.
+**Next action:** Collect real player aggregates to replace the starter
+distributions when available.
 
 ---
 

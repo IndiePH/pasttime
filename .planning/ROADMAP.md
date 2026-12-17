@@ -65,7 +65,9 @@
 - [x] **Phase 5: Solitaire Klondike** — Complete playable Klondike with drag-and-drop, foundation moves, win detection (completed 2026-07-02)
 - [x] **Phase 6: Word Guess** — Word-guessing game with visual feedback, daily+endless modes, hard mode (completed 2026-07-02)
 - [x] **Phase 7: Streaks, Stats & Crossword Engagement** — Per-game streaks, stats pages, crossword engagement wiring (completed 2026-07-03)
-- [ ] **Phase 8: Rankings & Share Cards** — Comparative rankings and post-solve sharing for all games
+- [x] **Phase 8: Rankings & Share Cards** — Comparative rankings and post-solve sharing for all games (completed 2026-12-17)
+
+**Phase 8 note:** Word Guess and Crossword share previews are real visual cards (emoji grid and mini filled/empty grid). Distribution arrays are bundled static JSON; they remain starter values until real player aggregates are available.
 
 **Post-roadmap extensions:** Sudoku v1 shipped 2026-07-19 and Type Rush solo
 typing shipped 2026-11-04. They are additive available games documented in
@@ -175,7 +177,7 @@ change the 44 requirement IDs mapped to Phases 4–8.
 **Plans**: TBD
 **UI hint**: yes
 
-Daily Klondike and Sudoku copy a text result as of 2026-11-04 (draw mode or difficulty, moves or time, no puzzle contents). That does not close this phase. SHR-02 and SHR-03 still call for a Word Guess emoji grid and a Crossword mini grid.
+Daily Klondike and Sudoku copy a text result as of 2026-11-04 (draw mode or difficulty, moves or time, no puzzle contents). Word Guess now shows an emoji-square share card and Crossword shows a mini filled/empty grid card; both copy spoiler-free text.
 
 </details>
 
@@ -192,4 +194,4 @@ Daily Klondike and Sudoku copy a text result as of 2026-11-04 (draw mode or diff
 | 5. Solitaire Klondike | v1.1 | 2/2 | Complete    | 2026-07-02 |
 | 6. Word Guess | v1.1 | 3/3 | Complete    | 2026-07-02 |
 | 7. Streaks, Stats & Crossword Engagement | v1.1 | 0/0 | Complete | 2026-07-03 |
-| 8. Rankings & Share Cards | v1.1 | 0/0 | Not started | - |
+| 8. Rankings & Share Cards | v1.1 | 2/2 | Complete | 2026-12-17 |

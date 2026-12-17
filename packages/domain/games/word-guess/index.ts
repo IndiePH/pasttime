@@ -17,10 +17,7 @@ export {
   wordGuessPlayPath,
   wordGuessRoomPath,
 } from "./paths"
-export {
-  isWordGuessValidWord,
-  normalizeWordGuessWord,
-} from "./dictionary"
+export { isWordGuessValidWord, normalizeWordGuessWord } from "./dictionary"
 export { evaluateWordGuessGuess } from "./evaluate-guess"
 export {
   canSubmitWordGuess,
@@ -44,5 +41,5 @@ export type {
   WordGuessSubmitErrorCode,
   WordGuessSubmitGuessResult,
 } from "./types"
-export { buildWordGuessShareText } from "./share"
+export { buildWordGuessShareGridLines, buildWordGuessShareText } from "./share"
 export type { WordGuessShareOptions } from "./share"

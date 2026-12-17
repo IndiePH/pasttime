@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { buildWordGuessShareText } from "./share"
+import { buildWordGuessShareGridLines, buildWordGuessShareText } from "./share"
 import type { WordGuessGuessEvaluation } from "./types"
 
 const sampleGuesses: WordGuessGuessEvaluation[] = [
@@ -44,6 +44,13 @@ describe("buildWordGuessShareText", () => {
     expect(text.split("\n").some((line) => line.startsWith(" "))).toBe(false)
   })
 
+  it("builds emoji rows without letters for visual previews", () => {
+    const lines = buildWordGuessShareGridLines(sampleGuesses)
+
+    expect(lines).toEqual(["⬜🟨⬜🟨🟩", "🟩🟩🟩🟩🟩"])
+    expect(lines.join("")).not.toMatch(/[A-Z]/)
+  })
+
   it("does not include guess words or answer letters as text", () => {
     const text = buildWordGuessShareText({
       guesses: sampleGuesses,
@@ -61,8 +68,6 @@ describe("buildWordGuessShareText", () => {
       shareUrl: "https://pasttime.xyz/games/word-guess",
     })
 
-    expect(text.endsWith("https://pasttime.xyz/games/word-guess")).toBe(
-      true,
-    )
+    expect(text.endsWith("https://pasttime.xyz/games/word-guess")).toBe(true)
   })
 })

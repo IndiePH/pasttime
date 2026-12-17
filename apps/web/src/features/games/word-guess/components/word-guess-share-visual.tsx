@@ -1,33 +1,46 @@
-import type { WordGuessGuessEvaluation } from "@pasttime/domain/games/word-guess"
-import { WordGuessTile } from "@/features/games/word-guess/components/word-guess-tile"
+import {
+  buildWordGuessShareGridLines,
+  type WordGuessGuessEvaluation,
+} from "@pasttime/domain/games/word-guess"
+
+import { GameShareCard } from "@/features/games/components/game-share-card"
 
 interface WordGuessShareVisualProps {
   guesses: readonly WordGuessGuessEvaluation[]
+  maxTries: number
 }
 
 /**
- * Spoiler-free colored tile rows for the post-solve modal (no letters).
+ * Spoiler-free Wordle-style emoji square preview for the post-solve modal.
+ * Shows colors only — no guess words or answer letters.
  */
-export function WordGuessShareVisual({ guesses }: WordGuessShareVisualProps) {
-  if (guesses.length === 0) return null
+export function WordGuessShareVisual({
+  guesses,
+  maxTries,
+}: WordGuessShareVisualProps) {
+  const lines = buildWordGuessShareGridLines(guesses)
+  if (lines.length === 0) return null
 
   return (
-    <div
-      className="flex flex-col items-center gap-0.5"
-      aria-label="Guess pattern summary"
+    <GameShareCard
+      title="Pasttime Word Guess"
+      subtitle={`${guesses.length}/${maxTries}`}
     >
-      {guesses.map((guess, rowIndex) => (
-        <div key={rowIndex} className="flex gap-0.5">
-          {guess.letters.map((letter, columnIndex) => (
-            <WordGuessTile
-              key={columnIndex}
-              letter=""
-              state={letter.state}
-              size="compact"
-            />
-          ))}
-        </div>
-      ))}
-    </div>
+      <div
+        className="flex flex-col items-center gap-0.5 leading-none"
+        role="img"
+        aria-label={`Word guess pattern with ${guesses.length} guesses`}
+      >
+        {lines.map((line, index) => (
+          <p
+            key={index}
+            className="text-base whitespace-nowrap"
+            aria-hidden="true"
+          >
+            {line}
+          </p>
+        ))}
+      </div>
+    </GameShareCard>
   )
 }

@@ -64,18 +64,18 @@ Shared domain package for per-game streak and stats computation. Game-agnostic �
 
 ### Comparative Rankings ("Better than X%")
 
-- [ ] **CMP-01**: After solving a daily puzzle, show "You are better than X% of players" for applicable metrics
-- [ ] **CMP-02**: Stats page shows per-metric comparative ranking (e.g., "Your streak is longer than 80% of players")
-- [ ] **CMP-03**: Pre-computed distribution data bundled as static JSON (no server required)
-- [ ] **CMP-04**: Always shows "You" — no named entries, no ranked list, no 1st/2nd/3rd
+- [x] **CMP-01**: After solving a daily puzzle, show "You are better than X% of players" for applicable metrics
+- [x] **CMP-02**: Stats page shows per-metric comparative ranking (e.g., "Your streak is longer than 80% of players")
+- [x] **CMP-03**: Pre-computed distribution data bundled as static JSON (no server required)
+- [x] **CMP-04**: Always shows "You" — no named entries, no ranked list, no 1st/2nd/3rd
 
 ### Share Cards
 
-- [ ] **SHR-01**: After solving a daily puzzle, player can share a visual result summary
-- [ ] **SHR-02**: Word Guess share card uses colored emoji squares (Wordle-style pattern)
-- [ ] **SHR-03**: Crossword share card shows mini filled/empty grid representation
-- [ ] **SHR-04**: Share card does not reveal puzzle answers
-- [ ] **SHR-05**: Copy-to-clipboard share option
+- [x] **SHR-01**: After solving a daily puzzle, player can share a visual result summary
+- [x] **SHR-02**: Word Guess share card uses colored emoji squares (Wordle-style pattern)
+- [x] **SHR-03**: Crossword share card shows mini filled/empty grid representation
+- [x] **SHR-04**: Share card does not reveal puzzle answers
+- [x] **SHR-05**: Copy-to-clipboard share option
 
 ### Crossword Engagement Hooks
 
@@ -136,15 +136,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | STA-03 | Phase 7 | Complete |
 | STA-04 | Phase 7 | Complete |
 | STA-05 | Phase 7 | Complete |
-| CMP-01 | Phase 8 | Pending |
-| CMP-02 | Phase 8 | Pending |
-| CMP-03 | Phase 8 | Pending |
-| CMP-04 | Phase 8 | Pending |
-| SHR-01 | Phase 8 | Pending |
-| SHR-02 | Phase 8 | Pending |
-| SHR-03 | Phase 8 | Pending |
-| SHR-04 | Phase 8 | Pending |
-| SHR-05 | Phase 8 | Pending |
+| CMP-01 | Phase 8 | Complete |
+| CMP-02 | Phase 8 | Complete |
+| CMP-03 | Phase 8 | Complete |
+| CMP-04 | Phase 8 | Complete |
+| SHR-01 | Phase 8 | Complete |
+| SHR-02 | Phase 8 | Complete |
+| SHR-03 | Phase 8 | Complete |
+| SHR-04 | Phase 8 | Complete |
+| SHR-05 | Phase 8 | Complete |
 | ENH-01 | Phase 7 | Complete |
 | ENH-02 | Phase 7 | Complete |
 | ENH-03 | Phase 7 | Complete |
