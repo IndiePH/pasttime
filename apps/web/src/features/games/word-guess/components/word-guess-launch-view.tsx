@@ -6,6 +6,8 @@ import { useQueryState } from "nuqs"
 import type { GameDefinition } from "@pasttime/domain/games"
 import { generateRoomCode } from "@pasttime/domain/games"
 import {
+  getWordGuessSoloStorageKey,
+  isWordGuessDailyCompleted,
   wordGuessPlayPath,
   wordGuessRoomPath,
   type WordGuessLength,
@@ -15,9 +17,10 @@ import { GameLaunchActions } from "@/features/games/components/game-launch-actio
 import { GamePageShell } from "@/features/games/components/game-page-shell"
 import { GameSessionHeader } from "@/features/games/components/game-session-header"
 import { GameOverviewSection } from "@/features/games/content/game-overview-section"
+import { useDailyCompleted } from "@/features/games/hooks/use-daily-completed"
 import { WordGuessSettingsWidget } from "@/features/games/word-guess/components/word-guess-settings-widget"
 import { wordGuessSearchParams } from "@/features/games/word-guess/search-params"
-import { useWordGuessDailyCompleted } from "@/features/games/word-guess/hooks/use-word-guess-daily-completed"
+import type { StorageAdapter } from "@/infrastructure/storage"
 import { usePlatformRouter } from "@/platform/navigation"
 
 interface WordGuessLaunchViewProps {
@@ -35,7 +38,19 @@ export function WordGuessLaunchView({ game }: WordGuessLaunchViewProps) {
   const wordLength = Number(lettersParam) as WordGuessLength
   const mode = modeParam as WordGuessRoundMode
   const appliedHardMode: boolean = hardModeParam ?? false
-  const isDailyCompleted = useWordGuessDailyCompleted(wordLength)
+  const readDailyCompleted = React.useCallback(
+    (storage: StorageAdapter) =>
+      isWordGuessDailyCompleted(
+        storage.get(getWordGuessSoloStorageKey(wordLength, "daily")),
+        wordLength
+      ),
+    [wordLength]
+  )
+  const isDailyCompleted = useDailyCompleted(
+    "word-guess",
+    String(wordLength),
+    readDailyCompleted
+  )
   const playMode = isDailyCompleted ? "random" : "daily"
 
   function handleCreateRoom() {

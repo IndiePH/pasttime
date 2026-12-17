@@ -4,6 +4,10 @@ import { useDailyCompleted } from "./use-daily-completed"
 import { useStorage } from "@/infrastructure/storage"
 import type { StorageAdapter } from "@pasttime/storage"
 import { getDailySeed } from "@pasttime/domain/daily"
+import {
+  getWordGuessSoloStorageKey,
+  isWordGuessDailyCompleted,
+} from "@pasttime/domain/games/word-guess"
 
 vi.mock("@/infrastructure/storage", () => ({
   useStorage: vi.fn(),
@@ -92,5 +96,55 @@ describe("useDailyCompleted", () => {
       document.dispatchEvent(new Event("visibilitychange"))
     })
     expect(result.current).toBe(true)
+  })
+
+  it("reads a custom storage key and validates stored games without a status field", () => {
+    const stored = {
+      round: {
+        answer: "ABOUT",
+        length: 5,
+        mode: "daily",
+        hardMode: false,
+        maxTries: 6,
+        guesses: [],
+        status: "won",
+      },
+      currentGuess: "",
+    }
+    mockGet.mockReturnValue(stored)
+    const storageKey = getWordGuessSoloStorageKey(5, "daily")
+
+    const { result } = renderHook(() =>
+      useDailyCompleted("word-guess", "5", (storage) =>
+        isWordGuessDailyCompleted(storage.get(storageKey), 5)
+      )
+    )
+
+    expect(result.current).toBe(true)
+    expect(mockGet).toHaveBeenCalledWith(storageKey)
+  })
+
+  it("returns false when a custom reader rejects the stored game", () => {
+    mockGet.mockReturnValue({
+      round: {
+        answer: "ABOUT",
+        length: 5,
+        mode: "daily",
+        hardMode: false,
+        maxTries: 6,
+        guesses: [],
+        status: "won",
+      },
+      currentGuess: "",
+    })
+    const storageKey = getWordGuessSoloStorageKey(6, "daily")
+
+    const { result } = renderHook(() =>
+      useDailyCompleted("word-guess", "6", (storage) =>
+        isWordGuessDailyCompleted(storage.get(storageKey), 6)
+      )
+    )
+
+    expect(result.current).toBe(false)
   })
 })

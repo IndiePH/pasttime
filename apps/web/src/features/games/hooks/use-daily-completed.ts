@@ -2,13 +2,12 @@
 
 import { useSyncExternalStore } from "react"
 import { getDailySeed } from "@pasttime/domain/daily"
-import { useStorage } from "@/infrastructure/storage"
+import { useStorage, type StorageAdapter } from "@/infrastructure/storage"
 
-function getStatus(stored: unknown): string | null {
-  if (!stored || typeof stored !== "object") return null
-  const record = stored as Record<string, unknown>
-  const status = record.status
-  return typeof status === "string" ? status : null
+function isFinishedStatus(stored: unknown): boolean {
+  if (!stored || typeof stored !== "object") return false
+  const status = (stored as Record<string, unknown>).status
+  return status === "won" || status === "lost"
 }
 
 /**
@@ -25,9 +24,17 @@ function subscribe(onStoreChange: () => void): () => void {
   }
 }
 
-export function useDailyCompleted(gameId: string, variant: string): boolean {
+/**
+ * When `readCompleted` is omitted, reads `<gameId>:daily:<variant>:<seed>`
+ * and checks for a top-level won/lost `status`. Games with a different key
+ * or stored shape can pass their own reader.
+ */
+export function useDailyCompleted(
+  gameId: string,
+  variant: string,
+  readCompleted?: (storage: StorageAdapter) => boolean
+): boolean {
   const storage = useStorage()
-
   const key = `${gameId}:daily:${variant}:${getDailySeed(new Date())}`
 
   // Default to false during SSR/first render to avoid hydration mismatch;
@@ -35,10 +42,10 @@ export function useDailyCompleted(gameId: string, variant: string): boolean {
   // client render in sync, then re-reads from storage after hydration.
   const completed = useSyncExternalStore(
     subscribe,
-    () => {
-      const status = getStatus(storage.get(key))
-      return status === "won" || status === "lost"
-    },
+    () =>
+      readCompleted
+        ? readCompleted(storage)
+        : isFinishedStatus(storage.get(key)),
     () => false
   )
 
