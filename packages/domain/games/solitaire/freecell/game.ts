@@ -263,8 +263,7 @@ export function applyFreeCellMove(
   if (movedCard) {
     if (from.pile === "foundation") {
       excludeCardFromAutoStack(next, movedCard.id)
-    }
-    if (to.pile === "foundation") {
+    } else if (to.pile === "foundation") {
       clearAutoStackExclusion(next, movedCard.id)
     }
   }
@@ -282,10 +281,10 @@ export function canApplyFreeCellMove(
   return applyFreeCellMove(state, move).ok
 }
 
-export function getFreeCellAutoFoundationMove(
+function getAutoFoundationMove(
   state: FreeCellState,
   from: FreeCellPileRef,
-  options: { skipAutoStackExcluded?: boolean } = {}
+  skipExcluded: boolean
 ): FreeCellMove | null {
   if (state.status === "won" || from.pile === "foundation") {
     return null
@@ -296,10 +295,7 @@ export function getFreeCellAutoFoundationMove(
     return null
   }
 
-  if (
-    options.skipAutoStackExcluded &&
-    getAutoStackExcludedCardIds(state).includes(card.id)
-  ) {
+  if (skipExcluded && getAutoStackExcludedCardIds(state).includes(card.id)) {
     return null
   }
 
@@ -311,6 +307,13 @@ export function getFreeCellAutoFoundationMove(
   }
 
   return { type: "auto-foundation", from }
+}
+
+export function getFreeCellAutoFoundationMove(
+  state: FreeCellState,
+  from: FreeCellPileRef
+): FreeCellMove | null {
+  return getAutoFoundationMove(state, from, false)
 }
 
 /** Move every playable free-cell or tableau top card to a foundation. */
@@ -329,9 +332,7 @@ export function applyFreeCellAutoStack(state: FreeCellState): FreeCellState {
         pile: "freecell",
         index: index as FreeCellFreeCellIndex,
       }
-      move = getFreeCellAutoFoundationMove(current, from, {
-        skipAutoStackExcluded: true,
-      })
+      move = getAutoFoundationMove(current, from, true)
       if (move) {
         break
       }
@@ -343,9 +344,7 @@ export function applyFreeCellAutoStack(state: FreeCellState): FreeCellState {
           pile: "tableau",
           index: index as FreeCellTableauIndex,
         }
-        move = getFreeCellAutoFoundationMove(current, from, {
-          skipAutoStackExcluded: true,
-        })
+        move = getAutoFoundationMove(current, from, true)
         if (move) {
           break
         }

@@ -67,13 +67,12 @@ function isFoundationPile(value: unknown): value is FreeCellCard[] {
     return false
   }
 
-  if (value.length === 0) {
-    return true
-  }
-
-  const suit = value[0]?.suit
-  return value.every(
-    (card, index) => card.suit === suit && card.rank === index + 1
+  const first = value[0]
+  return (
+    !first ||
+    value.every(
+      (card, index) => card.suit === first.suit && card.rank === index + 1
+    )
   )
 }
 
@@ -126,12 +125,11 @@ function isFreeCellState(value: unknown): value is FreeCellState {
   ) {
     return false
   }
+  const excludedIds = record.autoStackExcludedCardIds
   if (
-    record.autoStackExcludedCardIds !== undefined &&
-    !(
-      Array.isArray(record.autoStackExcludedCardIds) &&
-      record.autoStackExcludedCardIds.every((id) => typeof id === "string")
-    )
+    excludedIds !== undefined &&
+    (!Array.isArray(excludedIds) ||
+      !excludedIds.every((id) => typeof id === "string"))
   ) {
     return false
   }
@@ -163,23 +161,20 @@ function isFreeCellState(value: unknown): value is FreeCellState {
 
   const foundationSuits = new Set<string>()
   for (const pile of foundationPiles) {
-    const suit = pile[0]?.suit
-    if (!suit) {
+    const first = pile[0]
+    if (!first) {
       continue
     }
-    if (foundationSuits.has(suit)) {
+    if (foundationSuits.has(first.suit)) {
       return false
     }
-    foundationSuits.add(suit)
+    foundationSuits.add(first.suit)
   }
 
   const allFoundationsComplete = foundationPiles.every(
     (pile) => pile.length === 13
   )
-  if (record.status === "won" && !allFoundationsComplete) {
-    return false
-  }
-  if (record.status === "playing" && allFoundationsComplete) {
+  if ((record.status === "won") !== allFoundationsComplete) {
     return false
   }
 

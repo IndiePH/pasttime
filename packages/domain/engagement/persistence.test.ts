@@ -16,7 +16,7 @@ function completion(overrides: Partial<DailyCompletion> = {}): DailyCompletion {
 
 describe("addCompletion", () => {
   it("keeps different variants on the same date", () => {
-    const freecell = completion({ variant: "freecell", timestamp: 1 })
+    const freecell = completion({ timestamp: 1 })
     const klondike = completion({ variant: "klondike-draw1", timestamp: 2 })
 
     expect(addCompletion([freecell], klondike)).toEqual([freecell, klondike])

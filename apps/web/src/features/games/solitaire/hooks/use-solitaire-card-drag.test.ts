@@ -7,19 +7,13 @@ type PileRef = { pile: "tableau"; index: number }
 
 function pointerEvent(
   type: string,
-  init: {
-    pointerId?: number
-    clientX?: number
-    clientY?: number
-    button?: number
-  } = {}
+  init: { pointerId?: number; clientX?: number; clientY?: number } = {}
 ) {
   const event = new Event(type, { bubbles: true, cancelable: true })
   Object.assign(event, {
     pointerId: 1,
     clientX: 0,
     clientY: 0,
-    button: 0,
     ...init,
   })
   return event
@@ -33,10 +27,7 @@ const draggedCard = {
 }
 
 function renderDrag() {
-  const moveCards = vi.fn(() => false)
-  const clearSelection = vi.fn()
-  const selectFrom = vi.fn()
-  const hook = renderHook(() =>
+  return renderHook(() =>
     useSolitaireCardDrag<{ tableau: string[][] }, PileRef>({
       enabled: true,
       state: { tableau: [["card"]] },
@@ -44,12 +35,11 @@ function renderDrag() {
       getPileCards: () => [draggedCard],
       parseDropTarget: () => null,
       isSourceHidden: () => false,
-      selectFrom,
-      moveCards,
-      clearSelection,
+      selectFrom: vi.fn(),
+      moveCards: vi.fn(() => false),
+      clearSelection: vi.fn(),
     })
   )
-  return { ...hook, moveCards, clearSelection, selectFrom }
 }
 
 function startDrag(result: ReturnType<typeof renderDrag>["result"]) {
