@@ -101,7 +101,7 @@ export function KlondikeBoard({
     consumeSuppressedClick,
     isDragSourceHidden,
   } = useKlondikeDrag({
-    enabled: dragEnabled && !isAutoCompleting,
+    enabled: dragEnabled && state.status === "playing" && !isAutoCompleting,
     state,
     selectFrom,
     moveCards,
@@ -128,7 +128,8 @@ export function KlondikeBoard({
         ref={setBoardRoot}
         className={cn(
           "klondike-board",
-          isAutoCompleting && "pointer-events-none select-none"
+          (state.status === "won" || isAutoCompleting) &&
+            "pointer-events-none select-none"
         )}
         style={
           {
@@ -266,12 +267,15 @@ export function KlondikeBoard({
                         card={top}
                         variant={cardVariant}
                         backVariant={backVariant}
-                        onClick={() =>
+                        onClick={() => {
+                          if (consumeSuppressedClick()) {
+                            return
+                          }
                           handleFoundationClick({
                             pile: "foundation",
                             index: foundationIndex,
                           })
-                        }
+                        }}
                         ariaLabel={`Foundation pile ${index + 1}`}
                       />
                     ) : (
@@ -376,14 +380,15 @@ export function KlondikeBoard({
                               }
                               handleTableauCardClick(tableauIndex, cardIndex)
                             }}
-                            onDoubleClick={() => {
-                              if (card.faceUp) {
-                                autoFoundation({
-                                  pile: "tableau",
-                                  index: tableauIndex,
-                                })
-                              }
-                            }}
+                            onDoubleClick={
+                              isTopCard && card.faceUp
+                                ? () =>
+                                    autoFoundation({
+                                      pile: "tableau",
+                                      index: tableauIndex,
+                                    })
+                                : undefined
+                            }
                             ariaLabel={`Tableau card ${card.suit} ${card.rank}`}
                             {...(card.faceUp
                               ? getDragSourceProps(tableauFrom, cardCount)
