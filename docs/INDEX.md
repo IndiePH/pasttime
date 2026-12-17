@@ -199,16 +199,17 @@ for what a game *is*.
 |------|---------|
 | `daily/index.ts` / `daily/seed.ts` | Daily challenge + seeding |
 
-**Game: solitaire (Klondike)** ✅
+**Game: solitaire (Klondike + FreeCell)** ✅
 | Path | Purpose |
 |------|---------|
 | `games/solitaire/index.ts` | Barrel |
 | `games/solitaire/modes.ts` | Klondike/Pyramid/TriPeaks/FreeCell… mode defs |
 | `games/solitaire/paths.ts` | Route paths. Play path takes layout mode and `daily` or `random`. |
 | `games/solitaire/round.ts` | Daily and random round values |
-| `games/solitaire/share.ts` | Klondike daily share text. No card identities. |
+| `games/solitaire/card.ts` | Shared solitaire card type and color helpers |
+| `games/solitaire/deck.ts` | Shared deck creation and seeded shuffle |
+| `games/solitaire/share.ts` | Klondike and FreeCell daily share text. No card identities. |
 | `games/solitaire/klondike/types.ts` | Game types |
-| `games/solitaire/klondike/deck.ts` | Deck creation/shuffle |
 | `games/solitaire/klondike/deal.ts` | Deal layout |
 | `games/solitaire/klondike/daily.ts` | UTC daily seed and storage keys for Draw 1 and Draw 3 |
 | `games/solitaire/klondike/card-utils.ts` | Card helpers |
@@ -216,6 +217,13 @@ for what a game *is*.
 | `games/solitaire/klondike/game.ts` | Game engine |
 | `games/solitaire/klondike/game.test.ts` | Engine tests |
 | `games/solitaire/klondike/index.ts` | Barrel |
+| `games/solitaire/freecell/types.ts` | FreeCell state, pile, and move types |
+| `games/solitaire/freecell/deal.ts` | Face-up eight-column deal |
+| `games/solitaire/freecell/rules.ts` | Move legality and sequence capacity |
+| `games/solitaire/freecell/game.ts` | Game engine, auto-stack, and auto-complete |
+| `games/solitaire/freecell/daily.ts` | UTC daily seed and storage keys for FreeCell |
+| `games/solitaire/freecell/*.test.ts` | Engine, rules, and daily tests |
+| `games/solitaire/freecell/index.ts` | Barrel |
 
 **Game: word-guess** ✅
 | Path | Purpose |
@@ -323,7 +331,7 @@ UI module registered in `apps/web/src/features/games/module-registry.ts`
 
 | Game | Status | Domain | Web UI | Web registry keys |
 |------|--------|--------|--------|-------------------|
-| **Solitaire (Klondike)** | ✅ | `games/solitaire/klondike/*` | `features/games/solitaire/` | `LaunchView`, `PlayView`, `SettingsWidget`, `playLayout: board` |
+| **Solitaire (Klondike + FreeCell)** | ✅ | `games/solitaire/{klondike,freecell}/*` | `features/games/solitaire/` | `LaunchView`, `PlayView`, `SettingsWidget`, `playLayout: board` |
 | **Word Guess** | ✅ | `games/word-guess/*` | `features/games/word-guess/` | `LaunchView`, `PlayView`, `SettingsWidget`, `HowToPlayContent` |
 | **Crossword** | ✅ | `games/crossword/*` | `features/games/crossword/` | `LaunchView`, `PlayView`, `SettingsWidget`, `HowToPlayContent`, `playLayout: board` |
 | **Sudoku** | ✅ | `games/sudoku/*` | `features/games/sudoku/` | `LaunchView`, `PlayView`, `StatsView`, `SettingsWidget`, `HowToPlayContent`, `playLayout: board` |
@@ -338,8 +346,8 @@ UI module registered in `apps/web/src/features/games/module-registry.ts`
 | Tile Words | 🚧 | — | — | catalog only |
 
 **Solitaire web UI** (`features/games/solitaire/`)
-- `components/`: `klondike-board`, `klondike-drag-overlay`, `klondike-fly-overlay`, `klondike-play-card`, `playing-card`, `solitaire-launch-actions`, `solitaire-launch-view`, `solitaire-mode-picker`, `solitaire-play-settings-widget`, `solitaire-play-view`, `solitaire-settings-widget`, `index`
-- `hooks/`: `use-klondike-drag`, `use-klondike-foundation-fly`, `use-klondike-game`, `use-solitaire-play-preferences`
+- `components/`: `freecell-board`, `freecell-play-card`, `klondike-board`, `klondike-fly-overlay`, `klondike-play-card`, `playing-card`, `solitaire-drag-overlay`, `solitaire-launch-actions`, `solitaire-launch-view`, `solitaire-mode-picker`, `solitaire-play-settings-widget`, `solitaire-play-view`, `solitaire-settings-widget`, `index`
+- `hooks/`: `use-freecell-drag`, `use-freecell-game`, `use-klondike-drag`, `use-klondike-foundation-fly`, `use-klondike-game`, `use-solitaire-card-drag`, `use-solitaire-play-preferences`
 - `context/solitaire-play-preferences-context.tsx`
 - `lib/`: `klondike-foundation-fly`, `klondike-pile-geometry`
 - `search-params.ts`, `solitaire-play-preferences.ts`

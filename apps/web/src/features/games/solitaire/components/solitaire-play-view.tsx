@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { PlatformLink } from "@/platform/navigation"
 import { useQueryState } from "nuqs"
 
@@ -13,6 +14,7 @@ import {
 } from "@/components/ui/card"
 import type { GameDefinition } from "@pasttime/domain/games"
 import {
+  buildFreeCellShareText,
   buildKlondikeShareText,
   formatSolitaireModeLabel,
   parseSolitaireMode,
@@ -38,7 +40,9 @@ import {
 import { useDailyPostSolveDialog } from "@/features/games/hooks/use-daily-post-solve-dialog"
 import { usePostSolveRankings } from "@/features/games/hooks/use-post-solve-rankings"
 import { SolitairePlayPreferencesProvider } from "@/features/games/solitaire/context/solitaire-play-preferences-context"
+import { FreeCellPlayCard } from "@/features/games/solitaire/components/freecell-play-card"
 import { KlondikePlayCard } from "@/features/games/solitaire/components/klondike-play-card"
+import { useFreeCellGame } from "@/features/games/solitaire/hooks/use-freecell-game"
 import { useKlondikeGame } from "@/features/games/solitaire/hooks/use-klondike-game"
 import { solitaireSearchParams } from "@/features/games/solitaire/search-params"
 
@@ -51,35 +55,38 @@ function roundLabel(round: SolitaireRoundMode): string {
   return round === "daily" ? "Daily Puzzle" : "Random Puzzle"
 }
 
-function KlondikePlayInner({
-  game,
-  mode,
-  round,
-}: {
+interface SolitaireRoundViewProps {
   game: GameDefinition
   mode: SolitaireMode
   round: SolitaireRoundMode
-}) {
-  const drawCount: 1 | 3 = mode === "klondike-draw3" ? 3 : 1
-  const klondike = useKlondikeGame(drawCount, round)
+  loadStatus: "loading" | "ready"
+  status: "playing" | "won"
+  moves: number
+  elapsedLabel: string
+  shareText: string | null
+  onNewGame: () => void
+  children: ReactNode
+}
+
+function SolitaireRoundView({
+  game,
+  mode,
+  round,
+  loadStatus,
+  status,
+  moves,
+  elapsedLabel,
+  shareText,
+  onNewGame,
+  children,
+}: SolitaireRoundViewProps) {
   const isDailyWin =
-    klondike.loadStatus === "ready" &&
-    round === "daily" &&
-    klondike.state.status === "won"
+    loadStatus === "ready" && round === "daily" && status === "won"
   const { open: resultsOpen, setOpen: setResultsOpen } =
     useDailyPostSolveDialog(isDailyWin)
   const rankings = usePostSolveRankings("solitaire", resultsOpen)
-  const elapsedLabel = formatPlayElapsed(klondike.state.elapsedMs)
-  const shareText = isDailyWin
-    ? buildKlondikeShareText({
-        drawCount,
-        moves: klondike.state.moves,
-        elapsedLabel,
-        shareUrl: buildGameShareUrl("solitaire"),
-      })
-    : null
 
-  if (klondike.loadStatus === "loading") {
+  if (loadStatus === "loading") {
     return <GameBoardLoading label="Dealing cards…" />
   }
 
@@ -96,7 +103,7 @@ function KlondikePlayInner({
               type="button"
               variant="outline"
               className="w-full"
-              onClick={klondike.newGame}
+              onClick={onNewGame}
             >
               New Game
             </Button>
@@ -109,12 +116,12 @@ function KlondikePlayInner({
         </GamePlayFooterActions>
       }
     >
-      <KlondikePlayCard session={klondike} />
+      {children}
       <GamePostSolveDialog
         open={resultsOpen}
         onOpenChange={setResultsOpen}
         title="Nice work!"
-        description={`${klondike.state.moves} moves · ${elapsedLabel}`}
+        description={`${moves} moves · ${elapsedLabel}`}
         footer={
           <GamePostSolveActionStack>
             {shareText ? (
@@ -140,6 +147,86 @@ function KlondikePlayInner({
   )
 }
 
+function KlondikePlayInner({
+  game,
+  mode,
+  round,
+}: {
+  game: GameDefinition
+  mode: SolitaireMode
+  round: SolitaireRoundMode
+}) {
+  const drawCount: 1 | 3 = mode === "klondike-draw3" ? 3 : 1
+  const klondike = useKlondikeGame(drawCount, round)
+  const elapsedLabel = formatPlayElapsed(klondike.state.elapsedMs)
+  const isDailyWin =
+    klondike.loadStatus === "ready" &&
+    round === "daily" &&
+    klondike.state.status === "won"
+  const shareText = isDailyWin
+    ? buildKlondikeShareText({
+        drawCount,
+        moves: klondike.state.moves,
+        elapsedLabel,
+        shareUrl: buildGameShareUrl("solitaire"),
+      })
+    : null
+
+  return (
+    <SolitaireRoundView
+      game={game}
+      mode={mode}
+      round={round}
+      loadStatus={klondike.loadStatus}
+      status={klondike.state.status}
+      moves={klondike.state.moves}
+      elapsedLabel={elapsedLabel}
+      shareText={shareText}
+      onNewGame={klondike.newGame}
+    >
+      <KlondikePlayCard session={klondike} />
+    </SolitaireRoundView>
+  )
+}
+
+function FreeCellPlayInner({
+  game,
+  round,
+}: {
+  game: GameDefinition
+  round: SolitaireRoundMode
+}) {
+  const freecell = useFreeCellGame(round)
+  const elapsedLabel = formatPlayElapsed(freecell.state.elapsedMs)
+  const isDailyWin =
+    freecell.loadStatus === "ready" &&
+    round === "daily" &&
+    freecell.state.status === "won"
+  const shareText = isDailyWin
+    ? buildFreeCellShareText({
+        moves: freecell.state.moves,
+        elapsedLabel,
+        shareUrl: buildGameShareUrl("solitaire"),
+      })
+    : null
+
+  return (
+    <SolitaireRoundView
+      game={game}
+      mode="freecell"
+      round={round}
+      loadStatus={freecell.loadStatus}
+      status={freecell.state.status}
+      moves={freecell.state.moves}
+      elapsedLabel={elapsedLabel}
+      shareText={shareText}
+      onNewGame={freecell.newGame}
+    >
+      <FreeCellPlayCard session={freecell} />
+    </SolitaireRoundView>
+  )
+}
+
 function KlondikePlaySection({
   game,
   mode,
@@ -156,21 +243,43 @@ function KlondikePlaySection({
   )
 }
 
+function FreeCellPlaySection({
+  game,
+  round,
+}: {
+  game: GameDefinition
+  round: SolitaireRoundMode
+}) {
+  return (
+    <SolitairePlayPreferencesProvider>
+      <FreeCellPlayInner game={game} round={round} />
+    </SolitairePlayPreferencesProvider>
+  )
+}
+
 export function SolitairePlayView({ game, modeLabel }: SolitairePlayViewProps) {
   const [modeParam] = useQueryState("mode", solitaireSearchParams.mode)
   const [roundParam] = useQueryState("round", solitaireSearchParams.round)
   const mode = parseSolitaireMode(modeParam)
   const round = roundParam
   const { tagline } = SOLITAIRE_MODE_INFO[mode]
-  const isBoardLayout = mode === "klondike-draw1" || mode === "klondike-draw3"
+  const isKlondike = mode === "klondike-draw1" || mode === "klondike-draw3"
+  const isFreeCell = mode === "freecell"
+  const isBoardLayout = isKlondike || isFreeCell
 
   return (
     <GamePlayShell layout={isBoardLayout ? "board" : "default"}>
-      {isBoardLayout ? (
+      {isKlondike ? (
         <KlondikePlaySection
           key={`${mode}:${round}`}
           game={game}
           mode={mode}
+          round={round}
+        />
+      ) : isFreeCell ? (
+        <FreeCellPlaySection
+          key={`${mode}:${round}`}
+          game={game}
           round={round}
         />
       ) : (

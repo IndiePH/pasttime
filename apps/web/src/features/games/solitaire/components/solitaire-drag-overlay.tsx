@@ -3,16 +3,26 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 
-import { useTheme } from "@/components/theme-provider"
-import { useSolitairePlayPreferencesContext } from "@/features/games/solitaire/context/solitaire-play-preferences-context"
-import type { KlondikeDragSession } from "@/features/games/solitaire/hooks/use-klondike-drag"
-import { PlayingCard } from "@/features/games/solitaire/components/playing-card"
+import type { SolitaireCard } from "@pasttime/domain/games/solitaire"
 
-interface KlondikeDragOverlayProps {
-  session: KlondikeDragSession | null
+import { useTheme } from "@/components/theme-provider"
+import { PlayingCard } from "@/features/games/solitaire/components/playing-card"
+import { useSolitairePlayPreferencesContext } from "@/features/games/solitaire/context/solitaire-play-preferences-context"
+
+interface SolitaireDragVisualSession {
+  cards: readonly SolitaireCard[]
+  x: number
+  y: number
+  cardWidthPx: number
+  cardHeightPx: number
+  stackStepPx: number
 }
 
-export function KlondikeDragOverlay({ session }: KlondikeDragOverlayProps) {
+interface SolitaireDragOverlayProps {
+  session: SolitaireDragVisualSession | null
+}
+
+export function SolitaireDragOverlay({ session }: SolitaireDragOverlayProps) {
   const { resolvedTheme } = useTheme()
   const { cardVariant } = useSolitairePlayPreferencesContext()
   const backVariant = resolvedTheme === "dark" ? "light" : "dark"

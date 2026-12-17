@@ -1,8 +1,12 @@
-import { createKlondikeDeck, shuffleKlondikeDeck } from "./deck"
+import { createSolitaireDeck, shuffleSolitaireDeck } from "../deck"
+
 import type { KlondikeState } from "./types"
 
-export function dealKlondikeState(seed: number | null, drawCount: 1 | 3 = 1): KlondikeState {
-  const shuffled = shuffleKlondikeDeck(createKlondikeDeck(), seed)
+export function dealKlondikeState(
+  seed: number | null,
+  drawCount: 1 | 3 = 1
+): KlondikeState {
+  const shuffled = shuffleSolitaireDeck(createSolitaireDeck(), seed)
   const tableau: KlondikeState["tableau"] = [[], [], [], [], [], [], []]
   let cursor = 0
 

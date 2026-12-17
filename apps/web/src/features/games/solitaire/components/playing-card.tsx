@@ -9,14 +9,14 @@ import {
   type PlayingCardBackVariant,
   type PlayingCardVariant,
 } from "@pasttime/domain/games"
-import type { KlondikeCard } from "@pasttime/domain/games/solitaire"
+import type { SolitaireCard } from "@pasttime/domain/games/solitaire"
 
 import { cn } from "@/lib/utils"
 
 const DOUBLE_CLICK_MS = 300
 
 interface PlayingCardProps {
-  card?: KlondikeCard | null
+  card?: SolitaireCard | null
   variant?: PlayingCardVariant
   backVariant?: PlayingCardBackVariant
   selected?: boolean

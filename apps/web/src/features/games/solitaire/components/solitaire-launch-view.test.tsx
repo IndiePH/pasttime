@@ -103,4 +103,29 @@ describe("SolitaireLaunchView daily contract", () => {
     )
     expect(screen.queryByRole("link", { name: "Play Daily Puzzle" })).toBeNull()
   })
+
+  it("uses the FreeCell daily key and swaps to random after a win", () => {
+    query.mode = "freecell"
+    const first = render(<SolitaireLaunchView game={game} />)
+
+    const daily = screen.getByRole("link", { name: "Play Daily Puzzle" })
+    expect(daily).toHaveAttribute(
+      "href",
+      "/games/solitaire/play?mode=freecell&round=daily"
+    )
+    first.unmount()
+
+    storageMap.set(`solitaire:daily:freecell:${getDailySeed(new Date())}`, {
+      status: "won",
+    })
+
+    render(<SolitaireLaunchView game={game} />)
+
+    const random = screen.getByRole("link", { name: "Play Puzzle" })
+    expect(random).toHaveAttribute(
+      "href",
+      "/games/solitaire/play?mode=freecell&round=random"
+    )
+    expect(screen.queryByRole("link", { name: "Play Daily Puzzle" })).toBeNull()
+  })
 })

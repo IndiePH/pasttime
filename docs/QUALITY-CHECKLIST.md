@@ -60,7 +60,7 @@ npm run ci
 ### Known fixes (track until done)
 
 - [x] **Crossword:** `available` in registry + module + play UI now implemented
-- [x] **Solitaire:** Klondike Draw 1/3 are fully playable; non-Klondike modes are explicitly labeled coming soon
+- [x] **Solitaire:** Klondike Draw 1/3 and FreeCell are fully playable; Pyramid and TriPeaks are explicitly labeled coming soon
 - [x] **Sudoku:** domain, launch/play UI, settings, How to Play, stats, and registry wiring implemented
 - [x] Hub filter `?status=available` only lists games that pass checks above
 

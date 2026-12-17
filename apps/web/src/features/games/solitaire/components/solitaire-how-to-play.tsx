@@ -201,7 +201,10 @@ function FreeCellRules() {
             Each free cell holds at most one card. A card in a free cell can be
             moved to a tableau column or a foundation.
           </li>
-          <li>Foundations build up from Ace to King by suit.</li>
+          <li>
+            Foundations build up from Ace to King by suit. The top card of a
+            foundation can move back to a tableau column or an empty free cell.
+          </li>
           <li>Nearly every deal is winnable with good strategy.</li>
         </ul>
       </section>

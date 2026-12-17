@@ -21,3 +21,27 @@
     --game-card-w: clamp(3rem, 5.25vw, 5.5rem);
   }
 }
+
+.freecell-scale,
+.freecell-vars,
+.freecell-board {
+  --game-card-w: clamp(2.1rem, 4vw, 4rem);
+  --game-card-gap: calc(var(--game-card-w) * 0.12);
+  --game-stack-step: calc(var(--game-card-w) * 0.28);
+  --freecell-board-w: calc(8 * var(--game-card-w) + 7 * var(--game-card-gap));
+  --freecell-panel-w: calc(
+    var(--freecell-board-w) + var(--game-card-w) * 0.35 * 2
+  );
+}
+
+.freecell-vars {
+  width: min(var(--freecell-panel-w), calc(100vw - 1.5rem));
+}
+
+@media (orientation: landscape) and (min-height: 320px) {
+  .freecell-scale,
+  .freecell-vars,
+  .freecell-board {
+    --game-card-w: clamp(2.5rem, 4.6vw, 4.75rem);
+  }
+}

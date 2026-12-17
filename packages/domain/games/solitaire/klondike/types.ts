@@ -1,14 +1,8 @@
-import type { PlayingCardSuit } from "../../playing-cards"
+import type { SolitaireCard } from "../card"
+
+export type KlondikeCard = SolitaireCard
 
 export type KlondikeStatus = "playing" | "won"
-
-export interface KlondikeCard {
-  id: string
-  suit: PlayingCardSuit
-  /** Pip value 1 (ace) through 13 (king). */
-  rank: number
-  faceUp: boolean
-}
 
 export type KlondikeFoundationIndex = 0 | 1 | 2 | 3
 
@@ -23,12 +17,7 @@ export type KlondikePileRef =
 export interface KlondikeState {
   stock: KlondikeCard[]
   waste: KlondikeCard[]
-  foundations: [
-    KlondikeCard[],
-    KlondikeCard[],
-    KlondikeCard[],
-    KlondikeCard[],
-  ]
+  foundations: [KlondikeCard[], KlondikeCard[], KlondikeCard[], KlondikeCard[]]
   tableau: [
     KlondikeCard[],
     KlondikeCard[],

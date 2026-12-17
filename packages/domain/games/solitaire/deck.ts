@@ -2,17 +2,16 @@ import {
   PLAYING_CARD_RANKS,
   PLAYING_CARD_SUITS,
   type PlayingCardRank,
-  type PlayingCardSuit,
-} from "../../playing-cards"
+} from "../playing-cards"
 
-import type { KlondikeCard } from "./types"
+import type { SolitaireCard } from "./card"
 
 function rankFromPlayingCardRank(rank: PlayingCardRank): number {
   return PLAYING_CARD_RANKS.indexOf(rank) + 1
 }
 
-export function createKlondikeDeck(): KlondikeCard[] {
-  const cards: KlondikeCard[] = []
+export function createSolitaireDeck(): SolitaireCard[] {
+  const cards: SolitaireCard[] = []
   let id = 0
 
   for (const suit of PLAYING_CARD_SUITS) {
@@ -39,24 +38,19 @@ function createSeededRandom(seed: number): () => number {
   }
 }
 
-export function shuffleKlondikeDeck(
-  deck: KlondikeCard[],
-  seed: number | null,
-): KlondikeCard[] {
+export function shuffleSolitaireDeck<T>(
+  deck: readonly T[],
+  seed: number | null
+): T[] {
   const next = [...deck]
-  const random =
-    seed === null ? Math.random : createSeededRandom(seed)
+  const random = seed === null ? Math.random : createSeededRandom(seed)
 
   for (let index = next.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(random() * (index + 1))
     const current = next[index]
-    next[index] = next[swapIndex] as KlondikeCard
-    next[swapIndex] = current
+    next[index] = next[swapIndex] as T
+    next[swapIndex] = current as T
   }
 
   return next
-}
-
-export function suitOrder(suit: PlayingCardSuit): number {
-  return PLAYING_CARD_SUITS.indexOf(suit)
 }

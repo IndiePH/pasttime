@@ -8,12 +8,9 @@ export {
 } from "./modes"
 export type { SolitaireMode, SolitaireModeInfo } from "./modes"
 export { solitaireLaunchPath, solitairePlayPath } from "./paths"
-export { buildKlondikeShareText } from "./share"
-export type { KlondikeShareOptions } from "./share"
-export {
-  SOLITAIRE_ROUND_MODE_DEFAULT,
-  SOLITAIRE_ROUND_MODES,
-} from "./round"
+export { buildFreeCellShareText, buildKlondikeShareText } from "./share"
+export type { FreeCellShareOptions, KlondikeShareOptions } from "./share"
+export { SOLITAIRE_ROUND_MODE_DEFAULT, SOLITAIRE_ROUND_MODES } from "./round"
 export type { SolitaireRoundMode } from "./round"
 export {
   applyKlondikeMove,
@@ -47,3 +44,34 @@ export type {
   KlondikeStatus,
   KlondikeTableauIndex,
 } from "./klondike"
+export {
+  applyFreeCellAutoStack,
+  applyFreeCellMove,
+  canApplyFreeCellMove,
+  canPlaceOnFreeCellFoundation,
+  canPlaceOnFreeCellTableau,
+  canStackOnFreeCellTableau,
+  createFreeCellGame,
+  FREECELL_LAYOUT_ID,
+  freecellDailySeed,
+  getFreeCellAutoFoundationMove,
+  getFreeCellMoveCapacity,
+  getFreeCellStorageKey,
+  isFreeCellAutoCompleteReady,
+} from "./freecell"
+export type {
+  FreeCellCard,
+  FreeCellFoundationIndex,
+  FreeCellFreeCellIndex,
+  FreeCellFreeCells,
+  FreeCellMove,
+  FreeCellMoveRejectReason,
+  FreeCellMoveResult,
+  FreeCellPileRef,
+  FreeCellState,
+  FreeCellStatus,
+  FreeCellTableau,
+  FreeCellTableauIndex,
+} from "./freecell"
+export { areOppositeCardColors, solitaireCardColor } from "./card"
+export type { SolitaireCard } from "./card"

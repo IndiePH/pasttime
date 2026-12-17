@@ -10,7 +10,7 @@ import type {
 } from "@pasttime/domain/games/solitaire"
 
 import { useTheme } from "@/components/theme-provider"
-import { KlondikeDragOverlay } from "@/features/games/solitaire/components/klondike-drag-overlay"
+import { SolitaireDragOverlay } from "@/features/games/solitaire/components/solitaire-drag-overlay"
 import { KlondikeFlyOverlay } from "@/features/games/solitaire/components/klondike-fly-overlay"
 import { useSolitairePlayPreferencesContext } from "@/features/games/solitaire/context/solitaire-play-preferences-context"
 import type { KlondikeSelection } from "@/features/games/solitaire/hooks/use-klondike-game"
@@ -399,7 +399,7 @@ export function KlondikeBoard({
           </div>
         </div>
       </div>
-      <KlondikeDragOverlay session={dragSession} />
+      <SolitaireDragOverlay session={dragSession} />
       <KlondikeFlyOverlay
         boardRoot={boardRoot}
         sessions={flySessions}
