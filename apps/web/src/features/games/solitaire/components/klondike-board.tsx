@@ -13,11 +13,19 @@ import { useTheme } from "@/components/theme-provider"
 import { KlondikeDragOverlay } from "@/features/games/solitaire/components/klondike-drag-overlay"
 import { KlondikeFlyOverlay } from "@/features/games/solitaire/components/klondike-fly-overlay"
 import { useSolitairePlayPreferencesContext } from "@/features/games/solitaire/context/solitaire-play-preferences-context"
-import type { KlondikeSelection } from "@/features/games/solitaire/hooks/use-klondike-game"
 import { useKlondikeDrag } from "@/features/games/solitaire/hooks/use-klondike-drag"
 import { cn } from "@/lib/utils"
 
 import { CardSlot, PlayingCard } from "./playing-card"
+import {
+  CARD_HEIGHT,
+  CARD_WIDTH_CLASS,
+  dropTargetClassName,
+  isPileSelected,
+  SOLITAIRE_GAME_ID,
+  STACK_OFFSET_CLASS,
+  TOP_ROW_MIN_HEIGHT,
+} from "./solitaire-board-shared"
 import type { useKlondikeGame } from "../hooks/use-klondike-game"
 
 type KlondikeBoardProps = Pick<
@@ -35,34 +43,6 @@ type KlondikeBoardProps = Pick<
   | "clearSelection"
   | "foundationFly"
 >
-
-const CARD_WIDTH_CLASS = "w-[var(--game-card-w)]"
-const CARD_HEIGHT = "calc(var(--game-card-w) * 4 / 3)"
-const TOP_ROW_MIN_HEIGHT = `calc(${CARD_HEIGHT} + 0.25rem)`
-const STACK_OFFSET_CLASS = "top-[calc(var(--game-stack-step)*var(--stack-index))]"
-const SOLITAIRE_GAME_ID = "solitaire"
-
-function isSelected(
-  selection: KlondikeSelection | null,
-  pile: KlondikeSelection["from"]["pile"],
-  index?: number,
-): boolean {
-  if (!selection || selection.from.pile !== pile) {
-    return false
-  }
-
-  if (pile === "foundation" || pile === "tableau") {
-    const selectedIndex =
-      selection.from.pile === pile ? selection.from.index : undefined
-    return selectedIndex === index
-  }
-
-  return true
-}
-
-function dropTargetClassName(isActive: boolean) {
-  return cn(isActive && "rounded-md ring-2 ring-primary/60")
-}
 
 export function KlondikeBoard({
   state,
@@ -109,7 +89,7 @@ export function KlondikeBoard({
 
   const tallestColumn = Math.max(
     1,
-    ...state.tableau.map((column) => column.length),
+    ...state.tableau.map((column) => column.length)
   )
   const boardMinHeight = `calc(
     var(--game-card-w) * 4 / 3 * 2 +
@@ -127,7 +107,7 @@ export function KlondikeBoard({
         ref={setBoardRoot}
         className={cn(
           "klondike-board",
-          isAutoCompleting && "pointer-events-none select-none",
+          isAutoCompleting && "pointer-events-none select-none"
         )}
         style={
           {
@@ -146,7 +126,9 @@ export function KlondikeBoard({
             }}
           >
             <div className={cn("flex items-start", columnGapClass)}>
-              <div className={cn("relative overflow-visible", CARD_WIDTH_CLASS)}>
+              <div
+                className={cn("relative overflow-visible", CARD_WIDTH_CLASS)}
+              >
                 {stockTop ? (
                   <PlayingCard
                     card={stockTop}
@@ -161,9 +143,7 @@ export function KlondikeBoard({
                   />
                 ) : (
                   <CardSlot
-                    onClick={
-                      state.waste.length > 0 ? drawOrRecycle : undefined
-                    }
+                    onClick={state.waste.length > 0 ? drawOrRecycle : undefined}
                     ariaLabel="Recycle waste pile"
                   />
                 )}
@@ -176,9 +156,16 @@ export function KlondikeBoard({
 
               <div className={CARD_WIDTH_CLASS}>
                 {state.waste.length > 0 ? (
-                  <div data-klondike-pile="waste" className="relative" style={{ width: "var(--game-card-w)", height: CARD_HEIGHT }}>
+                  <div
+                    data-klondike-pile="waste"
+                    className="relative"
+                    style={{ width: "var(--game-card-w)", height: CARD_HEIGHT }}
+                  >
                     {(() => {
-                      const visibleCount = Math.min(state.waste.length, state.drawCount)
+                      const visibleCount = Math.min(
+                        state.waste.length,
+                        state.drawCount
+                      )
                       const visibleCards = state.waste.slice(-visibleCount)
                       const fanStep = "calc(var(--game-card-w) * 0.15)"
 
@@ -198,7 +185,7 @@ export function KlondikeBoard({
                                 card={card}
                                 variant={cardVariant}
                                 backVariant={backVariant}
-                                selected={isSelected(selection, "waste")}
+                                selected={isPileSelected(selection, "waste")}
                                 dragSourceHidden={
                                   isDragSourceHidden(wasteFrom) ||
                                   hiddenCardIds.has(card.id)
@@ -209,7 +196,9 @@ export function KlondikeBoard({
                                   }
                                   handleWasteClick()
                                 }}
-                                onDoubleClick={() => autoFoundation({ pile: "waste" })}
+                                onDoubleClick={() =>
+                                  autoFoundation({ pile: "waste" })
+                                }
                                 ariaLabel="Waste pile top card"
                                 {...getDragSourceProps(wasteFrom, 1)}
                               />
@@ -244,7 +233,9 @@ export function KlondikeBoard({
                     key={`foundation-${index}`}
                     className={cn(
                       CARD_WIDTH_CLASS,
-                      dropTargetClassName(dropProps["data-drop-active"] === "true"),
+                      dropTargetClassName(
+                        dropProps["data-drop-active"] === "true"
+                      )
                     )}
                     data-klondike-pile={`foundation-${index}`}
                     {...dropProps}
@@ -285,7 +276,11 @@ export function KlondikeBoard({
           >
             {state.tableau.map((column, columnIndex) => {
               const tableauIndex = columnIndex as KlondikeTableauIndex
-              const columnSelected = isSelected(selection, "tableau", tableauIndex)
+              const columnSelected = isPileSelected(
+                selection,
+                "tableau",
+                tableauIndex
+              )
               const stackStep = "var(--game-stack-step)"
               const columnHeight =
                 column.length > 0
@@ -304,7 +299,9 @@ export function KlondikeBoard({
                   className={cn(
                     "relative",
                     CARD_WIDTH_CLASS,
-                    dropTargetClassName(dropProps["data-drop-active"] === "true"),
+                    dropTargetClassName(
+                      dropProps["data-drop-active"] === "true"
+                    )
                   )}
                   style={{ minHeight: columnHeight }}
                   {...dropProps}
@@ -329,8 +326,8 @@ export function KlondikeBoard({
                         <div
                           key={card.id}
                           className={cn(
-                            "absolute left-0 right-0",
-                            STACK_OFFSET_CLASS,
+                            "absolute right-0 left-0",
+                            STACK_OFFSET_CLASS
                           )}
                           style={
                             {
