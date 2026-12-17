@@ -45,7 +45,7 @@ export function KlondikePlayCard({ session }: KlondikePlayCardProps) {
         </div>
       </GamePlayCardHeader>
       <GamePlayCardContent className="space-y-4 landscape:space-y-3">
-        <GameContentPanel sideInset={SIDE_INSET} className="pb-2.5">
+        <GameContentPanel className="pb-2.5">
           <KlondikeBoard
             state={session.state}
             selection={session.selection}

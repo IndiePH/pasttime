@@ -34,10 +34,10 @@ import {
   type CrosswordDirection,
   type CrosswordGridSize,
 } from "@pasttime/domain/games/crossword"
-import { PlayClockReadout } from "@/features/games/components/play-clock-readout"
 import { isNewDay } from "@pasttime/domain/daily"
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
 import { GameContentPanel } from "@/features/games/components/game-content-panel"
+import { PlayClockReadout } from "@/features/games/components/play-clock-readout"
 import {
   GamePlayCard,
   GamePlayCardContent,
@@ -488,7 +488,7 @@ function CrosswordPlaySessionReady({
             <div className="mx-auto flex w-fit max-w-full flex-col items-center gap-2">
               <div className="flex w-full flex-col items-center landscape:flex-row landscape:items-start">
                 <div ref={gridPanelRef} className="w-fit max-w-full">
-                  <GameContentPanel sideInset={SIDE_INSET} className="pb-2.5">
+                  <GameContentPanel className="pb-2.5">
                     <CrosswordGrid
                       gridSize={gridSize}
                       inputs={gameState.inputs}

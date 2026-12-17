@@ -191,7 +191,7 @@ export function SudokuPlaySessionReady({
           </div>
         </GamePlayCardHeader>
         <GamePlayCardContent className="space-y-4 landscape:space-y-3">
-          <GameContentPanel sideInset={SIDE_INSET}>
+          <GameContentPanel>
             <SudokuGrid
               cells={cells}
               selectedIndex={state.selectedIndex}

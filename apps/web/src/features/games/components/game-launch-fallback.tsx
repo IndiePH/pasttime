@@ -1,9 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { PlatformLink, usePlatformRouter } from "@/platform/navigation"
 
 import { Button } from "@/components/ui/button"
+import { GameHowToPlay } from "@/features/games/components/game-how-to-play"
+import { JoinRoomPanel } from "@/features/games/components/join-room-panel"
+import { PlatformLink, usePlatformRouter } from "@/platform/navigation"
 import type { GameDefinition } from "@pasttime/domain/games"
 import {
   gamePlayPath,
@@ -11,9 +13,8 @@ import {
   generateRoomCode,
   isMultiplayerGame,
 } from "@pasttime/domain/games"
-import { GameHowToPlay } from "@/features/games/components/game-how-to-play"
-import { JoinRoomPanel } from "@/features/games/components/join-room-panel"
 
+/** Generic launch screen for a game that does not register its own LaunchView. */
 export function GameLaunchFallback({ game }: { game: GameDefinition }) {
   const router = usePlatformRouter()
   const [showJoinPanel, setShowJoinPanel] = React.useState(false)

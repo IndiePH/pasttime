@@ -184,7 +184,7 @@ function WordGuessPlayCard({
           </div>
         </GamePlayCardHeader>
         <GamePlayCardContent className="space-y-4 landscape:space-y-3">
-          <GameContentPanel sideInset={SIDE_INSET}>
+          <GameContentPanel>
             <div className="flex justify-center">
               <WordGuessBoard
                 rows={boardRows}
