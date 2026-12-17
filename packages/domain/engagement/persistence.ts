@@ -28,7 +28,7 @@ export function getEngagementStorageKey(gameId: string): string {
  */
 export function loadCompletions(
   storage: StorageAdapter,
-  gameId: string,
+  gameId: string
 ): DailyCompletion[] {
   const key = getEngagementStorageKey(gameId)
   try {
@@ -46,30 +46,35 @@ export function loadCompletions(
 export function saveCompletions(
   storage: StorageAdapter,
   gameId: string,
-  completions: DailyCompletion[],
+  completions: DailyCompletion[]
 ): void {
   const key = getEngagementStorageKey(gameId)
   storage.set(key, completions)
 }
 
 /**
- * Adds a completion to an existing completions array, deduplicating by date.
+ * Adds a completion to an existing completions array, deduplicating by date,
+ * game, and variant.
  *
- * If a completion for the same `date` (YYYY-MM-DD) already exists, it is
- * replaced with the new one. Otherwise the new completion is appended.
+ * If a completion for the same `date` (YYYY-MM-DD), `game`, and `variant`
+ * already exists, it is replaced with the new one. Otherwise the new
+ * completion is appended, so different variants on the same date are kept.
  *
  * Returns a new array (immutable — the original is not mutated).
  */
 export function addCompletion(
   completions: DailyCompletion[],
-  newCompletion: DailyCompletion,
+  newCompletion: DailyCompletion
 ): DailyCompletion[] {
   const idx = completions.findIndex(
-    (c) => c.date === newCompletion.date,
+    (c) =>
+      c.date === newCompletion.date &&
+      c.game === newCompletion.game &&
+      c.variant === newCompletion.variant
   )
 
   if (idx >= 0) {
-    // Replace existing entry for the same date
+    // Replace existing entry for the same date, game, and variant
     return [
       ...completions.slice(0, idx),
       newCompletion,

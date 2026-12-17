@@ -1,4 +1,4 @@
-/** Solitaire layouts exposed in launch settings (implement gameplay per mode later). */
+/** Solitaire layouts exposed in launch settings. */
 export const SOLITAIRE_MODES = [
   "klondike-draw1",
   "klondike-draw3",

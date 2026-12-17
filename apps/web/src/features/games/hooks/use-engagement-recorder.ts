@@ -70,8 +70,8 @@ export function useEngagementRecorder({
     const prevStatus = prevStatusRef.current
     prevStatusRef.current = status
 
-    // Ignore initial render and non-transitions
-    if (!status || status === prevStatus) return
+    // Ignore initial render, loading, and non-transitions
+    if (!status || status === prevStatus || prevStatus === null) return
 
     // Only record terminal statuses
     if (status !== "won" && status !== "lost") return
@@ -88,6 +88,15 @@ export function useEngagementRecorder({
     }
 
     const completions = loadCompletions(storage, gameId)
+    const existing = completions.find(
+      (item) =>
+        item.date === completion.date &&
+        item.game === completion.game &&
+        item.variant === completion.variant &&
+        item.status === completion.status
+    )
+    if (existing) return
+
     const updated = addCompletion(completions, completion)
     saveCompletions(storage, gameId, updated)
   }, [

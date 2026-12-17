@@ -29,6 +29,25 @@ function cloneState(state: FreeCellState): FreeCellState {
     tableau: state.tableau.map((column) => [
       ...column,
     ]) as FreeCellState["tableau"],
+    autoStackExcludedCardIds: [...(state.autoStackExcludedCardIds ?? [])],
+  }
+}
+
+function getAutoStackExcludedCardIds(state: FreeCellState): string[] {
+  return state.autoStackExcludedCardIds ?? []
+}
+
+function excludeCardFromAutoStack(state: FreeCellState, cardId: string): void {
+  const excluded = getAutoStackExcludedCardIds(state)
+  if (!excluded.includes(cardId)) {
+    state.autoStackExcludedCardIds = [...excluded, cardId]
+  }
+}
+
+function clearAutoStackExclusion(state: FreeCellState, cardId: string): void {
+  const excluded = getAutoStackExcludedCardIds(state)
+  if (excluded.includes(cardId)) {
+    state.autoStackExcludedCardIds = excluded.filter((id) => id !== cardId)
   }
 }
 
@@ -189,6 +208,7 @@ export function applyFreeCellMove(
 
     removeFromSource(next, move.from, 1)
     next.foundations[foundationIndex]?.push(card)
+    clearAutoStackExclusion(next, card.id)
 
     return {
       ok: true,
@@ -239,6 +259,16 @@ export function applyFreeCellMove(
   removeFromSource(next, from, cardCount)
   addToDestination(next, to, movingCards)
 
+  const movedCard = movingCards[0]
+  if (movedCard) {
+    if (from.pile === "foundation") {
+      excludeCardFromAutoStack(next, movedCard.id)
+    }
+    if (to.pile === "foundation") {
+      clearAutoStackExclusion(next, movedCard.id)
+    }
+  }
+
   return {
     ok: true,
     state: finalizeState(withMove({ ...next, status: "playing" })),
@@ -254,7 +284,8 @@ export function canApplyFreeCellMove(
 
 export function getFreeCellAutoFoundationMove(
   state: FreeCellState,
-  from: FreeCellPileRef
+  from: FreeCellPileRef,
+  options: { skipAutoStackExcluded?: boolean } = {}
 ): FreeCellMove | null {
   if (state.status === "won" || from.pile === "foundation") {
     return null
@@ -262,6 +293,13 @@ export function getFreeCellAutoFoundationMove(
 
   const card = getTopCard(state, from)
   if (!card?.faceUp) {
+    return null
+  }
+
+  if (
+    options.skipAutoStackExcluded &&
+    getAutoStackExcludedCardIds(state).includes(card.id)
+  ) {
     return null
   }
 
@@ -291,7 +329,9 @@ export function applyFreeCellAutoStack(state: FreeCellState): FreeCellState {
         pile: "freecell",
         index: index as FreeCellFreeCellIndex,
       }
-      move = getFreeCellAutoFoundationMove(current, from)
+      move = getFreeCellAutoFoundationMove(current, from, {
+        skipAutoStackExcluded: true,
+      })
       if (move) {
         break
       }
@@ -303,7 +343,9 @@ export function applyFreeCellAutoStack(state: FreeCellState): FreeCellState {
           pile: "tableau",
           index: index as FreeCellTableauIndex,
         }
-        move = getFreeCellAutoFoundationMove(current, from)
+        move = getFreeCellAutoFoundationMove(current, from, {
+          skipAutoStackExcluded: true,
+        })
         if (move) {
           break
         }

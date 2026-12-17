@@ -516,7 +516,7 @@ export function useKlondikeGame(drawCount: 1 | 3, round: SolitaireRoundMode) {
   useEngagementRecorder({
     gameId: "solitaire",
     variant: layout,
-    status: ready && state ? state.status : "playing",
+    status: ready && state ? state.status : null,
     isDaily: round === "daily",
     moves: won ? won.moves : undefined,
     time: won ? Math.floor(won.elapsedMs / 1000) : undefined,

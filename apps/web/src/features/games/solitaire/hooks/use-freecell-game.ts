@@ -47,18 +47,34 @@ function isFreeCellCard(value: unknown): value is FreeCellCard {
   const record = value as Record<string, unknown>
   return (
     typeof record.id === "string" &&
+    record.id.length > 0 &&
     typeof record.suit === "string" &&
     SUIT_SET.has(record.suit) &&
     typeof record.rank === "number" &&
     Number.isInteger(record.rank) &&
     record.rank >= 1 &&
     record.rank <= 13 &&
-    typeof record.faceUp === "boolean"
+    record.faceUp === true
   )
 }
 
 function isCardPile(value: unknown): value is FreeCellCard[] {
   return Array.isArray(value) && value.every((card) => isFreeCellCard(card))
+}
+
+function isFoundationPile(value: unknown): value is FreeCellCard[] {
+  if (!isCardPile(value)) {
+    return false
+  }
+
+  if (value.length === 0) {
+    return true
+  }
+
+  const suit = value[0]?.suit
+  return value.every(
+    (card, index) => card.suit === suit && card.rank === index + 1
+  )
 }
 
 function isFreeCellState(value: unknown): value is FreeCellState {
@@ -83,7 +99,7 @@ function isFreeCellState(value: unknown): value is FreeCellState {
   if (!Array.isArray(foundations) || foundations.length !== 4) {
     return false
   }
-  if (!foundations.every((pile: unknown) => isCardPile(pile))) {
+  if (!foundations.every((pile: unknown) => isFoundationPile(pile))) {
     return false
   }
 
@@ -94,11 +110,80 @@ function isFreeCellState(value: unknown): value is FreeCellState {
     return false
   }
 
-  return (
-    (record.status === "playing" || record.status === "won") &&
-    typeof record.moves === "number" &&
-    (record.seed === null || typeof record.seed === "number")
+  if (record.status !== "playing" && record.status !== "won") {
+    return false
+  }
+  if (
+    typeof record.moves !== "number" ||
+    !Number.isInteger(record.moves) ||
+    record.moves < 0
+  ) {
+    return false
+  }
+  if (
+    record.seed !== null &&
+    (typeof record.seed !== "number" || !Number.isFinite(record.seed))
+  ) {
+    return false
+  }
+  if (
+    record.autoStackExcludedCardIds !== undefined &&
+    !(
+      Array.isArray(record.autoStackExcludedCardIds) &&
+      record.autoStackExcludedCardIds.every((id) => typeof id === "string")
+    )
+  ) {
+    return false
+  }
+
+  const freeCellCards = (freeCells as (FreeCellCard | null)[]).filter(
+    (cell): cell is FreeCellCard => cell !== null
   )
+  const foundationPiles = foundations as FreeCellCard[][]
+  const tableauColumns = tableau as FreeCellCard[][]
+  const allCards = [
+    ...freeCellCards,
+    ...foundationPiles.flat(),
+    ...tableauColumns.flat(),
+  ]
+
+  if (allCards.length !== 52) {
+    return false
+  }
+
+  const cardIds = new Set(allCards.map((card) => card.id))
+  if (cardIds.size !== allCards.length) {
+    return false
+  }
+
+  const suitRanks = new Set(allCards.map((card) => `${card.suit}:${card.rank}`))
+  if (suitRanks.size !== allCards.length) {
+    return false
+  }
+
+  const foundationSuits = new Set<string>()
+  for (const pile of foundationPiles) {
+    const suit = pile[0]?.suit
+    if (!suit) {
+      continue
+    }
+    if (foundationSuits.has(suit)) {
+      return false
+    }
+    foundationSuits.add(suit)
+  }
+
+  const allFoundationsComplete = foundationPiles.every(
+    (pile) => pile.length === 13
+  )
+  if (record.status === "won" && !allFoundationsComplete) {
+    return false
+  }
+  if (record.status === "playing" && allFoundationsComplete) {
+    return false
+  }
+
+  return true
 }
 
 /** Placeholder board for the SSR + first client paint (never shown). */
@@ -112,6 +197,7 @@ function emptyFreeCellState(): FreeCellState {
     seed: null,
     elapsedMs: 0,
     startedAt: 0,
+    autoStackExcludedCardIds: [],
   }
 }
 
@@ -432,7 +518,7 @@ export function useFreeCellGame(round: SolitaireRoundMode) {
   useEngagementRecorder({
     gameId: "solitaire",
     variant: FREECELL_LAYOUT_ID,
-    status: ready && state ? state.status : "playing",
+    status: ready && state ? state.status : null,
     isDaily: round === "daily",
     moves: won ? won.moves : undefined,
     time: won ? Math.floor(won.elapsedMs / 1000) : undefined,

@@ -187,14 +187,22 @@ export function useSolitaireCardDrag<TState, TPileRef>({
       endDrag(event.clientX, event.clientY)
     }
 
+    function clearSuppressedClick() {
+      suppressClickRef.current = false
+    }
+
     window.addEventListener("pointermove", handlePointerMove)
     window.addEventListener("pointerup", handlePointerEnd)
     window.addEventListener("pointercancel", handlePointerEnd)
+    window.addEventListener("pointerdown", clearSuppressedClick)
+    window.addEventListener("keydown", clearSuppressedClick)
 
     return () => {
       window.removeEventListener("pointermove", handlePointerMove)
       window.removeEventListener("pointerup", handlePointerEnd)
       window.removeEventListener("pointercancel", handlePointerEnd)
+      window.removeEventListener("pointerdown", clearSuppressedClick)
+      window.removeEventListener("keydown", clearSuppressedClick)
     }
   }, [enabled, endDrag, getPileCards, selectFrom])
 

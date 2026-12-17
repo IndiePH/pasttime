@@ -44,6 +44,8 @@ export interface FreeCellState {
   startedAt: number
   /** Accumulated elapsed ms from closed segments. */
   elapsedMs: number
+  /** Cards moved out of a foundation that auto-stack must not move back. */
+  autoStackExcludedCardIds?: string[]
 }
 
 export type FreeCellMove =

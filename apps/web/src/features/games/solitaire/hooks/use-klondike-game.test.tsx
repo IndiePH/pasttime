@@ -259,14 +259,18 @@ describe("useKlondikeGame daily win recording", () => {
     expect(storageMap.has(COMPLETIONS_KEY)).toBe(false)
   })
 
-  it("keeps one streak day when both draw modes are won on the same date", async () => {
+  it("keeps both draw modes on the same date", async () => {
     await winStoredDeal(1, "daily")
     await waitFor(() => expect(storedCompletions()).toHaveLength(1))
     await winStoredDeal(3, "daily")
-    await waitFor(() => expect(storedCompletions()).toHaveLength(1))
+    await waitFor(() => expect(storedCompletions()).toHaveLength(2))
 
     const dates = new Set(storedCompletions().map((item) => item.date))
     expect(dates.size).toBe(1)
-    expect(storedCompletions()[0]?.variant).toBe("klondike-draw3")
+    expect(
+      storedCompletions()
+        .map((item) => item.variant)
+        .sort()
+    ).toEqual(["klondike-draw1", "klondike-draw3"])
   })
 })

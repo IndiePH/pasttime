@@ -35,5 +35,6 @@ export function dealFreeCellState(seed: number | null): FreeCellState {
     seed,
     elapsedMs: 0,
     startedAt: Date.now(),
+    autoStackExcludedCardIds: [],
   }
 }

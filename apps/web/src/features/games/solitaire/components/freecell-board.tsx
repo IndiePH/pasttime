@@ -275,6 +275,7 @@ export function FreeCellBoard({
                         selection !== null &&
                         cardIndex >= selectedStartIndex
                       const cardCount = column.length - cardIndex
+                      const isTopCard = cardIndex === column.length - 1
 
                       return (
                         <div
@@ -303,7 +304,11 @@ export function FreeCellBoard({
                               }
                               handleTableauCardClick(tableauIndex, cardIndex)
                             }}
-                            onDoubleClick={() => autoFoundation(tableauFrom)}
+                            onDoubleClick={
+                              isTopCard
+                                ? () => autoFoundation(tableauFrom)
+                                : undefined
+                            }
                             ariaLabel={`Tableau card ${card.suit} ${card.rank}`}
                             {...getDragSourceProps(tableauFrom, cardCount)}
                           />
