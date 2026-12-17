@@ -13,7 +13,7 @@ interface KlondikePlayCardProps {
 export function KlondikePlayCard({ session }: KlondikePlayCardProps) {
   return (
     <SolitairePlayCard
-      variant="klondike"
+      className="klondike-vars"
       title="Klondike"
       description="Build four suited foundations from ace to king. Tap stock to draw, select a card, then tap a valid destination. Double-tap to auto-move to foundation."
       state={session.state}

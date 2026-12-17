@@ -22,7 +22,6 @@ import {
   CARD_WIDTH_CLASS,
   dropTargetClassName,
   isPileSelected,
-  SOLITAIRE_GAME_ID,
   STACK_OFFSET_CLASS,
   TOP_ROW_MIN_HEIGHT,
 } from "./solitaire-board-shared"
@@ -58,7 +57,7 @@ export function KlondikeBoard({
   clearSelection,
   foundationFly,
 }: KlondikeBoardProps) {
-  const dragEnabled = isCardDragEnabled(SOLITAIRE_GAME_ID)
+  const dragEnabled = isCardDragEnabled("solitaire")
   const {
     isAutoCompleting,
     flySessions,

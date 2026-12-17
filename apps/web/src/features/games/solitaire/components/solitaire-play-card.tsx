@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils"
 const SIDE_INSET = "calc(var(--game-card-w) * 0.35)"
 
 interface SolitairePlayCardProps {
-  variant: "klondike"
+  className?: string
   title: string
   description: string
   state: PlayClock & { moves: number; status: string }
@@ -30,7 +30,7 @@ interface SolitairePlayCardProps {
 }
 
 export function SolitairePlayCard({
-  variant,
+  className,
   title,
   description,
   state,
@@ -41,7 +41,7 @@ export function SolitairePlayCard({
 }: SolitairePlayCardProps) {
   return (
     <Card
-      className={`${variant}-vars mx-auto overflow-visible py-0 text-left`}
+      className={cn("mx-auto overflow-visible py-0 text-left", className)}
       style={{ paddingBlock: SIDE_INSET }}
     >
       <CardHeader className="gap-3" style={{ paddingInline: SIDE_INSET }}>
