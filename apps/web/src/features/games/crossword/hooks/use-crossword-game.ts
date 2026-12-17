@@ -2,16 +2,20 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 
+import { getDailySeed } from "@pasttime/domain/daily"
+import { useDailyRollover } from "@/features/games/hooks/use-daily-rollover"
 import { useEngagementRecorder } from "@/features/games/hooks/use-engagement-recorder"
 import { useSealPlayClockOnLeave } from "@/features/games/hooks/use-seal-play-clock-on-leave"
 import { createHydratedCrosswordGameState } from "@/lib/lexicon/crossword-state"
 import { useStorage } from "@/infrastructure/storage"
 import type {
   CrosswordCell,
+  CrosswordClue,
   CrosswordDirection,
   CrosswordGameState,
   CrosswordGridSize,
   CrosswordRoundMode,
+  CrosswordPuzzle,
 } from "@pasttime/domain/games/crossword"
 import {
   freshPlayClock,
@@ -22,16 +26,25 @@ import {
   findClueAtCell,
   getCellKey,
   isCellFilled,
+  isCrosswordSolved,
   resolveCrosswordStatus,
   resolveDirection,
 } from "@pasttime/domain/games/crossword"
 
-const CROSSWORD_STORAGE_KEY = (
+export function getCrosswordStorageKey(
   size: CrosswordGridSize,
-  mode: CrosswordRoundMode
-) => `crossword:${size}:${mode}`
+  mode: CrosswordRoundMode,
+  date = new Date()
+): string {
+  if (mode === "daily") {
+    return `crossword:daily:${size}:${getDailySeed(date)}`
+  }
+  return `crossword:${size}:${mode}`
+}
 
 const VALID_STATUSES = new Set(["playing", "won", "lost", "abandoned"])
+const CROSSWORD_LETTER_PATTERN = /^[A-Z]$/
+const CROSSWORD_ANSWER_PATTERN = /^[A-Z]+$/
 
 type LoadStatus = "loading" | "ready" | "error"
 
@@ -49,13 +62,206 @@ function applyCrosswordMutation(
   return reconcilePlayClock(state, mutate(state))
 }
 
+function isCrosswordCell(value: unknown, row: number, col: number): boolean {
+  if (!value || typeof value !== "object") return false
+  const cell = value as Record<string, unknown>
+  if (cell.type !== "block" && cell.type !== "letter") return false
+  if (cell.row !== row || cell.col !== col) return false
+  if (cell.type === "block") {
+    return cell.answerLetter === undefined && cell.clueNumber === undefined
+  }
+  if (
+    typeof cell.answerLetter !== "string" ||
+    !CROSSWORD_LETTER_PATTERN.test(cell.answerLetter)
+  ) {
+    return false
+  }
+  if (
+    cell.clueNumber !== undefined &&
+    (typeof cell.clueNumber !== "number" ||
+      !Number.isInteger(cell.clueNumber) ||
+      cell.clueNumber < 1)
+  ) {
+    return false
+  }
+  return true
+}
+
+function parseCrosswordGrid(value: unknown): CrosswordCell[][] | null {
+  if (!Array.isArray(value) || value.length === 0) return null
+  const size = value.length
+  const grid: CrosswordCell[][] = []
+  for (let row = 0; row < size; row += 1) {
+    const cells = value[row]
+    if (!Array.isArray(cells) || cells.length !== size) return null
+    for (let col = 0; col < size; col += 1) {
+      if (!isCrosswordCell(cells[col], row, col)) return null
+    }
+    grid.push(cells as CrosswordCell[])
+  }
+  return grid
+}
+
+function isCrosswordClue(
+  value: unknown,
+  direction: "across" | "down",
+  grid: CrosswordCell[][]
+): value is CrosswordClue {
+  if (!value || typeof value !== "object") return false
+  const clue = value as Record<string, unknown>
+  const answer = clue.answer
+  const row = clue.row
+  const col = clue.col
+  if (typeof clue.id !== "string" || clue.id.length === 0) return false
+  if (
+    typeof clue.number !== "number" ||
+    !Number.isInteger(clue.number) ||
+    clue.number < 1
+  ) {
+    return false
+  }
+  if (clue.direction !== direction) return false
+  if (typeof clue.text !== "string") return false
+  if (
+    typeof answer !== "string" ||
+    answer.length === 0 ||
+    !CROSSWORD_ANSWER_PATTERN.test(answer)
+  ) {
+    return false
+  }
+  if (
+    typeof row !== "number" ||
+    !Number.isInteger(row) ||
+    typeof col !== "number" ||
+    !Number.isInteger(col)
+  ) {
+    return false
+  }
+  const start = grid[row]?.[col]
+  if (!start || start.type !== "letter" || start.clueNumber !== clue.number) {
+    return false
+  }
+  const rowStep = direction === "down" ? 1 : 0
+  const colStep = direction === "across" ? 1 : 0
+  for (let index = 0; index < answer.length; index += 1) {
+    const cell = grid[row + rowStep * index]?.[col + colStep * index]
+    if (
+      !cell ||
+      cell.type !== "letter" ||
+      cell.answerLetter !== answer[index]
+    ) {
+      return false
+    }
+  }
+  return true
+}
+
+function isCrosswordInputs(
+  value: unknown,
+  grid: CrosswordCell[][]
+): value is Record<string, string> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false
+  for (const [key, letter] of Object.entries(value)) {
+    if (typeof letter !== "string" || !CROSSWORD_LETTER_PATTERN.test(letter)) {
+      return false
+    }
+    const parts = key.split(",")
+    if (parts.length !== 2) return false
+    const row = Number(parts[0])
+    const col = Number(parts[1])
+    if (!Number.isInteger(row) || !Number.isInteger(col)) return false
+    if (key !== getCellKey(row, col)) return false
+    if (grid[row]?.[col]?.type !== "letter") return false
+  }
+  return true
+}
+
 function isCrosswordGameState(value: unknown): value is CrosswordGameState {
   if (!value || typeof value !== "object") return false
   const record = value as Record<string, unknown>
-  const puzzle = record.puzzle
-  if (!puzzle || typeof puzzle !== "object" || !("grid" in puzzle)) return false
-  if (typeof record.inputs !== "object") return false
-  if (!VALID_STATUSES.has(record.status as string)) return false
+  const puzzleRecord = record.puzzle
+  if (!puzzleRecord || typeof puzzleRecord !== "object") return false
+  const puzzle = puzzleRecord as Record<string, unknown>
+  if (typeof puzzle.id !== "string" || puzzle.id.length === 0) return false
+  const grid = parseCrosswordGrid(puzzle.grid)
+  if (!grid) return false
+  if (!Array.isArray(puzzle.across) || !Array.isArray(puzzle.down)) {
+    return false
+  }
+  if (!puzzle.across.every((clue) => isCrosswordClue(clue, "across", grid))) {
+    return false
+  }
+  if (!puzzle.down.every((clue) => isCrosswordClue(clue, "down", grid))) {
+    return false
+  }
+  const clueIds = new Set<string>()
+  for (const clue of [...puzzle.across, ...puzzle.down]) {
+    const id = (clue as CrosswordClue).id
+    if (clueIds.has(id)) return false
+    clueIds.add(id)
+  }
+
+  const inputs = record.inputs
+  if (!isCrosswordInputs(inputs, grid)) return false
+  if (typeof record.status !== "string" || !VALID_STATUSES.has(record.status)) {
+    return false
+  }
+  const solvedPuzzle: CrosswordPuzzle = {
+    id: puzzle.id,
+    grid,
+    across: puzzle.across as CrosswordClue[],
+    down: puzzle.down as CrosswordClue[],
+  }
+  if (record.status === "won" && !isCrosswordSolved(solvedPuzzle, inputs)) {
+    return false
+  }
+
+  const activeCell = record.activeCell
+  if (activeCell !== undefined) {
+    if (!activeCell || typeof activeCell !== "object") return false
+    const cell = activeCell as Record<string, unknown>
+    const row = cell.row
+    const col = cell.col
+    if (
+      typeof row !== "number" ||
+      !Number.isInteger(row) ||
+      typeof col !== "number" ||
+      !Number.isInteger(col) ||
+      grid[row]?.[col]?.type !== "letter"
+    ) {
+      return false
+    }
+  }
+
+  const activeClue = record.activeClue
+  if (activeClue !== undefined) {
+    if (!activeClue || typeof activeClue !== "object") return false
+    const clue = activeClue as Record<string, unknown>
+    const direction = clue.direction
+    const number = clue.number
+    if (direction !== "across" && direction !== "down") return false
+    if (typeof number !== "number" || !Number.isInteger(number) || number < 1) {
+      return false
+    }
+    const clues =
+      direction === "across"
+        ? (puzzle.across as CrosswordClue[])
+        : (puzzle.down as CrosswordClue[])
+    if (!clues.some((item) => item.number === number)) return false
+  }
+
+  for (const field of ["elapsedMs", "startedAt"] as const) {
+    const clockValue = record[field]
+    if (
+      clockValue !== undefined &&
+      (typeof clockValue !== "number" ||
+        !Number.isFinite(clockValue) ||
+        clockValue < 0)
+    ) {
+      return false
+    }
+  }
+
   return true
 }
 
@@ -64,9 +270,11 @@ export function useCrosswordGame(
   mode: CrosswordRoundMode
 ) {
   const storage = useStorage()
+  const dailyRollover = useDailyRollover(mode === "daily")
+  const { roundDate } = dailyRollover
   const storageKey = useMemo(
-    () => CROSSWORD_STORAGE_KEY(size, mode),
-    [size, mode]
+    () => getCrosswordStorageKey(size, mode, roundDate),
+    [size, mode, roundDate]
   )
 
   const [gameState, setGameState] = useState<CrosswordGameState | null>(null)
@@ -92,7 +300,7 @@ export function useCrosswordGame(
       }
     }
 
-    void createHydratedCrosswordGameState(size, mode)
+    void createHydratedCrosswordGameState(size, mode, roundDate)
       .then((state) => {
         if (cancelled) return
         setGameState(withHydratedClock(state))
@@ -110,17 +318,16 @@ export function useCrosswordGame(
     return () => {
       cancelled = true
     }
-  }, [size, mode, storageKey, retryCount]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const [dailyRolloverDetected] = useState(false)
+  }, [size, mode, roundDate, storageKey, retryCount]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (mode === "daily" && gameState) {
-      storage.set(storageKey, gameState)
-    }
-  }, [gameState, storageKey, mode]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (mode !== "daily" || loadedKey !== storageKey || !gameState) return
+    storage.set(storageKey, gameState)
+  }, [gameState, loadedKey, storage, storageKey, mode])
 
-  useSealPlayClockOnLeave(mode === "daily" ? gameState : null, (sealed) => {
+  const visibleState = loadedKey === storageKey ? gameState : null
+
+  useSealPlayClockOnLeave(mode === "daily" ? visibleState : null, (sealed) => {
     storage.set(storageKey, sealed)
   })
 
@@ -241,17 +448,16 @@ export function useCrosswordGame(
         .filter((x): x is { row: number; col: number } => x !== null)
     ) ?? []
 
-  const visibleState = isStale ? null : gameState
-
   useEngagementRecorder({
     gameId: "crossword",
     variant: String(size),
-    status: gameState?.status ?? "playing",
+    status: visibleState?.status ?? "playing",
     isDaily: mode === "daily",
     time:
-      gameState?.status === "won"
-        ? Math.floor(gameState.elapsedMs / 1000)
+      visibleState?.status === "won"
+        ? Math.floor(visibleState.elapsedMs / 1000)
         : undefined,
+    completionDate: mode === "daily" ? roundDate : undefined,
   })
 
   return {
@@ -267,7 +473,11 @@ export function useCrosswordGame(
     direction,
     setDirection,
     activeClue: isStale ? null : activeClue,
-    dailyRolloverDetected,
+    rollover: {
+      showBanner: dailyRollover.showBanner,
+      dismiss: dailyRollover.dismiss,
+      startNewPuzzle: dailyRollover.startNewPuzzle,
+    },
   }
 }
 

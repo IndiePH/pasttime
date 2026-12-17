@@ -14,6 +14,7 @@ import {
   type WordGuessRoundState,
 } from "@pasttime/domain/games/word-guess"
 import { useEngagementRecorder } from "@/features/games/hooks/use-engagement-recorder"
+import { useDailyRollover } from "@/features/games/hooks/use-daily-rollover"
 import { useStorage } from "@/infrastructure/storage"
 import type { WordGuessBoardRow } from "@/features/games/word-guess/components/word-guess-board"
 
@@ -39,9 +40,10 @@ function createRound(
   length: WordGuessLength,
   mode: WordGuessRoundMode,
   hardMode: boolean,
-  answerWords: readonly string[]
+  answerWords: readonly string[],
+  date?: Date
 ): WordGuessRoundState {
-  return createWordGuessRound({ length, mode, hardMode, answerWords })
+  return createWordGuessRound({ length, mode, hardMode, answerWords, date })
 }
 
 function buildBoardRows(
@@ -226,24 +228,37 @@ export function useWordGuessGame({
   guessableSet,
 }: UseWordGuessGameOptions) {
   const storage = useStorage()
+  const dailyRollover = useDailyRollover(roundMode === "daily")
+  const { roundDate } = dailyRollover
   const storageKey = React.useMemo(
-    () => getWordGuessSoloStorageKey(wordLength, roundMode),
-    [roundMode, wordLength]
+    () => getWordGuessSoloStorageKey(wordLength, roundMode, roundDate),
+    [roundDate, roundMode, wordLength]
   )
-  const initialGame = React.useMemo(() => {
-    const stored = parseStoredWordGuessGame(
-      storage.get<unknown>(storageKey),
-      wordLength,
-      roundMode
-    )
-    if (stored && stored.round.hardMode === hardMode) {
-      return stored
-    }
-    return {
-      round: createRound(wordLength, roundMode, hardMode, answerWords),
-      currentGuess: "",
-    }
-  }, [roundMode, storage, storageKey, wordLength, hardMode, answerWords])
+  const loadGame = React.useCallback(
+    (key: string) => {
+      const stored = parseStoredWordGuessGame(
+        storage.get<unknown>(key),
+        wordLength,
+        roundMode,
+        answerWords
+      )
+      if (stored && stored.round.hardMode === hardMode) {
+        return stored
+      }
+      return {
+        round: createRound(
+          wordLength,
+          roundMode,
+          hardMode,
+          answerWords,
+          roundDate
+        ),
+        currentGuess: "",
+      }
+    },
+    [answerWords, hardMode, roundDate, roundMode, storage, wordLength]
+  )
+  const [initialGame] = React.useState(() => loadGame(storageKey))
   const [round, setRound] = React.useState<WordGuessRoundState>(
     initialGame.round
   )
@@ -258,14 +273,16 @@ export function useWordGuessGame({
     rowIndex: number
     trigger: number
   } | null>(null)
+  const [loadedKey, setLoadedKey] = React.useState(storageKey)
 
   React.useEffect(() => {
+    if (loadedKey !== storageKey) return
     storage.set(storageKey, {
       round,
       currentGuess,
       status: round.status,
     })
-  }, [currentGuess, round, storage, storageKey])
+  }, [currentGuess, loadedKey, round, storage, storageKey])
 
   const isPlaying = round.status === "playing"
   const attemptsUsed = round.guesses.length
@@ -322,6 +339,16 @@ export function useWordGuessGame({
   const [flipRowIndex, setFlipRowIndex] = React.useState<number | null>(null)
   const [flipTrigger, setFlipTrigger] = React.useState(0)
 
+  if (loadedKey !== storageKey) {
+    const game = loadGame(storageKey)
+    setLoadedKey(storageKey)
+    setRound(game.round)
+    dispatchDraft({ type: "clear" })
+    setFeedback(null)
+    setInvalidWordShake(null)
+    setFlipRowIndex(null)
+  }
+
   const submitGuess = React.useCallback(() => {
     const result = submitWordGuessGuess(round, currentGuess, guessableSet)
     if (!result.ok) {
@@ -361,11 +388,13 @@ export function useWordGuessGame({
   }, [currentGuess, round, wordLength, guessableSet])
 
   const resetRound = React.useCallback(() => {
-    setRound(createRound(wordLength, roundMode, hardMode, answerWords))
+    setRound(
+      createRound(wordLength, roundMode, hardMode, answerWords, roundDate)
+    )
     dispatchDraft({ type: "clear" })
     setFeedback(null)
     setInvalidWordShake(null)
-  }, [roundMode, wordLength, hardMode, answerWords])
+  }, [roundMode, wordLength, hardMode, answerWords, roundDate])
 
   React.useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -435,6 +464,7 @@ export function useWordGuessGame({
     status: round.status,
     isDaily: roundMode === "daily",
     guessDistribution,
+    completionDate: roundMode === "daily" ? roundDate : undefined,
   })
 
   return {
@@ -455,5 +485,10 @@ export function useWordGuessGame({
     resetRound,
     selectColumn,
     submitGuess,
+    rollover: {
+      showBanner: dailyRollover.showBanner,
+      dismiss: dailyRollover.dismiss,
+      startNewPuzzle: dailyRollover.startNewPuzzle,
+    },
   }
 }

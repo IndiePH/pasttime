@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import type { DailyRolloverControls } from "@/features/games/hooks/use-daily-rollover"
 
 interface GameDailyRolloverBannerProps {
   onNewPuzzle: () => void
@@ -45,5 +46,23 @@ export function GameDailyRolloverBanner({
         </Button>
       </div>
     </Alert>
+  )
+}
+
+/** Renders the shared rollover banner when a daily round has rolled over. */
+export function GameDailyRolloverNotice({
+  rollover,
+}: {
+  rollover: DailyRolloverControls
+}) {
+  if (!rollover.showBanner) return null
+
+  return (
+    <div className="mx-auto mb-4 w-full max-w-md">
+      <GameDailyRolloverBanner
+        onNewPuzzle={rollover.startNewPuzzle}
+        onDismiss={rollover.dismiss}
+      />
+    </div>
   )
 }

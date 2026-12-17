@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { PLAYING_CARD_SUITS } from "@pasttime/domain/games"
 import {
   applyKlondikeMove,
   createKlondikeGame,
@@ -12,6 +13,7 @@ import {
   isKlondikeAutoCompleteReady,
   klondikeDailySeed,
   klondikeLayoutId,
+  type KlondikeCard,
   type KlondikeMove,
   type KlondikePileRef,
   type KlondikeState,
@@ -23,6 +25,7 @@ import {
   reconcilePlayClock,
 } from "@pasttime/domain/games/shared/play-clock"
 import { useEngagementRecorder } from "@/features/games/hooks/use-engagement-recorder"
+import { useDailyRollover } from "@/features/games/hooks/use-daily-rollover"
 import { useSealPlayClockOnLeave } from "@/features/games/hooks/use-seal-play-clock-on-leave"
 import { useStorage } from "@/infrastructure/storage"
 import { useKlondikeFoundationFly } from "@/features/games/solitaire/hooks/use-klondike-foundation-fly"
@@ -54,6 +57,84 @@ function emptyKlondikeState(drawCount: 1 | 3): KlondikeState {
   }
 }
 
+const SUIT_SET = new Set<string>(PLAYING_CARD_SUITS)
+
+function isKlondikeCard(value: unknown): value is KlondikeCard {
+  if (!value || typeof value !== "object") {
+    return false
+  }
+
+  const record = value as Record<string, unknown>
+  return (
+    typeof record.id === "string" &&
+    record.id.length > 0 &&
+    typeof record.suit === "string" &&
+    SUIT_SET.has(record.suit) &&
+    typeof record.rank === "number" &&
+    Number.isInteger(record.rank) &&
+    record.rank >= 1 &&
+    record.rank <= 13 &&
+    typeof record.faceUp === "boolean"
+  )
+}
+
+function isCardPile(value: unknown): value is KlondikeCard[] {
+  return Array.isArray(value) && value.every((card) => isKlondikeCard(card))
+}
+
+function isFoundationPile(value: unknown): boolean {
+  if (!isCardPile(value)) {
+    return false
+  }
+
+  const first = value[0]
+  if (!first) {
+    return true
+  }
+
+  return value.every(
+    (card, index) =>
+      card.faceUp && card.suit === first.suit && card.rank === index + 1
+  )
+}
+
+function isRedSuit(suit: KlondikeCard["suit"]): boolean {
+  return suit === "diamond" || suit === "heart"
+}
+
+function isTableauColumn(value: unknown): boolean {
+  if (!isCardPile(value)) {
+    return false
+  }
+
+  const top = value[value.length - 1]
+  if (top && !top.faceUp) {
+    return false
+  }
+
+  let seenFaceUp = false
+  let previousFaceUp: KlondikeCard | null = null
+  for (const card of value) {
+    if (!card.faceUp) {
+      if (seenFaceUp) return false
+      continue
+    }
+
+    if (previousFaceUp) {
+      if (
+        previousFaceUp.rank !== card.rank + 1 ||
+        isRedSuit(previousFaceUp.suit) === isRedSuit(card.suit)
+      ) {
+        return false
+      }
+    }
+    seenFaceUp = true
+    previousFaceUp = card
+  }
+
+  return true
+}
+
 function isKlondikeState(
   value: unknown,
   expectedDrawCount?: 1 | 3
@@ -63,16 +144,101 @@ function isKlondikeState(
   }
 
   const record = value as Record<string, unknown>
-  return (
-    Array.isArray(record.stock) &&
-    Array.isArray(record.waste) &&
-    Array.isArray(record.foundations) &&
-    Array.isArray(record.tableau) &&
-    (record.status === "playing" || record.status === "won") &&
-    typeof record.moves === "number" &&
-    (record.drawCount === 1 || record.drawCount === 3) &&
-    (expectedDrawCount === undefined || record.drawCount === expectedDrawCount)
+  const stock = record.stock
+  const waste = record.waste
+  const foundations = record.foundations
+  const tableau = record.tableau
+
+  if (!isCardPile(stock) || !isCardPile(waste)) {
+    return false
+  }
+  if (!stock.every((card) => !card.faceUp)) {
+    return false
+  }
+  if (!waste.every((card) => card.faceUp)) {
+    return false
+  }
+  if (!Array.isArray(foundations) || foundations.length !== 4) {
+    return false
+  }
+  if (!foundations.every((pile) => isFoundationPile(pile))) {
+    return false
+  }
+  if (!Array.isArray(tableau) || tableau.length !== 7) {
+    return false
+  }
+  if (!tableau.every((column) => isTableauColumn(column))) {
+    return false
+  }
+  if (record.status !== "playing" && record.status !== "won") {
+    return false
+  }
+  if (
+    typeof record.moves !== "number" ||
+    !Number.isInteger(record.moves) ||
+    record.moves < 0
+  ) {
+    return false
+  }
+  if (
+    record.seed !== null &&
+    (typeof record.seed !== "number" || !Number.isFinite(record.seed))
+  ) {
+    return false
+  }
+  if (record.drawCount !== 1 && record.drawCount !== 3) {
+    return false
+  }
+  if (
+    expectedDrawCount !== undefined &&
+    record.drawCount !== expectedDrawCount
+  ) {
+    return false
+  }
+
+  const foundationPiles = foundations as KlondikeCard[][]
+  const tableauColumns = tableau as KlondikeCard[][]
+  const allCards = [
+    ...stock,
+    ...waste,
+    ...foundationPiles.flat(),
+    ...tableauColumns.flat(),
+  ]
+
+  if (allCards.length !== 52) {
+    return false
+  }
+
+  const cardIds = new Set(allCards.map((card) => card.id))
+  if (cardIds.size !== allCards.length) {
+    return false
+  }
+
+  const suitRanks = new Set(allCards.map((card) => `${card.suit}:${card.rank}`))
+  if (suitRanks.size !== allCards.length) {
+    return false
+  }
+
+  const foundationSuits = new Set<string>()
+  for (const pile of foundationPiles) {
+    const first = pile[0]
+    if (!first) {
+      continue
+    }
+    if (foundationSuits.has(first.suit)) {
+      return false
+    }
+    foundationSuits.add(first.suit)
+  }
+
+  const allFoundationsComplete = foundationPiles.every(
+    (pile) => pile.length === 13
   )
+  if ((record.status === "won") !== allFoundationsComplete) {
+    return false
+  }
+
+  return true
 }
 
 function pileKey(ref: KlondikePileRef): string {
@@ -136,7 +302,17 @@ export function useKlondikeGame(drawCount: 1 | 3, round: SolitaireRoundMode) {
     storageRef.current = storage
   }, [storage])
   const { autoStackEnabled } = useSolitairePlayPreferencesContext()
-  const storageKey = getKlondikeStorageKey(klondikeLayoutId(drawCount), round)
+  const {
+    roundDate,
+    showBanner,
+    dismiss: dismissRollover,
+    startNewPuzzle: resetDailyPuzzle,
+  } = useDailyRollover(round === "daily")
+  const storageKey = getKlondikeStorageKey(
+    klondikeLayoutId(drawCount),
+    round,
+    roundDate
+  )
   // Start empty so SSR and the first client paint match. Stored boards and
   // new deals are loaded only after mount (same pattern as Sudoku).
   const [state, setState] = React.useState<KlondikeState | null>(null)
@@ -157,7 +333,7 @@ export function useKlondikeGame(drawCount: 1 | 3, round: SolitaireRoundMode) {
     let cancelled = false
     const stored = storageRef.current.get<unknown>(storageKey)
     const seed =
-      round === "daily" ? klondikeDailySeed(new Date(), drawCount) : null
+      round === "daily" ? klondikeDailySeed(roundDate, drawCount) : null
     const resumed =
       isKlondikeState(stored, drawCount) && stored.seed === seed
         ? { ...stored, ...readStoredPlayClock(stored, Date.now()) }
@@ -171,7 +347,7 @@ export function useKlondikeGame(drawCount: 1 | 3, round: SolitaireRoundMode) {
     return () => {
       cancelled = true
     }
-  }, [drawCount, round, storageKey])
+  }, [drawCount, round, roundDate, storageKey])
 
   React.useLayoutEffect(() => {
     stateRef.current = boardState
@@ -505,11 +681,25 @@ export function useKlondikeGame(drawCount: 1 | 3, round: SolitaireRoundMode) {
     cancelFoundationFlyQueue()
     clearFoundationFlyMode()
     const seed =
-      round === "daily" ? klondikeDailySeed(new Date(), drawCount) : null
+      round === "daily" ? klondikeDailySeed(roundDate, drawCount) : null
     setState(createKlondikeGame({ drawCount, seed }))
     setSelection(null)
     setFeedback(null)
-  }, [cancelFoundationFlyQueue, clearFoundationFlyMode, drawCount, round])
+  }, [
+    cancelFoundationFlyQueue,
+    clearFoundationFlyMode,
+    drawCount,
+    round,
+    roundDate,
+  ])
+
+  const startNewPuzzle = React.useCallback(() => {
+    cancelFoundationFlyQueue()
+    clearFoundationFlyMode()
+    setSelection(null)
+    setFeedback(null)
+    resetDailyPuzzle()
+  }, [cancelFoundationFlyQueue, clearFoundationFlyMode, resetDailyPuzzle])
 
   const layout = klondikeLayoutId(drawCount)
   const won = ready && state?.status === "won" ? state : null
@@ -518,6 +708,7 @@ export function useKlondikeGame(drawCount: 1 | 3, round: SolitaireRoundMode) {
     variant: layout,
     status: ready && state ? state.status : null,
     isDaily: round === "daily",
+    completionDate: round === "daily" ? roundDate : undefined,
     moves: won ? won.moves : undefined,
     time: won ? Math.floor(won.elapsedMs / 1000) : undefined,
   })
@@ -539,5 +730,10 @@ export function useKlondikeGame(drawCount: 1 | 3, round: SolitaireRoundMode) {
     clearSelection,
     newGame,
     foundationFly,
+    rollover: {
+      showBanner,
+      dismiss: dismissRollover,
+      startNewPuzzle,
+    },
   }
 }

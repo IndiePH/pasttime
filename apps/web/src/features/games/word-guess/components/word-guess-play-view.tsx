@@ -28,6 +28,7 @@ import {
   useWordGuessLexicon,
 } from "@/features/games/lexicon/use-word-guess-lexicon"
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
+import { GameDailyRolloverNotice } from "@/features/games/components/game-daily-rollover-banner"
 import { GameContentPanel } from "@/features/games/components/game-content-panel"
 import {
   GamePlayCard,
@@ -138,7 +139,7 @@ function WordGuessPlayCard({
 
   const rankings = usePostSolveRankings(
     "word-guess",
-    undefined,
+    resultsOpen,
     round.status === "won" ? round.guesses.length : undefined
   )
 
@@ -273,7 +274,10 @@ function WordGuessPlayCard({
         />
         <ComparativeRankingsList rankings={rankings} />
         {round.status === "won" && shareText ? (
-          <WordGuessShareVisual guesses={round.guesses} />
+          <WordGuessShareVisual
+            guesses={round.guesses}
+            maxTries={round.maxTries}
+          />
         ) : null}
       </GamePostSolveDialog>
     </>
@@ -386,12 +390,15 @@ function WordGuessPlaySessionReady({
         </GamePlayFooterActions>
       }
     >
-      <WordGuessPlayCard
-        wordLength={wordLength}
-        roundMode={roundMode}
-        hardMode={appliedHardMode}
-        session={session}
-      />
+      <>
+        <GameDailyRolloverNotice rollover={session.rollover} />
+        <WordGuessPlayCard
+          wordLength={wordLength}
+          roundMode={roundMode}
+          hardMode={appliedHardMode}
+          session={session}
+        />
+      </>
     </GamePlaySection>
   )
 }

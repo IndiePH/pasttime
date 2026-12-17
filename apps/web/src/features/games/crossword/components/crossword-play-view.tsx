@@ -34,7 +34,6 @@ import {
   type CrosswordDirection,
   type CrosswordGridSize,
 } from "@pasttime/domain/games/crossword"
-import { isNewDay } from "@pasttime/domain/daily"
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
 import { GameContentPanel } from "@/features/games/components/game-content-panel"
 import { PlayClockReadout } from "@/features/games/components/play-clock-readout"
@@ -43,7 +42,8 @@ import {
   GamePlayCardContent,
   GamePlayCardHeader,
 } from "@/features/games/components/game-play-card"
-import { GameDailyRolloverBanner } from "@/features/games/components"
+import { GameDailyRolloverNotice } from "@/features/games/components"
+import type { DailyRolloverControls } from "@/features/games/hooks/use-daily-rollover"
 import { GamePlayFooterActions } from "@/features/games/components/game-play-footer-actions"
 import { GamePlaySection } from "@/features/games/components/game-play-section"
 import { GamePlayShell } from "@/features/games/components/game-play-shell"
@@ -241,6 +241,7 @@ export function CrosswordPlaySession({
       direction={crossword.direction}
       setDirection={crossword.setDirection}
       activeClue={crossword.activeClue}
+      rollover={crossword.rollover}
     />
   )
 }
@@ -255,6 +256,7 @@ type CrosswordPlaySessionReadyProps = CrosswordPlaySessionProps & {
   direction: ReturnType<typeof useCrosswordGame>["direction"]
   setDirection: ReturnType<typeof useCrosswordGame>["setDirection"]
   activeClue: ReturnType<typeof useCrosswordGame>["activeClue"]
+  rollover: DailyRolloverControls
 }
 
 function CrosswordPlaySessionReady({
@@ -271,6 +273,7 @@ function CrosswordPlaySessionReady({
   direction,
   setDirection,
   activeClue,
+  rollover,
 }: CrosswordPlaySessionReadyProps) {
   const {
     showErrors,
@@ -316,49 +319,6 @@ function CrosswordPlaySessionReady({
     observer.observe(el)
     return () => observer.disconnect()
   }, [gridSize, gameState.puzzle.id])
-
-  // Daily rollover detection (D-02, D-03)
-  const [showRollover, setShowRollover] = useState(false)
-  // Reset the banner when switching away from daily mode (adjust state during
-  // render — the React-recognised pattern, avoids setState-in-effect).
-  const [prevMode, setPrevMode] = useState<"daily" | "random">(mode)
-  if (mode !== prevMode) {
-    setPrevMode(mode)
-    if (mode !== "daily") setShowRollover(false)
-  }
-  // Seed initialised lazily inside the effect to avoid calling Date.now during
-  // render (impure).
-  const dailySeedRef = useRef<number | null>(null)
-
-  useEffect(() => {
-    if (mode !== "daily") return
-
-    if (dailySeedRef.current === null) {
-      dailySeedRef.current = Date.now()
-    }
-
-    // Check on focus — common case: user returns to tab after midnight
-    const handleFocus = () => {
-      if (
-        dailySeedRef.current !== null &&
-        isNewDay(dailySeedRef.current, Date.now())
-      ) {
-        setShowRollover(true)
-      }
-    }
-
-    // Also check periodically (every 60s) for long-lived tabs
-    const interval = setInterval(handleFocus, 60_000)
-
-    // Initial check
-    handleFocus()
-
-    window.addEventListener("focus", handleFocus)
-    return () => {
-      window.removeEventListener("focus", handleFocus)
-      clearInterval(interval)
-    }
-  }, [mode])
 
   // Recompute status after each input when auto-check is on.
   useEffect(() => {
@@ -447,17 +407,7 @@ function CrosswordPlaySessionReady({
       }
     >
       <>
-        {showRollover && mode === "daily" && (
-          <div className="mx-auto mb-4 w-full max-w-md">
-            <GameDailyRolloverBanner
-              onNewPuzzle={() => {
-                newPuzzle()
-                setShowRollover(false)
-              }}
-              onDismiss={() => setShowRollover(false)}
-            />
-          </div>
-        )}
+        <GameDailyRolloverNotice rollover={rollover} />
         <GamePlayCard
           inset={SIDE_INSET}
           className="crossword-vars"

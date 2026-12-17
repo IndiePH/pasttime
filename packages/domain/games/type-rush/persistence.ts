@@ -53,6 +53,14 @@ export function parseStoredTypeRushRound(
     return null
   }
 
+  if (status === "won" && startedAt !== null) {
+    return null
+  }
+
+  if (!isStoredTypingEntriesConsistent(typing, text)) {
+    return null
+  }
+
   const typedState = typing as TypeRushRoundState["typing"]
   return {
     promptId,
@@ -90,6 +98,7 @@ function isStoredTypingState(
     !Array.isArray(entries) ||
     !Number.isInteger(cursor) ||
     cursor !== entries.length ||
+    cursor > text.length ||
     (status === "won" && !complete) ||
     (status === "playing" && complete) ||
     complete !== cursor >= text.length
@@ -109,6 +118,22 @@ function isStoredTypingState(
       item.actual.length === 1 &&
       typeof item.correct === "boolean"
     )
+  })
+}
+
+/** Each entry must match the next source character and report correctness honestly. */
+function isStoredTypingEntriesConsistent(
+  typing: unknown,
+  text: string
+): boolean {
+  const entries = (typing as { entries: Array<Record<string, unknown>> })
+    .entries
+
+  return entries.every((entry, index) => {
+    const expected = text[index]
+    const actual = entry.actual as string
+    const correct = expected.toLocaleLowerCase() === actual.toLocaleLowerCase()
+    return entry.expected === expected && entry.correct === correct
   })
 }
 

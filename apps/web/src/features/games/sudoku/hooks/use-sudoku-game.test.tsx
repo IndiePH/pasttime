@@ -371,6 +371,38 @@ describe("useSudokuGame — win + engagement + timer", () => {
     })
   })
 
+  it("records a daily win after UTC midnight under the round's date", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date("2026-12-16T23:30:00.000Z"))
+    try {
+      const roundDate = new Date("2026-12-16T23:30:00.000Z")
+      const dailyKey = getSudokuStorageKey("easy", "daily", roundDate)
+      const dailyNearWin = buildNearWinState("daily")
+      storageMap.set(dailyKey, dailyNearWin.state)
+      const { result } = await mountReady("daily")
+
+      vi.setSystemTime(new Date("2026-12-17T00:05:00.000Z"))
+      act(() => {
+        window.dispatchEvent(new Event("focus"))
+      })
+      expect(result.current.rollover.showBanner).toBe(true)
+
+      act(() => {
+        result.current.placeDigit(dailyNearWin.missingDigit as never)
+      })
+
+      await waitFor(() => {
+        const completions = storageMap.get("sudoku:daily:completions") as
+          | { date: string }[]
+          | undefined
+        expect(completions).toHaveLength(1)
+        expect(completions?.[0]?.date).toBe("2026-12-16")
+      })
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it("elapsedMs increases every second while playing, then freezes on win", async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date("2026-07-19T00:00:00.000Z"))

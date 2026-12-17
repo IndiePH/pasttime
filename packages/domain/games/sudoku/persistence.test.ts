@@ -1,12 +1,20 @@
 import { describe, expect, it } from "vitest"
 
 import { fillGrid } from "./generate"
-import { placeSudokuDigit, createSudokuGame, selectSudokuCell, toggleSudokuCandidate } from "./game"
+import {
+  placeSudokuDigit,
+  createSudokuGame,
+  selectSudokuCell,
+  toggleSudokuCandidate,
+} from "./game"
 import { getSudokuStorageKey, parseStoredSudokuGame } from "./persistence"
 import { createSudokuRng } from "./rng"
 import type { SudokuGameState, SudokuGrid, SudokuPuzzle } from "./types"
 
-function buildPuzzle(solution: SudokuGrid, emptyIndexes: number[]): SudokuPuzzle {
+function buildPuzzle(
+  solution: SudokuGrid,
+  emptyIndexes: number[]
+): SudokuPuzzle {
   const givens = solution.slice()
   for (const i of emptyIndexes) givens[i] = 0
   return {
@@ -32,13 +40,21 @@ function buildValidState(): SudokuGameState {
 
 describe("getSudokuStorageKey", () => {
   it("builds the daily key from difficulty and the daily seed", () => {
-    const key = getSudokuStorageKey("medium", "daily", new Date("2026-06-11T12:00:00Z"))
+    const key = getSudokuStorageKey(
+      "medium",
+      "daily",
+      new Date("2026-06-11T12:00:00Z")
+    )
 
     expect(key).toBe("sudoku:daily:medium:20260611")
   })
 
   it("builds the random key from difficulty only, ignoring the date", () => {
-    const key = getSudokuStorageKey("hard", "random", new Date("2026-06-11T12:00:00Z"))
+    const key = getSudokuStorageKey(
+      "hard",
+      "random",
+      new Date("2026-06-11T12:00:00Z")
+    )
 
     expect(key).toBe("sudoku:random:hard")
   })
@@ -169,6 +185,77 @@ describe("parseStoredSudokuGame", () => {
   })
 })
 
+describe("parseStoredSudokuGame — corrupted saves", () => {
+  type Corrupt = (state: SudokuGameState) => SudokuGameState
+
+  const corruptionCases: Array<[string, Corrupt]> = [
+    [
+      "a solution with a duplicate digit",
+      (state) => {
+        const next = structuredClone(state)
+        next.puzzle.solution[1] = next.puzzle.solution[0]!
+        return next
+      },
+    ],
+    [
+      "a given clue that conflicts with the solution",
+      (state) => {
+        const next = structuredClone(state)
+        const index = 4
+        next.puzzle.givens[index] = (next.puzzle.solution[index]! % 9) + 1
+        return next
+      },
+    ],
+    [
+      "a given flag that does not match the puzzle givens",
+      (state) => {
+        const next = structuredClone(state)
+        next.cells[4]!.given = false
+        return next
+      },
+    ],
+    [
+      "a filled cell that still has candidates",
+      (state) => {
+        const next = structuredClone(state)
+        next.cells[0]!.candidates = [1]
+        return next
+      },
+    ],
+    [
+      "duplicate candidate digits",
+      (state) => {
+        const next = structuredClone(state)
+        next.cells[1]!.candidates = [5, 5]
+        return next
+      },
+    ],
+    [
+      "won status with unsolved cells",
+      (state) => ({ ...state, status: "won" }),
+    ],
+    [
+      "a state difficulty that differs from the puzzle",
+      (state) => ({ ...state, difficulty: "medium" }),
+    ],
+    [
+      "an undo snapshot with changed givens",
+      (state) => {
+        const next = structuredClone(state)
+        next.undoStack[0]![4]!.given = false
+        return next
+      },
+    ],
+    ["negative elapsed time", (state) => ({ ...state, elapsedMs: -1 })],
+  ]
+
+  it.each(corruptionCases)("rejects %s", (_label, corrupt) => {
+    const stored = corrupt(structuredClone(buildValidState()))
+
+    expect(parseStoredSudokuGame(stored, "hard", "daily")).toBeNull()
+  })
+})
+
 describe("parseStoredSudokuGame — timer hydration", () => {
   it("resets startedAt to `now` for a playing round instead of continuing from a stale wall-clock timestamp", () => {
     const puzzle = buildPuzzle(SOLUTION, [0])
@@ -187,7 +274,10 @@ describe("parseStoredSudokuGame — timer hydration", () => {
 
   it("carries over an accumulated elapsedMs base across a hydrate instead of losing in-session progress", () => {
     const puzzle = buildPuzzle(SOLUTION, [0])
-    const state = { ...createSudokuGame(puzzle, "daily", { now: 1_000 }), elapsedMs: 45_000 }
+    const state = {
+      ...createSudokuGame(puzzle, "daily", { now: 1_000 }),
+      elapsedMs: 45_000,
+    }
     const stored = JSON.parse(JSON.stringify(state))
 
     const parsed = parseStoredSudokuGame(stored, "easy", "daily", 999_999)

@@ -12,7 +12,7 @@ import { livePlayElapsedMs } from "@pasttime/domain/games/shared/play-clock"
 
 import { PlayClockReadout } from "@/features/games/components/play-clock-readout"
 
-import { useCrosswordGame } from "./use-crossword-game"
+import { getCrosswordStorageKey, useCrosswordGame } from "./use-crossword-game"
 
 const mockCreateHydratedCrosswordGameState = vi.fn()
 
@@ -506,19 +506,78 @@ describe("mode-awareness: newPuzzle", () => {
 })
 
 // ---------------------------------------------------------------------------
-// mode-awareness: dailyRolloverDetected
-// ---------------------------------------------------------------------------
-describe("mode-awareness: dailyRolloverDetected", () => {
+describe("useCrosswordGame saved-state validation", () => {
   beforeEach(() => {
     storageMap.clear()
+    mockCreateHydratedCrosswordGameState.mockClear()
     mockCreateHydratedCrosswordGameState.mockResolvedValue(buildTestGameState())
   })
 
-  it("returns dailyRolloverDetected initially false", async () => {
-    const { result } = renderHook(() => useCrosswordGame(15, "daily"))
-    await waitFor(() => expect(result.current.loadStatus).toBe("ready"))
-    expect(result.current.dailyRolloverDetected).toBe(false)
-  })
+  const corruptionCases: Array<
+    [string, (state: ReturnType<typeof buildTestGameState>) => unknown]
+  > = [
+    [
+      "duplicate clue ids",
+      (state) => ({
+        ...state,
+        puzzle: {
+          ...state.puzzle,
+          down: [{ ...state.puzzle.down[0]!, id: state.puzzle.across[0]!.id }],
+        },
+      }),
+    ],
+    [
+      "clue answer that does not match the grid",
+      (state) => {
+        const next = structuredClone(state)
+        next.puzzle.grid[0]![0]!.answerLetter = "X"
+        return next
+      },
+    ],
+    [
+      "letter cell without an answer letter",
+      (state) => {
+        const next = structuredClone(state)
+        delete next.puzzle.grid[0]![0]!.answerLetter
+        return next
+      },
+    ],
+    [
+      "input on a block cell",
+      (state) => ({ ...state, inputs: { "1,1": "A" } }),
+    ],
+    [
+      "input outside the grid",
+      (state) => ({ ...state, inputs: { "9,9": "A" } }),
+    ],
+    [
+      "won status with an unsolved grid",
+      (state) => ({ ...state, status: "won" }),
+    ],
+    [
+      "cell coordinates that do not match its grid position",
+      (state) => {
+        const next = structuredClone(state)
+        next.puzzle.grid[2]![2]!.row = 0
+        return next
+      },
+    ],
+  ]
+
+  it.each(corruptionCases)(
+    "rejects a corrupted save with %s",
+    async (_label, corrupt) => {
+      storageMap.set(STORAGE_KEY, corrupt(buildTestGameState()))
+
+      const { result } = await mountHook()
+
+      expect(mockCreateHydratedCrosswordGameState).toHaveBeenCalled()
+      expect(result.current.gameState?.puzzle).toEqual(
+        buildTestGameState().puzzle
+      )
+      expect(result.current.gameState?.inputs).toEqual({})
+    }
+  )
 })
 
 describe("useCrosswordGame — play clock", () => {
@@ -622,7 +681,7 @@ describe("useCrosswordGame — play clock", () => {
   it("keeps idle time when leaving and does not count time away", async () => {
     const start = new Date("2026-07-19T00:00:00.000Z")
     vi.setSystemTime(start)
-    const dailyKey = "crossword:15:daily"
+    const dailyKey = getCrosswordStorageKey(15, "daily")
     const first = renderHook(() => useCrosswordGame(15, "daily"))
     await act(async () => {
       await vi.advanceTimersByTimeAsync(0)

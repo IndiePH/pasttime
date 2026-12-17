@@ -54,6 +54,11 @@ vi.mock("@/features/games/type-rush/hooks/use-type-rush-game", () => ({
     submitCharacter: vi.fn(),
     backspaceCharacter: mockBackspaceCharacter,
     restart: vi.fn(),
+    rollover: {
+      showBanner: false,
+      dismiss: vi.fn(),
+      startNewPuzzle: vi.fn(),
+    },
   }),
 }))
 

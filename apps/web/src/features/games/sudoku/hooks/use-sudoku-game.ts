@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 
 import { useEngagementRecorder } from "@/features/games/hooks/use-engagement-recorder"
+import { useDailyRollover } from "@/features/games/hooks/use-daily-rollover"
 import { useSealPlayClockOnLeave } from "@/features/games/hooks/use-seal-play-clock-on-leave"
 import { useStorage } from "@/infrastructure/storage"
 import { getDailySeed } from "@pasttime/domain/daily"
@@ -71,9 +72,11 @@ export function useSudokuGame(
   mode: SudokuRoundMode
 ) {
   const storage = useStorage()
+  const dailyRollover = useDailyRollover(mode === "daily")
+  const { roundDate } = dailyRollover
   const storageKey = useMemo(
-    () => getSudokuStorageKey(difficulty, mode),
-    [difficulty, mode]
+    () => getSudokuStorageKey(difficulty, mode, roundDate),
+    [difficulty, mode, roundDate]
   )
 
   const [state, setState] = useState<SudokuGameState | null>(null)
@@ -101,8 +104,7 @@ export function useSudokuGame(
       }
     }
 
-    const seed =
-      mode === "daily" ? getDailySeed(new Date()) : randomSudokuSeed()
+    const seed = mode === "daily" ? getDailySeed(roundDate) : randomSudokuSeed()
 
     void generateSudokuInWorker(difficulty, seed)
       .then((puzzle) => {
@@ -124,7 +126,7 @@ export function useSudokuGame(
     return () => {
       cancelled = true
     }
-  }, [difficulty, mode, storageKey, retryCount]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [difficulty, mode, roundDate, storageKey, retryCount]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Persist on every state change — both daily AND random modes resume,
   // unlike crossword's ephemeral endless mode. Guarded on `loadedKey` so a
@@ -205,6 +207,7 @@ export function useSudokuGame(
     status: visibleState?.status ?? "playing",
     isDaily: mode === "daily",
     time: Math.floor((visibleState?.elapsedMs ?? 0) / 1000),
+    completionDate: mode === "daily" ? roundDate : undefined,
   })
 
   return {
@@ -218,5 +221,10 @@ export function useSudokuGame(
     toggleCandidateMode,
     setAutoCandidates,
     undo,
+    rollover: {
+      showBanner: dailyRollover.showBanner,
+      dismiss: dailyRollover.dismiss,
+      startNewPuzzle: dailyRollover.startNewPuzzle,
+    },
   }
 }

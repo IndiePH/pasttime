@@ -99,6 +99,11 @@ function renderSession(
         toggleCandidateMode={vi.fn()}
         setAutoCandidates={vi.fn()}
         undo={vi.fn()}
+        rollover={{
+          showBanner: false,
+          dismiss: vi.fn(),
+          startNewPuzzle: vi.fn(),
+        }}
       />
     </SudokuPlayPreferencesProvider>
   )

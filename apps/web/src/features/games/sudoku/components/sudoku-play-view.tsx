@@ -27,6 +27,7 @@ import {
 } from "@pasttime/domain/games/sudoku"
 
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
+import { GameDailyRolloverNotice } from "@/features/games/components/game-daily-rollover-banner"
 import { GameContentPanel } from "@/features/games/components/game-content-panel"
 import {
   GamePlayCard,
@@ -46,6 +47,7 @@ import {
   buildGameShareUrl,
   GameShareCopyButton,
 } from "@/features/games/components/game-share-copy-button"
+import type { DailyRolloverControls } from "@/features/games/hooks/use-daily-rollover"
 import { useDailyPostSolveDialog } from "@/features/games/hooks/use-daily-post-solve-dialog"
 import { usePostSolveRankings } from "@/features/games/hooks/use-post-solve-rankings"
 import { useStorage } from "@/infrastructure/storage"
@@ -90,6 +92,7 @@ export interface SudokuPlaySessionReadyProps {
   toggleCandidateMode: () => void
   setAutoCandidates: (on: boolean) => void
   undo: () => void
+  rollover: DailyRolloverControls
 }
 
 export function SudokuPlaySessionReady({
@@ -104,6 +107,7 @@ export function SudokuPlaySessionReady({
   toggleCandidateMode,
   setAutoCandidates,
   undo,
+  rollover,
 }: SudokuPlaySessionReadyProps) {
   const { autoCandidates } = useSudokuPlayPreferences()
   const storage = useStorage()
@@ -168,6 +172,7 @@ export function SudokuPlaySessionReady({
         </GamePlayFooterActions>
       }
     >
+      <GameDailyRolloverNotice rollover={rollover} />
       <GamePlayCard inset={SIDE_INSET} className="sudoku-vars">
         <GamePlayCardHeader>
           <div className="flex items-center justify-between gap-3">
@@ -335,6 +340,7 @@ function SudokuPlaySession({
       toggleCandidateMode={sudoku.toggleCandidateMode}
       setAutoCandidates={sudoku.setAutoCandidates}
       undo={sudoku.undo}
+      rollover={sudoku.rollover}
     />
   )
 }

@@ -25,6 +25,7 @@ import {
 } from "@pasttime/domain/games/solitaire"
 import { formatPlayElapsed } from "@pasttime/domain/games/shared/play-clock"
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
+import { GameDailyRolloverNotice } from "@/features/games/components/game-daily-rollover-banner"
 import { ComparativeRankingsList } from "@/features/games/components/comparative-rankings-list"
 import { GamePlayFooterActions } from "@/features/games/components/game-play-footer-actions"
 import { GamePlaySection } from "@/features/games/components/game-play-section"
@@ -37,6 +38,7 @@ import {
   buildGameShareUrl,
   GameShareCopyButton,
 } from "@/features/games/components/game-share-copy-button"
+import type { DailyRolloverControls } from "@/features/games/hooks/use-daily-rollover"
 import { useDailyPostSolveDialog } from "@/features/games/hooks/use-daily-post-solve-dialog"
 import { usePostSolveRankings } from "@/features/games/hooks/use-post-solve-rankings"
 import { SolitairePlayPreferencesProvider } from "@/features/games/solitaire/context/solitaire-play-preferences-context"
@@ -65,6 +67,7 @@ interface SolitaireRoundViewProps {
   elapsedLabel: string
   shareText: string | null
   onNewGame: () => void
+  rollover: DailyRolloverControls
   children: ReactNode
 }
 
@@ -78,6 +81,7 @@ function SolitaireRoundView({
   elapsedLabel,
   shareText,
   onNewGame,
+  rollover,
   children,
 }: SolitaireRoundViewProps) {
   const isDailyWin =
@@ -116,6 +120,7 @@ function SolitaireRoundView({
         </GamePlayFooterActions>
       }
     >
+      <GameDailyRolloverNotice rollover={rollover} />
       {children}
       <GamePostSolveDialog
         open={resultsOpen}
@@ -183,6 +188,7 @@ function KlondikePlayInner({
       elapsedLabel={elapsedLabel}
       shareText={shareText}
       onNewGame={klondike.newGame}
+      rollover={klondike.rollover}
     >
       <KlondikePlayCard session={klondike} />
     </SolitaireRoundView>
@@ -221,6 +227,7 @@ function FreeCellPlayInner({
       elapsedLabel={elapsedLabel}
       shareText={shareText}
       onNewGame={freecell.newGame}
+      rollover={freecell.rollover}
     >
       <FreeCellPlayCard session={freecell} />
     </SolitaireRoundView>

@@ -30,6 +30,12 @@ interface UseEngagementRecorderParams {
   moves?: number
   /** Optional guess distribution array (word guess) */
   guessDistribution?: number[]
+  /**
+   * UTC date of the completed daily round. Defaults to the current date.
+   * Pass the round's date so a win after midnight is not recorded under the
+   * new day.
+   */
+  completionDate?: Date
 }
 
 /**
@@ -59,6 +65,7 @@ export function useEngagementRecorder({
   time,
   moves,
   guessDistribution,
+  completionDate,
 }: UseEngagementRecorderParams): void {
   const storage = useStorage()
   const prevStatusRef = useRef<string | null>(null)
@@ -76,12 +83,13 @@ export function useEngagementRecorder({
     // Only record terminal statuses
     if (status !== "won" && status !== "lost") return
 
+    const recordedAt = new Date()
     const completion: DailyCompletion = {
-      date: getDateString(new Date()),
+      date: getDateString(completionDate ?? recordedAt),
       game: gameId,
       variant,
       status,
-      timestamp: Date.now(),
+      timestamp: recordedAt.getTime(),
       ...(time !== undefined && { time }),
       ...(moves !== undefined && { moves }),
       ...(guessDistribution !== undefined && { guessDistribution }),
@@ -107,6 +115,7 @@ export function useEngagementRecorder({
     time,
     moves,
     guessDistribution,
+    completionDate,
     storage,
   ])
 }

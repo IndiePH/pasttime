@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
+import { GameDailyRolloverNotice } from "@/features/games/components/game-daily-rollover-banner"
 import { useTypingHandheldNotice } from "@/features/games/components/typing-handheld-notice"
 import { GamePlayFooterActions } from "@/features/games/components/game-play-footer-actions"
 import { GamePlayShell } from "@/features/games/components/game-play-shell"
@@ -105,6 +106,8 @@ export function TypeRushPlayView({ game, modeLabel }: TypeRushPlayViewProps) {
         subtitle={`${modeLabel} · ${formatTypeRushRoundModeLabel(mode)} · ${formatTypeRushContentTypeLabel(contentType)}`}
         density="compact"
       />
+
+      <GameDailyRolloverNotice rollover={typeRush.rollover} />
 
       <Card data-play-field className="mt-6 w-full text-left">
         <CardHeader className="gap-3">

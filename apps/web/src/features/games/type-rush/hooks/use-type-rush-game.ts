@@ -17,6 +17,7 @@ import {
   type TypeRushRoundState,
 } from "@pasttime/domain/games/type-rush"
 import { useEngagementRecorder } from "@/features/games/hooks/use-engagement-recorder"
+import { useDailyRollover } from "@/features/games/hooks/use-daily-rollover"
 import { useStorage } from "@/infrastructure/storage"
 
 function useLiveElapsed(round: TypeRushRoundState | null): number {
@@ -82,9 +83,11 @@ export function useTypeRushGame(
   fresh = false
 ) {
   const storage = useStorage()
+  const dailyRollover = useDailyRollover(mode === "daily")
+  const { roundDate } = dailyRollover
   const storageKey = React.useMemo(
-    () => getTypeRushStorageKey(mode, new Date(), contentType),
-    [contentType, mode]
+    () => getTypeRushStorageKey(mode, roundDate, contentType),
+    [contentType, mode, roundDate]
   )
   const [round, setRound] = React.useState<TypeRushRoundState | null>(null)
   const [loadedKey, setLoadedKey] = React.useState<string | null>(null)
@@ -101,7 +104,13 @@ export function useTypeRushGame(
             contentType
           )
     const nextRound =
-      stored ?? createTypeRushRound({ mode, contentType, now: Date.now() })
+      stored ??
+      createTypeRushRound({
+        mode,
+        contentType,
+        date: roundDate,
+        now: Date.now(),
+      })
 
     queueMicrotask(() => {
       if (cancelled) return
@@ -112,7 +121,7 @@ export function useTypeRushGame(
     return () => {
       cancelled = true
     }
-  }, [contentType, fresh, mode, storage, storageKey])
+  }, [contentType, fresh, mode, roundDate, storage, storageKey])
 
   const persist = React.useCallback(
     (next: TypeRushRoundState) => {
@@ -121,13 +130,15 @@ export function useTypeRushGame(
     [storage, storageKey]
   )
 
-  React.useEffect(() => {
-    if (round && loadedKey === storageKey) {
-      persist(round)
-    }
-  }, [loadedKey, persist, round, storageKey])
+  const visibleRound = loadedKey === storageKey ? round : null
 
-  useSealTypeRushOnLeave(round, persist)
+  React.useEffect(() => {
+    if (visibleRound) {
+      persist(visibleRound)
+    }
+  }, [persist, visibleRound])
+
+  useSealTypeRushOnLeave(visibleRound, persist)
 
   const submitCharacter = React.useCallback((actual: string) => {
     setRound((previous) => {
@@ -150,13 +161,19 @@ export function useTypeRushGame(
     setLoadedKey(null)
     setRound(null)
     queueMicrotask(() => {
-      setRound(createTypeRushRound({ mode, contentType, now: Date.now() }))
+      setRound(
+        createTypeRushRound({
+          mode,
+          contentType,
+          date: roundDate,
+          now: Date.now(),
+        })
+      )
       setLoadedKey(storageKey)
     })
-  }, [contentType, mode, storage, storageKey])
+  }, [contentType, mode, roundDate, storage, storageKey])
 
   const elapsedMs = useLiveElapsed(round)
-  const visibleRound = loadedKey === storageKey ? round : null
   const metrics = visibleRound ? getTypeRushMetrics(visibleRound) : null
 
   useEngagementRecorder({
@@ -169,6 +186,7 @@ export function useTypeRushGame(
       visibleRound?.status === "won"
         ? Math.floor(visibleRound.elapsedMs / 1000)
         : undefined,
+    completionDate: mode === "daily" ? roundDate : undefined,
   })
 
   return {
@@ -179,5 +197,10 @@ export function useTypeRushGame(
     submitCharacter,
     backspaceCharacter,
     restart,
+    rollover: {
+      showBanner: dailyRollover.showBanner,
+      dismiss: dailyRollover.dismiss,
+      startNewPuzzle: dailyRollover.startNewPuzzle,
+    },
   }
 }

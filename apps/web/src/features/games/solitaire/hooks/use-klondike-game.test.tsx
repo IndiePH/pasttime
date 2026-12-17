@@ -29,6 +29,10 @@ vi.mock("@/infrastructure/storage", () => {
   }
 })
 
+vi.mock("@/features/games/solitaire/lib/klondike-pile-geometry", () => ({
+  waitForNextPaint: () => new Promise<void>(() => {}),
+}))
+
 vi.mock(
   "@/features/games/solitaire/context/solitaire-play-preferences-context",
   () => ({
@@ -46,6 +50,40 @@ function boardSignature(state: KlondikeState): string {
     ...state.tableau.flatMap((column) => column.map((card) => card.id)),
     ...state.stock.map((card) => card.id),
   ].join(",")
+}
+
+function fullStateSignature(state: KlondikeState): string {
+  const cards = (pile: KlondikeState["stock"] | null) =>
+    (pile ?? []).map((card) => `${card.id}:${card.faceUp}`)
+  return JSON.stringify({
+    stock: cards(state.stock),
+    waste: cards(state.waste),
+    foundations: state.foundations.map(cards),
+    tableau: state.tableau.map(cards),
+  })
+}
+
+function solvedKlondikeState(seed: number, drawCount: 1 | 3): KlondikeState {
+  const suits = ["club", "diamond", "heart", "spade"] as const
+  return {
+    stock: [],
+    waste: [],
+    foundations: suits.map((suit) =>
+      Array.from({ length: 13 }, (_, index) => ({
+        id: `${suit}-${index + 1}`,
+        suit,
+        rank: index + 1,
+        faceUp: true,
+      }))
+    ) as KlondikeState["foundations"],
+    tableau: [[], [], [], [], [], [], []],
+    status: "won",
+    moves: 120,
+    seed,
+    drawCount,
+    elapsedMs: 0,
+    startedAt: 0,
+  }
 }
 
 async function mountReady(drawCount: 1 | 3, round: "daily" | "random") {
@@ -90,17 +128,15 @@ describe("useKlondikeGame daily and random deals", () => {
 
   it("keeps a won daily instead of dealing again", async () => {
     const seed = klondikeDailySeed(new Date(), 1)
-    const won = {
-      ...createKlondikeGame({ seed, drawCount: 1 }),
-      status: "won" as const,
-      moves: 120,
-    }
+    const won = solvedKlondikeState(seed, 1)
     storageMap.set(getKlondikeStorageKey("klondike-draw1", "daily"), won)
 
     const { result } = await mountReady(1, "daily")
     expect(result.current.state.status).toBe("won")
     expect(result.current.state.moves).toBe(120)
-    expect(boardSignature(result.current.state)).toBe(boardSignature(won))
+    expect(fullStateSignature(result.current.state)).toBe(
+      fullStateSignature(won)
+    )
   })
 
   it("deals a different board for draw 3 on the same day", async () => {
@@ -166,6 +202,80 @@ describe("useKlondikeGame daily and random deals", () => {
   })
 })
 
+describe("useKlondikeGame saved-state validation", () => {
+  beforeEach(() => {
+    storageMap.clear()
+  })
+
+  const corruptionCases: Array<
+    [string, (state: KlondikeState) => KlondikeState]
+  > = [
+    [
+      "duplicate cards",
+      (state) => {
+        const next = structuredClone(state)
+        next.stock[1] = { ...next.stock[0]! }
+        return next
+      },
+    ],
+    [
+      "wrong total card count",
+      (state) => {
+        const next = structuredClone(state)
+        next.stock.pop()
+        return next
+      },
+    ],
+    [
+      "invalid foundation pile",
+      (state) => {
+        const next = structuredClone(state)
+        const card = next.stock.pop()!
+        next.foundations[0] = [{ ...card, rank: 2, faceUp: true }]
+        return next
+      },
+    ],
+    [
+      "face-up card in the stock",
+      (state) => {
+        const next = structuredClone(state)
+        next.stock[0]!.faceUp = true
+        return next
+      },
+    ],
+    [
+      "face-down top tableau card",
+      (state) => {
+        const next = structuredClone(state)
+        next.tableau[0]![0]!.faceUp = false
+        return next
+      },
+    ],
+    [
+      "won status with incomplete foundations",
+      (state) => ({ ...state, status: "won" }),
+    ],
+  ]
+
+  it.each(corruptionCases)(
+    "rejects a corrupted save with %s",
+    async (_label, corrupt) => {
+      const seed = klondikeDailySeed(new Date(), 1)
+      const valid = createKlondikeGame({ seed, drawCount: 1 })
+      storageMap.set(
+        getKlondikeStorageKey("klondike-draw1", "daily"),
+        corrupt(valid)
+      )
+
+      const { result } = await mountReady(1, "daily")
+
+      expect(fullStateSignature(result.current.state)).toBe(
+        fullStateSignature(valid)
+      )
+    }
+  )
+})
+
 const COMPLETIONS_KEY = "solitaire:daily:completions"
 
 function pile(suit: "club" | "diamond" | "heart" | "spade", count: number) {
@@ -187,15 +297,7 @@ function nearWin(drawCount: 1 | 3, seed: number | null): KlondikeState {
       pile("heart", 13),
       pile("spade", 12),
     ],
-    tableau: [
-      [{ id: "held", suit: "club", rank: 2, faceUp: false }],
-      [],
-      [],
-      [],
-      [],
-      [],
-      [],
-    ],
+    tableau: [[], [], [], [], [], [], []],
     status: "playing",
     moves: 40,
     seed,

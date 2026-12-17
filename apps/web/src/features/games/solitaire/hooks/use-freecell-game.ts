@@ -26,6 +26,7 @@ import {
   reconcilePlayClock,
 } from "@pasttime/domain/games/shared/play-clock"
 import { useEngagementRecorder } from "@/features/games/hooks/use-engagement-recorder"
+import { useDailyRollover } from "@/features/games/hooks/use-daily-rollover"
 import { useSealPlayClockOnLeave } from "@/features/games/hooks/use-seal-play-clock-on-leave"
 import { useSolitairePlayPreferencesContext } from "@/features/games/solitaire/context/solitaire-play-preferences-context"
 import { useStorage } from "@/infrastructure/storage"
@@ -251,7 +252,13 @@ export function useFreeCellGame(round: SolitaireRoundMode) {
     storageRef.current = storage
   }, [storage])
   const { autoStackEnabled } = useSolitairePlayPreferencesContext()
-  const storageKey = getFreeCellStorageKey(round)
+  const {
+    roundDate,
+    showBanner,
+    dismiss: dismissRollover,
+    startNewPuzzle: resetDailyPuzzle,
+  } = useDailyRollover(round === "daily")
+  const storageKey = getFreeCellStorageKey(round, roundDate)
   // Start empty so SSR and the first client paint match. Stored boards and
   // new deals are loaded only after mount (same pattern as Klondike).
   const [state, setState] = React.useState<FreeCellState | null>(null)
@@ -270,7 +277,7 @@ export function useFreeCellGame(round: SolitaireRoundMode) {
   React.useEffect(() => {
     let cancelled = false
     const stored = storageRef.current.get<unknown>(storageKey)
-    const seed = round === "daily" ? freecellDailySeed(new Date()) : null
+    const seed = round === "daily" ? freecellDailySeed(roundDate) : null
     const resumed =
       isFreeCellState(stored) && stored.seed === seed
         ? { ...stored, ...readStoredPlayClock(stored, Date.now()) }
@@ -284,7 +291,7 @@ export function useFreeCellGame(round: SolitaireRoundMode) {
     return () => {
       cancelled = true
     }
-  }, [round, storageKey])
+  }, [round, roundDate, storageKey])
 
   React.useLayoutEffect(() => {
     stateRef.current = boardState
@@ -503,11 +510,17 @@ export function useFreeCellGame(round: SolitaireRoundMode) {
   )
 
   const newGame = React.useCallback(() => {
-    const seed = round === "daily" ? freecellDailySeed(new Date()) : null
+    const seed = round === "daily" ? freecellDailySeed(roundDate) : null
     setState(createFreeCellGame({ seed }))
     setSelection(null)
     setFeedback(null)
-  }, [round])
+  }, [round, roundDate])
+
+  const startNewPuzzle = React.useCallback(() => {
+    setSelection(null)
+    setFeedback(null)
+    resetDailyPuzzle()
+  }, [resetDailyPuzzle])
 
   const won = ready && state?.status === "won" ? state : null
   useEngagementRecorder({
@@ -515,6 +528,7 @@ export function useFreeCellGame(round: SolitaireRoundMode) {
     variant: FREECELL_LAYOUT_ID,
     status: ready && state ? state.status : null,
     isDaily: round === "daily",
+    completionDate: round === "daily" ? roundDate : undefined,
     moves: won ? won.moves : undefined,
     time: won ? Math.floor(won.elapsedMs / 1000) : undefined,
   })
@@ -534,5 +548,10 @@ export function useFreeCellGame(round: SolitaireRoundMode) {
     selectFrom,
     clearSelection,
     newGame,
+    rollover: {
+      showBanner,
+      dismiss: dismissRollover,
+      startNewPuzzle,
+    },
   }
 }

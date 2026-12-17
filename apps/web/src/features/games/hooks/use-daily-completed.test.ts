@@ -5,9 +5,12 @@ import { useStorage } from "@/infrastructure/storage"
 import type { StorageAdapter } from "@pasttime/storage"
 import { getDailySeed } from "@pasttime/domain/daily"
 import {
+  evaluateWordGuessGuess,
   getWordGuessSoloStorageKey,
   isWordGuessDailyCompleted,
 } from "@pasttime/domain/games/word-guess"
+
+const correctGuess = evaluateWordGuessGuess("ABOUT", "ABOUT")
 
 vi.mock("@/infrastructure/storage", () => ({
   useStorage: vi.fn(),
@@ -106,7 +109,7 @@ describe("useDailyCompleted", () => {
         mode: "daily",
         hardMode: false,
         maxTries: 6,
-        guesses: [],
+        guesses: [correctGuess],
         status: "won",
       },
       currentGuess: "",

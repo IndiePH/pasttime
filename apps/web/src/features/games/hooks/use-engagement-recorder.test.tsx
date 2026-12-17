@@ -122,6 +122,32 @@ describe("useEngagementRecorder", () => {
     expect(storedCompletions()).toHaveLength(0)
   })
 
+  it("records a win under the round's date when the clock is past midnight", () => {
+    const roundDate = new Date("2026-12-16T23:30:00.000Z")
+    vi.useFakeTimers({ toFake: ["Date"] })
+    vi.setSystemTime(new Date("2026-12-17T00:05:00.000Z"))
+    try {
+      const { rerender } = renderRecorder({
+        gameId: "sudoku",
+        variant: "easy",
+        status: "playing",
+        isDaily: true,
+        completionDate: roundDate,
+      })
+      rerender({
+        gameId: "sudoku",
+        variant: "easy",
+        status: "won",
+        isDaily: true,
+        completionDate: roundDate,
+      })
+
+      expect(storedCompletions("sudoku")[0]?.date).toBe("2026-12-16")
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it("does not rewrite an existing identical completion", () => {
     const existing: DailyCompletion = {
       date: new Date().toISOString().slice(0, 10),

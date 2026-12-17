@@ -420,9 +420,12 @@ describe("daily rollover banner", () => {
     expect(screen.queryByText("Daily puzzle refreshed")).not.toBeInTheDocument()
   })
 
-  it("'New Puzzle' click calls newPuzzle and hides banner", async () => {
+  it("'New Puzzle' click hides banner and keeps the session mounted", async () => {
     const { isNewDay } = await import("@pasttime/domain/daily")
-    vi.mocked(isNewDay).mockReturnValue(true)
+    vi.mocked(isNewDay)
+      .mockReset()
+      .mockReturnValueOnce(true)
+      .mockReturnValue(false)
 
     const { CrosswordPlaySession } = await import("./crossword-play-view")
 
@@ -447,12 +450,12 @@ describe("daily rollover banner", () => {
 
     await fireEvent.click(screen.getByRole("button", { name: "New Puzzle" }))
 
-    // Banner should be gone after clicking New Puzzle
-    expect(screen.queryByText("Daily puzzle refreshed")).not.toBeInTheDocument()
-    // But the session should still be mounted (progress preserved, just banner hidden).
-    // Both the page header (game.title) and the board card title render "Crossword",
-    // so assert at least one match instead of an exact single-element query.
-    expect(screen.getAllByText("Crossword").length).toBeGreaterThan(0)
+    await waitFor(() => {
+      expect(
+        screen.queryByText("Daily puzzle refreshed")
+      ).not.toBeInTheDocument()
+      expect(screen.getAllByText("Crossword").length).toBeGreaterThan(0)
+    })
   })
 
   it("'Keep Current' click hides banner without changing puzzle", async () => {
