@@ -39,7 +39,7 @@ function pileSelector(ref: KlondikePileRef): string | null {
 
 function readPileRect(
   selector: string,
-  boardRoot?: Element | null,
+  boardRoot?: Element | null
 ): KlondikePileRect | null {
   const board = getBoardRoot(boardRoot)
   const element = board?.querySelector(selector)
@@ -62,7 +62,7 @@ function readPileRect(
 
 export function getKlondikePileRect(
   ref: KlondikePileRef,
-  boardRoot?: Element | null,
+  boardRoot?: Element | null
 ): KlondikePileRect | null {
   const selector = pileSelector(ref)
   if (!selector) {
@@ -74,7 +74,7 @@ export function getKlondikePileRect(
 
 export function getKlondikeFoundationRect(
   index: KlondikeFoundationIndex,
-  boardRoot?: Element | null,
+  boardRoot?: Element | null
 ): KlondikePileRect | null {
   return readPileRect(`[data-klondike-pile="foundation-${index}"]`, boardRoot)
 }

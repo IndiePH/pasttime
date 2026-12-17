@@ -3,9 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import type { GameDefinition } from "@pasttime/domain/games"
 
-import {
-  REVERSI_MATCH_HISTORY_KEY,
-} from "../hooks/use-reversi-match-history"
+import { REVERSI_MATCH_HISTORY_KEY } from "../hooks/use-reversi-match-history"
 import { ReversiStatsView } from "./reversi-stats-view"
 
 vi.mock("@/platform/navigation", () => ({
@@ -48,7 +46,7 @@ describe("ReversiStatsView", () => {
         { blackScore: 38, whiteScore: 26, result: "win", timestamp: 1 },
         { blackScore: 29, whiteScore: 35, result: "loss", timestamp: 2 },
         { blackScore: 32, whiteScore: 32, result: "draw", timestamp: 3 },
-      ]),
+      ])
     )
 
     render(<ReversiStatsView game={game} />)
@@ -69,8 +67,8 @@ describe("ReversiStatsView", () => {
     expect(screen.getByText("No stats yet")).toBeTruthy()
     expect(
       screen.getByText(
-        "Finish a Reversi game to see your record and score margins here.",
-      ),
+        "Finish a Reversi game to see your record and score margins here."
+      )
     ).toBeTruthy()
   })
 })

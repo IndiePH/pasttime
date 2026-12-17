@@ -47,12 +47,16 @@ export function WordGuessBoard({
         return (
           <div
             key={shouldShake ? `${row.id}-${shakeTrigger}` : row.id}
-            className={cn("flex gap-1.5", shouldShake && "word-guess-row-shake")}
+            className={cn(
+              "flex gap-1.5",
+              shouldShake && "word-guess-row-shake"
+            )}
             role="row"
             aria-rowindex={rowIndex + 1}
           >
             {row.letters.map((letter, columnIndex) => {
-              const isActiveCell = rowIndex === activeRowIndex && Boolean(onSelectColumn)
+              const isActiveCell =
+                rowIndex === activeRowIndex && Boolean(onSelectColumn)
               const isSelected = isActiveCell && columnIndex === selectedColumn
               const tile = (
                 <WordGuessTile
@@ -78,7 +82,7 @@ export function WordGuessBoard({
                   type="button"
                   role="gridcell"
                   aria-selected={isSelected}
-                  className="cursor-pointer appearance-none rounded-sm border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="cursor-pointer appearance-none rounded-sm border-0 bg-transparent p-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   onClick={() => onSelectColumn(columnIndex)}
                 >
                   {tile}

@@ -48,7 +48,7 @@ export function GameIcon({
     <span
       className={cn(
         "relative inline-grid place-items-center text-primary",
-        className,
+        className
       )}
       role={title ? "img" : undefined}
       aria-label={title}

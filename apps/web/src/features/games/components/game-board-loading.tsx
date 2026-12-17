@@ -20,7 +20,7 @@ export function GameBoardLoading({
     <div
       className={cn(
         "flex min-h-[min(60vh,28rem)] w-full items-center justify-center",
-        className,
+        className
       )}
       role="status"
       aria-live="polite"

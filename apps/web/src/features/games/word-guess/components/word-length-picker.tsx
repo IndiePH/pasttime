@@ -29,7 +29,7 @@ export function WordLengthPicker(props: WordLengthPickerProps) {
   const { className, compact = false, value, onValueChange } = props
   const [lettersParam, setLettersParam] = useQueryState(
     "letters",
-    wordGuessSearchParams.letters,
+    wordGuessSearchParams.letters
   )
   const isControlled = onValueChange !== undefined
   const activeLength = isControlled
@@ -45,7 +45,9 @@ export function WordLengthPicker(props: WordLengthPickerProps) {
   }
 
   return (
-    <fieldset className={cn(compact ? "space-y-2" : "space-y-3 text-left", className)}>
+    <fieldset
+      className={cn(compact ? "space-y-2" : "space-y-3 text-left", className)}
+    >
       {compact ? (
         <legend className="sr-only">Word Length</legend>
       ) : (

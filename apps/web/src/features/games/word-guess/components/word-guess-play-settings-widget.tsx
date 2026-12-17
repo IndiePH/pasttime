@@ -51,17 +51,12 @@ export function WordGuessPlaySettingsWidget({
     >
       <div className="flex items-center justify-between gap-4 rounded-lg border p-3">
         <div className="space-y-0.5">
-          <p className="text-sm font-medium">
-            Flip-to-reveal animation
-          </p>
+          <p className="text-sm font-medium">Flip-to-reveal animation</p>
           <p className="text-xs text-muted-foreground">
             Tiles flip with a 3D animation when you submit a guess.
           </p>
         </div>
-        <Switch
-          checked={draftFlip}
-          onCheckedChange={setDraftFlip}
-        />
+        <Switch checked={draftFlip} onCheckedChange={setDraftFlip} />
       </div>
     </GameSettingsWidget>
   )

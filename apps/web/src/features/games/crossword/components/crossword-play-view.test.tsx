@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react"
 import React from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
@@ -23,8 +29,10 @@ function buildMockCrosswordState() {
           type: (row === col ? "letter" : "block") as "letter" | "block",
           row,
           col,
-          ...(row === col ? { answerLetter: "A", clueNumber: row === 0 ? 1 : undefined } : {}),
-        })),
+          ...(row === col
+            ? { answerLetter: "A", clueNumber: row === 0 ? 1 : undefined }
+            : {}),
+        }))
       ),
       across: [
         {
@@ -107,7 +115,7 @@ describe("CrosswordClues", () => {
         across={ACROSS_CLUES}
         down={DOWN_CLUES}
         blinkActiveClue={false}
-      />,
+      />
     )
 
     expect(screen.getByText("Across")).toBeInTheDocument()
@@ -120,7 +128,7 @@ describe("CrosswordClues", () => {
         across={ACROSS_CLUES}
         down={DOWN_CLUES}
         blinkActiveClue={false}
-      />,
+      />
     )
 
     expect(screen.getAllByText(/1\./).length).toBeGreaterThanOrEqual(1)
@@ -140,12 +148,12 @@ describe("CrosswordClues", () => {
         down={DOWN_CLUES}
         activeClue={activeClue}
         blinkActiveClue={false}
-      />,
+      />
     )
 
     const acrossItems = screen.getAllByRole("listitem")
     const activeLi = acrossItems.find((el) =>
-      el.textContent?.includes("Feline"),
+      el.textContent?.includes("Feline")
     )
     expect(activeLi).toBeDefined()
     expect(activeLi!.className).toContain("bg-primary/10")
@@ -162,12 +170,12 @@ describe("CrosswordClues", () => {
         down={DOWN_CLUES}
         activeClue={activeClue}
         blinkActiveClue={false}
-      />,
+      />
     )
 
     const acrossItems = screen.getAllByRole("listitem")
     const nonActiveLi = acrossItems.find((el) =>
-      el.textContent?.includes("Pets"),
+      el.textContent?.includes("Pets")
     )
     expect(nonActiveLi).toBeDefined()
     expect(nonActiveLi!.className).not.toContain("bg-primary/10")
@@ -185,12 +193,12 @@ describe("CrosswordClues", () => {
         down={DOWN_CLUES}
         activeClue={activeClue}
         blinkActiveClue={false}
-      />,
+      />
     )
 
     const acrossItems = screen.getAllByRole("listitem")
     const activeLi = acrossItems.find((el) =>
-      el.textContent?.includes("Feline"),
+      el.textContent?.includes("Feline")
     )
     expect(activeLi).toBeDefined()
     expect(scrollIntoViewMock).toHaveBeenCalled()
@@ -207,12 +215,12 @@ describe("CrosswordClues", () => {
         down={DOWN_CLUES}
         activeClue={activeClue}
         blinkActiveClue={true}
-      />,
+      />
     )
 
     const acrossItems = screen.getAllByRole("listitem")
     const activeLi = acrossItems.find((el) =>
-      el.textContent?.includes("Feline"),
+      el.textContent?.includes("Feline")
     )
     expect(activeLi).toBeDefined()
 
@@ -235,12 +243,12 @@ describe("CrosswordClues", () => {
         down={DOWN_CLUES}
         activeClue={activeClue}
         blinkActiveClue={false}
-      />,
+      />
     )
 
     const acrossItems = screen.getAllByRole("listitem")
     const activeLi = acrossItems.find((el) =>
-      el.textContent?.includes("Feline"),
+      el.textContent?.includes("Feline")
     )
     expect(activeLi).toBeDefined()
 
@@ -291,7 +299,9 @@ describe("CrosswordPlaySession", () => {
   beforeEach(() => {
     storageMap.clear()
     Element.prototype.scrollIntoView = vi.fn()
-    mockCreateHydratedCrosswordGameState.mockResolvedValue(buildMockCrosswordState())
+    mockCreateHydratedCrosswordGameState.mockResolvedValue(
+      buildMockCrosswordState()
+    )
   })
 
   afterEach(() => {
@@ -310,7 +320,7 @@ describe("CrosswordPlaySession", () => {
           gridSize={15}
           mode="random"
         />
-      </CrosswordPlayPreferencesProvider>,
+      </CrosswordPlayPreferencesProvider>
     )
 
     await waitFor(() => {
@@ -335,7 +345,7 @@ describe("CrosswordPlaySession", () => {
     // Find and click a playable cell
     const gridcells = screen.getAllByRole("gridcell")
     const playableIndex = gridcells.findIndex(
-      (el) => el.getAttribute("tabindex") === "0",
+      (el) => el.getAttribute("tabindex") === "0"
     )
     expect(playableIndex).toBeGreaterThanOrEqual(0)
 
@@ -354,7 +364,7 @@ describe("daily rollover banner", () => {
   beforeEach(() => {
     storageMap.clear()
     mockCreateHydratedCrosswordGameState.mockResolvedValue(
-      buildMockCrosswordState(),
+      buildMockCrosswordState()
     )
   })
 
@@ -376,7 +386,7 @@ describe("daily rollover banner", () => {
           gridSize={15}
           mode="daily"
         />
-      </CrosswordPlayPreferencesProvider>,
+      </CrosswordPlayPreferencesProvider>
     )
 
     await waitFor(() => {
@@ -387,7 +397,7 @@ describe("daily rollover banner", () => {
       expect(screen.getByText("Daily puzzle refreshed")).toBeInTheDocument()
     })
     expect(screen.getByText("New Puzzle")).toBeInTheDocument()
-      expect(screen.getByText("Keep Current")).toBeInTheDocument()
+    expect(screen.getByText("Keep Current")).toBeInTheDocument()
   })
 
   it("does NOT render banner for random mode even when isNewDay returns true", async () => {
@@ -404,7 +414,7 @@ describe("daily rollover banner", () => {
           gridSize={15}
           mode="random"
         />
-      </CrosswordPlayPreferencesProvider>,
+      </CrosswordPlayPreferencesProvider>
     )
 
     expect(screen.queryByText("Daily puzzle refreshed")).not.toBeInTheDocument()
@@ -424,7 +434,7 @@ describe("daily rollover banner", () => {
           gridSize={15}
           mode="daily"
         />
-      </CrosswordPlayPreferencesProvider>,
+      </CrosswordPlayPreferencesProvider>
     )
 
     await waitFor(() => {
@@ -438,9 +448,7 @@ describe("daily rollover banner", () => {
     await fireEvent.click(screen.getByRole("button", { name: "New Puzzle" }))
 
     // Banner should be gone after clicking New Puzzle
-    expect(
-      screen.queryByText("Daily puzzle refreshed"),
-    ).not.toBeInTheDocument()
+    expect(screen.queryByText("Daily puzzle refreshed")).not.toBeInTheDocument()
     // But the session should still be mounted (progress preserved, just banner hidden).
     // Both the page header (game.title) and the board card title render "Crossword",
     // so assert at least one match instead of an exact single-element query.
@@ -461,7 +469,7 @@ describe("daily rollover banner", () => {
           gridSize={15}
           mode="daily"
         />
-      </CrosswordPlayPreferencesProvider>,
+      </CrosswordPlayPreferencesProvider>
     )
 
     await waitFor(() => {
@@ -472,14 +480,10 @@ describe("daily rollover banner", () => {
       expect(screen.getByText("Daily puzzle refreshed")).toBeInTheDocument()
     })
 
-    await fireEvent.click(
-      screen.getByRole("button", { name: "Keep Current" }),
-    )
+    await fireEvent.click(screen.getByRole("button", { name: "Keep Current" }))
 
     // Banner should be gone after dismissing
-    expect(
-      screen.queryByText("Daily puzzle refreshed"),
-    ).not.toBeInTheDocument()
+    expect(screen.queryByText("Daily puzzle refreshed")).not.toBeInTheDocument()
   })
 })
 
@@ -496,31 +500,29 @@ describe("generator error boundary", () => {
   }
 
   it("catches errors and shows error card", async () => {
-    const { CrosswordPlaySessionErrorBoundary } = await import(
-      "./crossword-play-view",
-    )
+    const { CrosswordPlaySessionErrorBoundary } =
+      await import("./crossword-play-view")
 
     render(
       <CrosswordPlaySessionErrorBoundary>
         <ThrowingChild />
-      </CrosswordPlaySessionErrorBoundary>,
+      </CrosswordPlaySessionErrorBoundary>
     )
 
     expect(screen.getByText("Could not generate puzzle")).toBeInTheDocument()
     expect(
       screen.getByText(
-        "Could not generate a puzzle for this size. Try a different size or try again.",
-      ),
+        "Could not generate a puzzle for this size. Try a different size or try again."
+      )
     ).toBeInTheDocument()
     expect(
-      screen.getByRole("button", { name: "Try Again" }),
+      screen.getByRole("button", { name: "Try Again" })
     ).toBeInTheDocument()
   })
 
   it("'Try Again' button calls onRetry and resets error state", async () => {
-    const { CrosswordPlaySessionErrorBoundary } = await import(
-      "./crossword-play-view",
-    )
+    const { CrosswordPlaySessionErrorBoundary } =
+      await import("./crossword-play-view")
 
     const onRetry = vi.fn()
 
@@ -530,7 +532,7 @@ describe("generator error boundary", () => {
     render(
       <CrosswordPlaySessionErrorBoundary onRetry={onRetry}>
         <ThrowingChild />
-      </CrosswordPlaySessionErrorBoundary>,
+      </CrosswordPlaySessionErrorBoundary>
     )
 
     expect(screen.getByText("Could not generate puzzle")).toBeInTheDocument()
@@ -542,19 +544,16 @@ describe("generator error boundary", () => {
   })
 
   it("renders children normally when there is no error", async () => {
-    const { CrosswordPlaySessionErrorBoundary } = await import(
-      "./crossword-play-view",
-    )
+    const { CrosswordPlaySessionErrorBoundary } =
+      await import("./crossword-play-view")
 
     const { container } = render(
       <CrosswordPlaySessionErrorBoundary>
         <div data-testid="child-content">Normal content</div>
-      </CrosswordPlaySessionErrorBoundary>,
+      </CrosswordPlaySessionErrorBoundary>
     )
 
-    expect(
-      screen.getByTestId("child-content"),
-    ).toBeInTheDocument()
+    expect(screen.getByTestId("child-content")).toBeInTheDocument()
     expect(container.textContent).toBe("Normal content")
   })
 })

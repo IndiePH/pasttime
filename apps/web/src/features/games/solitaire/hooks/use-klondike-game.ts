@@ -56,7 +56,7 @@ function emptyKlondikeState(drawCount: 1 | 3): KlondikeState {
 
 function isKlondikeState(
   value: unknown,
-  expectedDrawCount?: 1 | 3,
+  expectedDrawCount?: 1 | 3
 ): value is KlondikeState {
   if (!value || typeof value !== "object") {
     return false
@@ -87,14 +87,14 @@ function pileKey(ref: KlondikePileRef): string {
 
 function isSameSelectionSource(
   a: KlondikeSelection,
-  b: KlondikePileRef,
+  b: KlondikePileRef
 ): boolean {
   return pileKey(a.from) === pileKey(b)
 }
 
 function applyUserMove(
   state: KlondikeState,
-  move: KlondikeMove,
+  move: KlondikeMove
 ): { state: KlondikeState; feedback: string | null; ok: boolean } {
   const result = applyKlondikeMove(state, move)
   if (!result.ok) {
@@ -119,7 +119,7 @@ function applyUserMove(
 
 function shouldQueueAutoStack(
   nextState: KlondikeState,
-  autoStackEnabled: boolean,
+  autoStackEnabled: boolean
 ): boolean {
   return (
     autoStackEnabled &&
@@ -129,10 +129,7 @@ function shouldQueueAutoStack(
   )
 }
 
-export function useKlondikeGame(
-  drawCount: 1 | 3,
-  round: SolitaireRoundMode,
-) {
+export function useKlondikeGame(drawCount: 1 | 3, round: SolitaireRoundMode) {
   const storage = useStorage()
   const storageRef = React.useRef(storage)
   React.useLayoutEffect(() => {
@@ -150,7 +147,7 @@ export function useKlondikeGame(
   const stateRef = React.useRef(boardState)
   const foundationFlyModeRef = React.useRef<FoundationFlyQueueMode>(null)
   const [selection, setSelection] = React.useState<KlondikeSelection | null>(
-    null,
+    null
   )
   const [feedback, setFeedback] = React.useState<string | null>(null)
 
@@ -245,7 +242,7 @@ export function useKlondikeGame(
         setFeedback("You won!")
       }
     },
-    [clearFoundationFlyMode],
+    [clearFoundationFlyMode]
   )
 
   const foundationFlyQueue = useKlondikeFoundationFly({
@@ -366,7 +363,7 @@ export function useKlondikeGame(
         applyAndUpdate(move)
       }
     },
-    [applyAndUpdate, boardState, interactionEnabled],
+    [applyAndUpdate, boardState, interactionEnabled]
   )
 
   const selectFrom = React.useCallback(
@@ -378,7 +375,7 @@ export function useKlondikeGame(
       setSelection({ from, cardCount })
       setFeedback(null)
     },
-    [interactionEnabled],
+    [interactionEnabled]
   )
 
   const moveCards = React.useCallback(
@@ -405,7 +402,7 @@ export function useKlondikeGame(
 
       return true
     },
-    [interactionEnabled],
+    [interactionEnabled]
   )
 
   const attemptMoveTo = React.useCallback(
@@ -416,7 +413,7 @@ export function useKlondikeGame(
 
       return moveCards(selection.from, selection.cardCount, to)
     },
-    [interactionEnabled, moveCards, selection],
+    [interactionEnabled, moveCards, selection]
   )
 
   const handleTableauCardClick = React.useCallback(
@@ -449,13 +446,7 @@ export function useKlondikeGame(
 
       selectFrom(from, cardCount)
     },
-    [
-      attemptMoveTo,
-      boardState.tableau,
-      clearSelection,
-      selectFrom,
-      selection,
-    ],
+    [attemptMoveTo, boardState.tableau, clearSelection, selectFrom, selection]
   )
 
   const handleWasteClick = React.useCallback(() => {
@@ -493,7 +484,7 @@ export function useKlondikeGame(
 
       attemptMoveTo(index)
     },
-    [attemptMoveTo, selection],
+    [attemptMoveTo, selection]
   )
 
   const handleEmptyTableauClick = React.useCallback(
@@ -507,7 +498,7 @@ export function useKlondikeGame(
         index: columnIndex as KlondikeTableauIndex,
       })
     },
-    [attemptMoveTo, selection],
+    [attemptMoveTo, selection]
   )
 
   const newGame = React.useCallback(() => {

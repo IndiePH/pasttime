@@ -39,7 +39,7 @@ function createRound(
   length: WordGuessLength,
   mode: WordGuessRoundMode,
   hardMode: boolean,
-  answerWords: readonly string[],
+  answerWords: readonly string[]
 ): WordGuessRoundState {
   return createWordGuessRound({ length, mode, hardMode, answerWords })
 }
@@ -49,7 +49,7 @@ function buildBoardRows(
   currentGuess: string,
   wordLength: WordGuessLength,
   maxTries: number,
-  isPlaying: boolean,
+  isPlaying: boolean
 ): WordGuessBoardRow[] {
   return Array.from({ length: maxTries }, (_, rowIndex) => {
     const submitted = guesses[rowIndex]
@@ -76,13 +76,18 @@ function buildBoardRows(
   })
 }
 
-function buildKeyboardStates(guesses: WordGuessGuessEvaluation[]): KeyboardStates {
+function buildKeyboardStates(
+  guesses: WordGuessGuessEvaluation[]
+): KeyboardStates {
   const keyStates: KeyboardStates = {}
 
   for (const guess of guesses) {
     for (const item of guess.letters) {
       const current = keyStates[item.letter]
-      if (!current || KEY_STATE_PRIORITY[item.state] > KEY_STATE_PRIORITY[current]) {
+      if (
+        !current ||
+        KEY_STATE_PRIORITY[item.state] > KEY_STATE_PRIORITY[current]
+      ) {
         keyStates[item.letter] = item.state
       }
     }
@@ -119,7 +124,10 @@ function editableEnd(guessLength: number, wordLength: number): number {
   return guessLength >= wordLength ? wordLength - 1 : guessLength
 }
 
-function reduceGuessDraft(state: GuessDraft, action: GuessDraftAction): GuessDraft {
+function reduceGuessDraft(
+  state: GuessDraft,
+  action: GuessDraftAction
+): GuessDraft {
   switch (action.type) {
     case "clear":
       return { guess: "", column: null }
@@ -159,7 +167,11 @@ function reduceGuessDraft(state: GuessDraft, action: GuessDraftAction): GuessDra
       return { guess: nextGuess, column: Math.min(column, nextGuess.length) }
     }
     case "select": {
-      if (!Number.isInteger(action.column) || action.column < 0 || action.wordLength <= 0) {
+      if (
+        !Number.isInteger(action.column) ||
+        action.column < 0 ||
+        action.wordLength <= 0
+      ) {
         return state
       }
       const max = editableEnd(state.guess.length, action.wordLength)
@@ -187,7 +199,10 @@ function reduceGuessDraft(state: GuessDraft, action: GuessDraftAction): GuessDra
   }
 }
 
-function messageForInvalidGuess(length: WordGuessLength, reason: string): string {
+function messageForInvalidGuess(
+  length: WordGuessLength,
+  reason: string
+): string {
   if (reason === "invalid-length") {
     return `Guess must be exactly ${length} letters.`
   }
@@ -213,13 +228,13 @@ export function useWordGuessGame({
   const storage = useStorage()
   const storageKey = React.useMemo(
     () => getWordGuessSoloStorageKey(wordLength, roundMode),
-    [roundMode, wordLength],
+    [roundMode, wordLength]
   )
   const initialGame = React.useMemo(() => {
     const stored = parseStoredWordGuessGame(
       storage.get<unknown>(storageKey),
       wordLength,
-      roundMode,
+      roundMode
     )
     if (stored && stored.round.hardMode === hardMode) {
       return stored
@@ -229,7 +244,9 @@ export function useWordGuessGame({
       currentGuess: "",
     }
   }, [roundMode, storage, storageKey, wordLength, hardMode, answerWords])
-  const [round, setRound] = React.useState<WordGuessRoundState>(initialGame.round)
+  const [round, setRound] = React.useState<WordGuessRoundState>(
+    initialGame.round
+  )
   const [draft, dispatchDraft] = React.useReducer(reduceGuessDraft, {
     guess: initialGame.currentGuess,
     column: null,
@@ -267,7 +284,7 @@ export function useWordGuessGame({
       dispatchDraft({ type: "letter", letter: next, wordLength })
       setFeedback(null)
     },
-    [isPlaying, wordLength],
+    [isPlaying, wordLength]
   )
 
   const removeLetter = React.useCallback(() => {
@@ -288,7 +305,7 @@ export function useWordGuessGame({
       dispatchDraft({ type: "select", column: columnIndex, wordLength })
       setFeedback(null)
     },
-    [isPlaying, wordLength],
+    [isPlaying, wordLength]
   )
 
   const moveColumn = React.useCallback(
@@ -299,7 +316,7 @@ export function useWordGuessGame({
 
       dispatchDraft({ type: "move", direction, wordLength })
     },
-    [isPlaying, wordLength],
+    [isPlaying, wordLength]
   )
 
   const [flipRowIndex, setFlipRowIndex] = React.useState<number | null>(null)
@@ -374,7 +391,10 @@ export function useWordGuessGame({
         return
       }
 
-      if (event.key.length === 1 && LETTER_PATTERN.test(event.key.toUpperCase())) {
+      if (
+        event.key.length === 1 &&
+        LETTER_PATTERN.test(event.key.toUpperCase())
+      ) {
         event.preventDefault()
         addLetter(event.key)
       }
@@ -393,13 +413,13 @@ export function useWordGuessGame({
         currentGuess,
         wordLength,
         round.maxTries,
-        isPlaying,
+        isPlaying
       ),
-    [currentGuess, isPlaying, round.guesses, round.maxTries, wordLength],
+    [currentGuess, isPlaying, round.guesses, round.maxTries, wordLength]
   )
   const keyboardStates = React.useMemo(
     () => buildKeyboardStates(round.guesses),
-    [round.guesses],
+    [round.guesses]
   )
 
   const guessDistribution = React.useMemo(() => {

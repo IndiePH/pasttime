@@ -28,7 +28,10 @@ export function CrosswordLaunchView({ game }: CrosswordLaunchViewProps) {
         <CrosswordSettingsWidget className="mt-6" />
         <GameLaunchActions
           game={game}
-          playHref={crosswordPlayPath(resolvedSize, isDailyCompleted ? "random" : "daily")}
+          playHref={crosswordPlayPath(
+            resolvedSize,
+            isDailyCompleted ? "random" : "daily"
+          )}
           dailyCompleted={isDailyCompleted}
           statsHref="/games/crossword/stats"
         />

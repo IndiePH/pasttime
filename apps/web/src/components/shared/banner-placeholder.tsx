@@ -18,7 +18,11 @@ function useHeaderUnit(enabled: boolean): HeaderUnit | null {
     const wide = window.matchMedia("(min-width: 768px)")
     const short = window.matchMedia("(max-height: 500px)")
     const update = () => {
-      const next = short.matches ? null : wide.matches ? "leaderboard" : "mobile"
+      const next = short.matches
+        ? null
+        : wide.matches
+          ? "leaderboard"
+          : "mobile"
       setUnit((current) => (current === next ? current : next))
     }
     update()

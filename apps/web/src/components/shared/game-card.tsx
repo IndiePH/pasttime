@@ -48,26 +48,26 @@ export function getGameCardAdMatchClasses(size: GameCardSize) {
     article:
       "relative flex h-full w-full flex-col overflow-hidden rounded-lg border border-dashed border-border/80 bg-game-card-surface",
     header: cn(
-      "flex flex-col items-center text-center bg-muted/50",
-      styles.header,
+      "flex flex-col items-center bg-muted/50 text-center",
+      styles.header
     ),
     iconFrame: cn(
-      "grid aspect-square shrink-0 place-items-center rounded-md bg-black/25 ring-1 ring-inset ring-white/20",
-      styles.iconFrame,
+      "grid aspect-square shrink-0 place-items-center rounded-md bg-black/25 ring-1 ring-white/20 ring-inset",
+      styles.iconFrame
     ),
     title: cn(
       "font-game-title leading-none font-bold tracking-tight",
-      styles.title,
+      styles.title
     ),
     body: cn(
       "flex flex-col border-t border-border text-left",
       GAME_CARD_SURFACE,
-      styles.body,
+      styles.body
     ),
     description: cn("text-muted-foreground", styles.description),
     player: cn(
       "flex items-center gap-1.5 font-medium text-foreground/70",
-      styles.player,
+      styles.player
     ),
     playerIcon: cn("shrink-0", styles.playerIcon),
     placeholder: AD_MATCH_PLACEHOLDER,
@@ -91,7 +91,7 @@ export function GameCard({
       href={gamePath(game.id)}
       className={cn(
         "group block w-full rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-        className,
+        className
       )}
     >
       <article
@@ -99,35 +99,32 @@ export function GameCard({
           "flex flex-col overflow-hidden rounded-lg border border-border",
           GAME_CARD_SURFACE,
           "shadow-sm transition-shadow hover:shadow-md",
-          isComingSoon && "opacity-90",
+          isComingSoon && "opacity-90"
         )}
       >
         <div
           className={cn(
             "flex flex-col items-center text-center",
             styles.header,
-            getGameCardHeaderClass(game.icon),
+            getGameCardHeaderClass(game.icon)
           )}
         >
           <div
             className={cn(
-              "grid aspect-square shrink-0 place-items-center rounded-md bg-black/25 ring-1 ring-inset ring-white/20",
-              styles.iconFrame,
+              "grid aspect-square shrink-0 place-items-center rounded-md bg-black/25 ring-1 ring-white/20 ring-inset",
+              styles.iconFrame
             )}
             aria-hidden
           >
             <GameIcon
               id={game.icon}
-              className={cn(
-                styles.icon,
-                "text-white [&_.icon-plate]:hidden",
-              )}
+              className={cn(styles.icon, "text-white [&_.icon-plate]:hidden")}
             />
           </div>
           <h3
             className={cn(
               "font-game-title leading-none font-bold tracking-tight text-white",
-              styles.title,
+              styles.title
             )}
           >
             {game.title}
@@ -137,7 +134,7 @@ export function GameCard({
           className={cn(
             "flex flex-col border-t border-border text-left",
             GAME_CARD_SURFACE,
-            styles.body,
+            styles.body
           )}
         >
           <p className={cn("text-muted-foreground", styles.description)}>
@@ -146,7 +143,7 @@ export function GameCard({
           <div
             className={cn(
               "flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-foreground/70",
-              styles.player,
+              styles.player
             )}
           >
             {isComingSoon ? (

@@ -24,10 +24,7 @@ interface TypeRushLaunchViewProps {
 
 export function TypeRushLaunchView({ game }: TypeRushLaunchViewProps) {
   const [modeParam] = useQueryState("mode", typeRushSearchParams.mode)
-  const [contentParam] = useQueryState(
-    "content",
-    typeRushSearchParams.content
-  )
+  const [contentParam] = useQueryState("content", typeRushSearchParams.content)
   const mode = modeParam as TypeRushRoundMode
   const contentType = contentParam as TypeRushContentType
   const completionVariant =

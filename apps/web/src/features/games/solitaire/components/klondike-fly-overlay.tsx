@@ -132,7 +132,7 @@ function KlondikeFlyingCard({
             duration: durationMs,
             easing: "ease-in-out",
             fill: "forwards",
-          },
+          }
         )
 
         animation.onfinish = () => {
@@ -162,7 +162,7 @@ function KlondikeFlyingCard({
   return (
     <div
       ref={nodeRef}
-      className="pointer-events-none fixed left-0 top-0 z-[200] will-change-transform"
+      className="pointer-events-none fixed top-0 left-0 z-[200] will-change-transform"
       aria-hidden
     >
       <PlayingCard
@@ -192,7 +192,7 @@ export function KlondikeFlyOverlay({
   const isMounted = React.useSyncExternalStore(
     () => () => {},
     () => true,
-    () => false,
+    () => false
   )
 
   React.useLayoutEffect(() => {
@@ -216,21 +216,18 @@ export function KlondikeFlyOverlay({
         onCompleteRef.current()
       }
     },
-    [sessions.length],
+    [sessions.length]
   )
 
-  const handleCardMeasureFailed = React.useCallback(
-    (cardId: string) => {
-      if (failedRef.current) {
-        return
-      }
+  const handleCardMeasureFailed = React.useCallback((cardId: string) => {
+    if (failedRef.current) {
+      return
+    }
 
-      failedRef.current = true
-      completedIdsRef.current.delete(cardId)
-      onMeasureFailedRef.current()
-    },
-    [],
-  )
+    failedRef.current = true
+    completedIdsRef.current.delete(cardId)
+    onMeasureFailedRef.current()
+  }, [])
 
   if (!isMounted || sessions.length === 0) {
     return null
@@ -251,6 +248,6 @@ export function KlondikeFlyOverlay({
         />
       ))}
     </>,
-    document.body,
+    document.body
   )
 }

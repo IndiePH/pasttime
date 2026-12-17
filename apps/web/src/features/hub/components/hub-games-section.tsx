@@ -26,19 +26,13 @@ export function HubGamesSection({
       <div className="mb-5 space-y-3">
         <p className="text-sm text-muted-foreground">
           {games.length} {games.length === 1 ? "game" : "games"} ready to play
-          {comingSoon.length > 0
-            ? ` · ${comingSoon.length} coming soon`
-            : null}
+          {comingSoon.length > 0 ? ` · ${comingSoon.length} coming soon` : null}
         </p>
         <Suspense fallback={<HubToolbarFallback />}>
           <HubGameSearch />
         </Suspense>
       </div>
-      <HubCatalog
-        comingSoon={comingSoon}
-        featured={featured}
-        games={games}
-      />
+      <HubCatalog comingSoon={comingSoon} featured={featured} games={games} />
     </>
   )
 }

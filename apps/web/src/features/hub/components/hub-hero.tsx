@@ -22,9 +22,9 @@ export function HubHero() {
             streak.
           </p>
           <p className="text-muted-foreground">
-            Open a game page for the rules, then start a daily puzzle or a
-            fresh run without signing up. Coming soon titles stay labeled
-            until they can be played.
+            Open a game page for the rules, then start a daily puzzle or a fresh
+            run without signing up. Coming soon titles stay labeled until they
+            can be played.
           </p>
         </div>
       </div>

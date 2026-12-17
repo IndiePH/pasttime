@@ -14,7 +14,10 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import type { GameDefinition } from "@pasttime/domain/games"
-import { gameLaunchPath, getMultiplayerPlayerLimits } from "@pasttime/domain/games"
+import {
+  gameLaunchPath,
+  getMultiplayerPlayerLimits,
+} from "@pasttime/domain/games"
 import {
   formatWordLengthLabel,
   type WordGuessLength,
@@ -33,10 +36,7 @@ interface RoomLobbyViewProps {
 
 export function RoomLobbyView({ game, roomCode }: RoomLobbyViewProps) {
   const [copied, setCopied] = React.useState(false)
-  const [lettersParam] = useQueryState(
-    "letters",
-    wordGuessSearchParams.letters,
-  )
+  const [lettersParam] = useQueryState("letters", wordGuessSearchParams.letters)
   const [modeParam] = useQueryState("mode", wordGuessSearchParams.mode)
   const { room, loading, error, syncConnected, isHost, startGame } =
     useRoomLobby(roomCode, game.id)
@@ -51,7 +51,8 @@ export function RoomLobbyView({ game, roomCode }: RoomLobbyViewProps) {
   const maxPlayers = limits?.maxPlayers ?? 8
   const minPlayers = limits?.minPlayers ?? 2
   const playerCount = room?.players.length ?? 1
-  const canStart = isHost && playerCount >= minPlayers && room?.status === "lobby"
+  const canStart =
+    isHost && playerCount >= minPlayers && room?.status === "lobby"
 
   async function handleCopyCode() {
     try {
@@ -65,12 +66,10 @@ export function RoomLobbyView({ game, roomCode }: RoomLobbyViewProps) {
 
   async function handleCopyLink() {
     const link =
-      typeof window !== "undefined"
-        ? window.location.href
-        : launchHref
+      typeof window !== "undefined" ? window.location.href : launchHref
     try {
       await navigator.clipboard.writeText(
-        `Join my ${game.title} room. Code ${roomCode}: ${link}`,
+        `Join my ${game.title} room. Code ${roomCode}: ${link}`
       )
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2000)
@@ -182,8 +181,8 @@ export function RoomLobbyView({ game, roomCode }: RoomLobbyViewProps) {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            Start unlocks when at least {minPlayers} players join. Rooms hold
-            up to {maxPlayers} players.
+            Start unlocks when at least {minPlayers} players join. Rooms hold up
+            to {maxPlayers} players.
           </p>
         </CardContent>
       </Card>

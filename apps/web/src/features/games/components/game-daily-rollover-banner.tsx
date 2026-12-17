@@ -40,12 +40,7 @@ export function GameDailyRolloverBanner({
         <Button type="button" size="sm" onClick={onNewPuzzle}>
           New Puzzle
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onDismiss}
-        >
+        <Button type="button" variant="outline" size="sm" onClick={onDismiss}>
           Keep Current
         </Button>
       </div>

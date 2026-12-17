@@ -27,7 +27,7 @@ function TileLegendItem({
       <span
         className={cn(
           "flex size-10 shrink-0 items-center justify-center rounded text-sm font-semibold text-white",
-          tileClassName,
+          tileClassName
         )}
         aria-hidden
       >
@@ -43,10 +43,7 @@ function TileLegendItem({
 
 export function WordGuessHowToPlay({ game }: { game: GameDefinition }) {
   void game
-  const [lettersParam] = useQueryState(
-    "letters",
-    wordGuessSearchParams.letters,
-  )
+  const [lettersParam] = useQueryState("letters", wordGuessSearchParams.letters)
   const wordLength = Number(lettersParam) as WordGuessLength
   const maxTries = getWordGuessMaxTries(wordLength)
 

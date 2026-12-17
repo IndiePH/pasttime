@@ -21,7 +21,7 @@ export function WordGuessPlayPreferencesProvider({
 
   const value = React.useMemo(
     () => ({ flipEnabled, setFlipEnabled }),
-    [flipEnabled, setFlipEnabled],
+    [flipEnabled, setFlipEnabled]
   )
 
   return (
@@ -35,7 +35,7 @@ export function useWordGuessPlayPreferences(): WordGuessPlayPreferencesContextVa
   const ctx = React.useContext(WordGuessPlayPreferencesContext)
   if (!ctx) {
     throw new Error(
-      "useWordGuessPlayPreferences must be used inside WordGuessPlayPreferencesProvider",
+      "useWordGuessPlayPreferences must be used inside WordGuessPlayPreferencesProvider"
     )
   }
   return ctx

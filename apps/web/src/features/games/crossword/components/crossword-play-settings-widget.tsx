@@ -112,7 +112,7 @@ export function CrosswordPlaySettingsWidget({
   if (IS_CROSSWORD_DEV) {
     summaryParts.push(
       `Errors ${showErrors ? "on" : "off"}`,
-      `Auto-check ${autoCheck ? "on" : "off"}`,
+      `Auto-check ${autoCheck ? "on" : "off"}`
     )
   }
   const summary = summaryParts.join(" · ")

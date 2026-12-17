@@ -14,11 +14,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TrafficBeacon } from "@/components/shared/traffic-beacon"
 import { StorageProvider } from "@/infrastructure/storage"
-import {
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_URL,
-} from "@/lib/seo"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
@@ -119,7 +115,7 @@ export default async function RootLayout({
         archivoBlack.variable,
         spaceGrotesk.variable,
         "font-sans",
-        geist.variable,
+        geist.variable
       )}
     >
       <head />

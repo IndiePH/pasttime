@@ -24,7 +24,9 @@ export function SettingsToggleField({
         <div className="min-w-0">
           <p className="text-sm font-medium">{label}</p>
           {description ? (
-            <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              {description}
+            </p>
           ) : null}
         </div>
         <Switch

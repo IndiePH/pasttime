@@ -8,10 +8,8 @@ export function CrosswordHowToPlay({ game }: CrosswordHowToPlayProps) {
   void game
   return (
     <div className="space-y-3 text-sm">
-      <p>
-        Fill the grid by solving clues. Each white square holds one letter.
-      </p>
-      <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
+      <p>Fill the grid by solving clues. Each white square holds one letter.</p>
+      <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
         <li>Click any white square to select it</li>
         <li>Type letters to fill answers</li>
         <li>Use Backspace to clear a letter</li>

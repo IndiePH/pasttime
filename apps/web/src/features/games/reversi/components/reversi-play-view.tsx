@@ -30,7 +30,8 @@ interface ReversiPlayViewProps {
 }
 
 export function ReversiPlayView({ game, modeLabel }: ReversiPlayViewProps) {
-  const { session, board, motion, flippingLabel, place, newGame } = useReversiGame()
+  const { session, board, motion, flippingLabel, place, newGame } =
+    useReversiGame()
   const { position } = session
   const display = { ...position, board }
   const [resultsOpen, setResultsOpen] = useState(false)
@@ -77,11 +78,18 @@ export function ReversiPlayView({ game, modeLabel }: ReversiPlayViewProps) {
         contentLayout="board"
         footer={
           <GamePlayFooterActions>
-            <Button type="button" variant="outline" className="w-full" onClick={newGame}>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full"
+              onClick={newGame}
+            >
               New Game
             </Button>
             <Button variant="outline" className="w-full" asChild>
-              <PlatformLink href={gamePath(game.id)}>Back To Setup</PlatformLink>
+              <PlatformLink href={gamePath(game.id)}>
+                Back To Setup
+              </PlatformLink>
             </Button>
           </GamePlayFooterActions>
         }

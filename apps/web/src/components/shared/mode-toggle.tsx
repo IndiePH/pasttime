@@ -18,7 +18,7 @@ export function ModeToggle() {
   const mounted = React.useSyncExternalStore(
     () => () => {},
     () => true,
-    () => false,
+    () => false
   )
 
   if (!mounted) {

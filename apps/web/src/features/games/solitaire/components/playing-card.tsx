@@ -93,11 +93,16 @@ export function PlayingCard({
         dragSourceHidden && "opacity-0",
         onClick && "cursor-pointer hover:-translate-y-0.5",
         onPointerDown && "touch-none",
-        className,
+        className
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" className="h-full w-full object-cover" draggable={false} />
+      <img
+        src={src}
+        alt=""
+        className="h-full w-full object-cover"
+        draggable={false}
+      />
     </button>
   )
 }
@@ -121,7 +126,7 @@ export function CardSlot({
       className={cn(
         "block aspect-[3/4] w-full rounded-md border border-dashed border-border/70 bg-muted/20",
         onClick && "cursor-pointer hover:bg-muted/40",
-        className,
+        className
       )}
       {...props}
     />

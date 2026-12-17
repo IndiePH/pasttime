@@ -95,7 +95,7 @@ export function getSystemMode(): ColorMode {
 export function resolveFromPresets(
   pool: readonly ThemePreset[],
   preference: ThemePreference,
-  systemMode: ColorMode,
+  systemMode: ColorMode
 ): ThemePreset {
   const desiredMode: ColorMode =
     preference.mode === "system" ? systemMode : preference.mode
@@ -109,7 +109,7 @@ export function resolveFromPresets(
 
 export function resolvePreset(
   preference: ThemePreference,
-  systemMode: ColorMode = getSystemMode(),
+  systemMode: ColorMode = getSystemMode()
 ): ThemePreset {
   const familyPresets = presetsForFamily(preference.family)
   const fallbackFamily = presetsForFamily(DEFAULT_PREFERENCE.family)

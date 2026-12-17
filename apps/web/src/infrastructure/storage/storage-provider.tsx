@@ -12,7 +12,9 @@ const StorageContext = React.createContext<StorageAdapter | null>(null)
 export function StorageProvider({ children }: { children: React.ReactNode }) {
   const adapter = React.useMemo(() => createLocalStorageAdapter(), [])
   return (
-    <StorageContext.Provider value={adapter}>{children}</StorageContext.Provider>
+    <StorageContext.Provider value={adapter}>
+      {children}
+    </StorageContext.Provider>
   )
 }
 

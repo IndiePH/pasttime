@@ -34,7 +34,10 @@ export async function generateMetadata({
   })
 }
 
-export default async function GamePlayPage({ params, searchParams }: PageProps) {
+export default async function GamePlayPage({
+  params,
+  searchParams,
+}: PageProps) {
   const { slug } = await params
   await parseGameSearchParams(slug, searchParams)
   const game = getGameById(slug)

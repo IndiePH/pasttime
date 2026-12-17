@@ -1,7 +1,4 @@
-import {
-  createSearchParamsCache,
-  parseAsStringLiteral,
-} from "nuqs/server"
+import { createSearchParamsCache, parseAsStringLiteral } from "nuqs/server"
 
 import {
   SOLITAIRE_MODE_DEFAULT,
@@ -21,5 +18,5 @@ export const solitaireSearchParams = {
 }
 
 export const solitaireSearchParamsCache = createSearchParamsCache(
-  solitaireSearchParams,
+  solitaireSearchParams
 )

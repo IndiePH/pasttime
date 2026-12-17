@@ -38,7 +38,11 @@ function getSnapshot(): Difficulty {
 }
 
 export function useReversiDifficulty(): Difficulty {
-  return useSyncExternalStore(subscribe, getSnapshot, () => REVERSI_DIFFICULTY_DEFAULT)
+  return useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    () => REVERSI_DIFFICULTY_DEFAULT
+  )
 }
 
 export function setReversiDifficulty(difficulty: Difficulty) {

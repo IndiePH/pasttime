@@ -24,7 +24,8 @@ export const dynamic = "force-dynamic"
 
 export const metadata = pageMetadata({
   title: "Traffic",
-  description: "Private summary of Pasttime page views and unique browsers by country.",
+  description:
+    "Private summary of Pasttime page views and unique browsers by country.",
   path: "/traffic",
   noIndex: true,
 })
@@ -135,7 +136,8 @@ async function TrafficReport({ range }: { range: TrafficRange }) {
     console.warn("traffic: summary failed", error)
   }
 
-  const views = summary?.countries.reduce((total, row) => total + row.views, 0) ?? 0
+  const views =
+    summary?.countries.reduce((total, row) => total + row.views, 0) ?? 0
   const visitors = summary?.visitors ?? 0
   const maxViews = summary?.countries[0]?.views ?? 0
 
@@ -145,7 +147,8 @@ async function TrafficReport({ range }: { range: TrafficRange }) {
         <div>
           <h1 className="font-heading text-2xl font-medium">Traffic</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Page views and unique browsers by country, {since} through {today} UTC.
+            Page views and unique browsers by country, {since} through {today}{" "}
+            UTC.
           </p>
         </div>
         <form action={lockTraffic}>
@@ -195,7 +198,10 @@ async function TrafficReport({ range }: { range: TrafficRange }) {
           <div className="grid gap-3 sm:grid-cols-3">
             <Metric label="Page views" value={formatCount(views)} />
             <Metric label="Unique browsers" value={formatCount(visitors)} />
-            <Metric label="Countries" value={formatCount(summary.countries.length)} />
+            <Metric
+              label="Countries"
+              value={formatCount(summary.countries.length)}
+            />
           </div>
 
           <section className="space-y-3">
@@ -207,7 +213,9 @@ async function TrafficReport({ range }: { range: TrafficRange }) {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <caption className="sr-only">Views and unique browsers by country</caption>
+                  <caption className="sr-only">
+                    Views and unique browsers by country
+                  </caption>
                   <thead className="text-left text-muted-foreground">
                     <tr>
                       <th className="py-2 pr-3 font-medium">Country</th>
@@ -217,13 +225,22 @@ async function TrafficReport({ range }: { range: TrafficRange }) {
                   </thead>
                   <tbody>
                     {summary.countries.map((row) => {
-                      const width = maxViews > 0 ? Math.max(4, (row.views / maxViews) * 100) : 0
+                      const width =
+                        maxViews > 0
+                          ? Math.max(4, (row.views / maxViews) * 100)
+                          : 0
                       const flag = countryFlag(row.country)
                       return (
-                        <tr key={row.country} className="border-t border-border/70">
+                        <tr
+                          key={row.country}
+                          className="border-t border-border/70"
+                        >
                           <td className="py-2 pr-3">
                             <div className="flex items-center gap-2">
-                              <span className="w-6 text-center" aria-hidden="true">
+                              <span
+                                className="w-6 text-center"
+                                aria-hidden="true"
+                              >
                                 {flag}
                               </span>
                               <span>{countryLabel(row.country)}</span>
@@ -238,7 +255,9 @@ async function TrafficReport({ range }: { range: TrafficRange }) {
                               />
                             </div>
                           </td>
-                          <td className="px-3 py-2 tabular-nums">{formatCount(row.views)}</td>
+                          <td className="px-3 py-2 tabular-nums">
+                            {formatCount(row.views)}
+                          </td>
                           <td className="py-2 pl-3 tabular-nums">
                             {formatCount(row.visitors)}
                           </td>
@@ -310,9 +329,12 @@ function CountList({
       ) : (
         <ul className="space-y-2 text-sm">
           {rows.map((row) => (
-            <li key={row.key} className="flex items-baseline justify-between gap-3">
+            <li
+              key={row.key}
+              className="flex items-baseline justify-between gap-3"
+            >
               <span className="truncate">{row.label}</span>
-              <span className="shrink-0 tabular-nums text-muted-foreground">
+              <span className="shrink-0 text-muted-foreground tabular-nums">
                 {countLabel(row.views, "view")}
                 {row.visitors === undefined
                   ? ""

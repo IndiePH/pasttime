@@ -58,13 +58,13 @@ export async function recordTrafficHit(input: {
         `INSERT INTO site_traffic_daily (day, country, path, views, visitors)
          VALUES (?, ?, ?, 1, 0)
          ON CONFLICT(day, country, path) DO UPDATE SET
-           views = views + 1`,
+           views = views + 1`
       )
       .bind(input.day, input.country, input.path),
     db
       .prepare(
         `INSERT OR IGNORE INTO site_traffic_visitor_days (visitor_hash, day, country)
-         VALUES (?, ?, ?)`,
+         VALUES (?, ?, ?)`
       )
       .bind(input.visitorHash, input.day, input.country),
   ])
@@ -74,7 +74,7 @@ export async function recordTrafficHit(input: {
 
 export async function loadTrafficSummary(
   sinceDay: string,
-  throughDay: string,
+  throughDay: string
 ): Promise<TrafficSummary | null> {
   const db = await trafficDb()
   if (!db) return null
@@ -84,7 +84,7 @@ export async function loadTrafficSummary(
       `SELECT country, SUM(views) AS views
        FROM site_traffic_daily
        WHERE day >= ? AND day <= ?
-       GROUP BY country`,
+       GROUP BY country`
     )
     .bind(sinceDay, throughDay)
     .all<CountRow & { country: string }>()
@@ -94,7 +94,7 @@ export async function loadTrafficSummary(
       `SELECT country, COUNT(DISTINCT visitor_hash) AS visitors
        FROM site_traffic_visitor_days
        WHERE day >= ? AND day <= ?
-       GROUP BY country`,
+       GROUP BY country`
     )
     .bind(sinceDay, throughDay)
     .all<CountRow & { country: string }>()
@@ -103,7 +103,7 @@ export async function loadTrafficSummary(
     .prepare(
       `SELECT COUNT(DISTINCT visitor_hash) AS visitors
        FROM site_traffic_visitor_days
-       WHERE day >= ? AND day <= ?`,
+       WHERE day >= ? AND day <= ?`
     )
     .bind(sinceDay, throughDay)
     .first<{ visitors: number | string | null }>()
@@ -113,7 +113,7 @@ export async function loadTrafficSummary(
       `SELECT day, SUM(views) AS views
        FROM site_traffic_daily
        WHERE day >= ? AND day <= ?
-       GROUP BY day`,
+       GROUP BY day`
     )
     .bind(sinceDay, throughDay)
     .all<CountRow & { day: string }>()
@@ -123,7 +123,7 @@ export async function loadTrafficSummary(
       `SELECT day, COUNT(DISTINCT visitor_hash) AS visitors
        FROM site_traffic_visitor_days
        WHERE day >= ? AND day <= ?
-       GROUP BY day`,
+       GROUP BY day`
     )
     .bind(sinceDay, throughDay)
     .all<CountRow & { day: string }>()
@@ -135,7 +135,7 @@ export async function loadTrafficSummary(
        WHERE day >= ? AND day <= ?
        GROUP BY path
        ORDER BY views DESC
-       LIMIT 15`,
+       LIMIT 15`
     )
     .bind(sinceDay, throughDay)
     .all<CountRow & { path: string }>()
@@ -148,7 +148,7 @@ export async function loadTrafficSummary(
     (countryVisitors.results ?? []).map((row) => ({
       key: row.country,
       visitors: asCount(row.visitors),
-    })),
+    }))
   )
   const dayCounts = mergeCounts(
     (days.results ?? []).map((row) => ({
@@ -158,7 +158,7 @@ export async function loadTrafficSummary(
     (dayVisitors.results ?? []).map((row) => ({
       key: row.day,
       visitors: asCount(row.visitors),
-    })),
+    }))
   )
 
   return {
@@ -167,7 +167,9 @@ export async function loadTrafficSummary(
       .map(([country, counts]) => ({ country, ...counts }))
       .sort(
         (a, b) =>
-          b.views - a.views || b.visitors - a.visitors || a.country.localeCompare(b.country),
+          b.views - a.views ||
+          b.visitors - a.visitors ||
+          a.country.localeCompare(b.country)
       )
       .slice(0, 50),
     days: [...dayCounts.entries()]
@@ -182,7 +184,7 @@ export async function loadTrafficSummary(
 
 function mergeCounts(
   viewRows: { key: string; views: number }[],
-  visitorRows: { key: string; visitors: number }[],
+  visitorRows: { key: string; visitors: number }[]
 ): Map<string, { views: number; visitors: number }> {
   const merged = new Map<string, { views: number; visitors: number }>()
   for (const row of viewRows) {
@@ -209,7 +211,7 @@ export async function loadGamePathViews(): Promise<
         `SELECT path, SUM(views) AS views
          FROM site_traffic_daily
          WHERE path LIKE '/games/%'
-         GROUP BY path`,
+         GROUP BY path`
       )
       .all<{ path: string; views: number | string | null }>()
 

@@ -10,7 +10,7 @@ import { loadCrosswordAnswers, loadWordDefinitions } from "@/lib/lexicon/client"
 
 export async function createHydratedCrosswordGameState(
   size: CrosswordGridSize,
-  mode: CrosswordRoundMode,
+  mode: CrosswordRoundMode
 ): Promise<CrosswordGameState> {
   const answers = await loadCrosswordAnswers()
   const pool = buildCrosswordPool(answers)

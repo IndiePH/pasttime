@@ -22,7 +22,7 @@ interface SudokuLaunchViewProps {
 export function SudokuLaunchView({ game }: SudokuLaunchViewProps) {
   const [difficultyParam] = useQueryState(
     "difficulty",
-    sudokuSearchParams.difficulty,
+    sudokuSearchParams.difficulty
   )
   const difficulty = difficultyParam as SudokuDifficulty
   const isDailyCompleted = useDailyCompleted("sudoku", difficulty)
@@ -34,7 +34,10 @@ export function SudokuLaunchView({ game }: SudokuLaunchViewProps) {
         <SudokuSettingsWidget className="mt-6" />
         <GameLaunchActions
           game={game}
-          playHref={sudokuPlayPath(difficulty, isDailyCompleted ? "random" : "daily")}
+          playHref={sudokuPlayPath(
+            difficulty,
+            isDailyCompleted ? "random" : "daily"
+          )}
           dailyCompleted={isDailyCompleted}
           statsHref="/games/sudoku/stats"
         />

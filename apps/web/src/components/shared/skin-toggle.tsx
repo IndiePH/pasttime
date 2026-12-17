@@ -18,7 +18,7 @@ export function SkinToggle() {
   const mounted = React.useSyncExternalStore(
     () => () => {},
     () => true,
-    () => false,
+    () => false
   )
 
   // Nothing to choose while only one skin is available.

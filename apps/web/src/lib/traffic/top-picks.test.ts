@@ -18,7 +18,7 @@ const available = games(
   "sudoku",
   "reversi",
   "type-rush",
-  "type-shield",
+  "type-shield"
 )
 
 describe("selectTopPicks", () => {
@@ -26,7 +26,7 @@ describe("selectTopPicks", () => {
     expect(gameIdFromTrafficPath("/games/type-shield")).toBe("type-shield")
     expect(gameIdFromTrafficPath("/games/type-shield/play")).toBe("type-shield")
     expect(gameIdFromTrafficPath("/games/word-guess/room/ABCD")).toBe(
-      "word-guess",
+      "word-guess"
     )
     expect(gameIdFromTrafficPath("/")).toBeNull()
   })
@@ -67,7 +67,7 @@ describe("selectTopPicks", () => {
 
   it("ignores games outside the list and returns null when none have views", () => {
     expect(
-      selectTopPicks(available, [{ path: "/games/tongits", views: 9 }]),
+      selectTopPicks(available, [{ path: "/games/tongits", views: 9 }])
     ).toBeNull()
     expect(selectTopPicks(available, [])).toBeNull()
     expect(selectTopPicks(available, null)).toBeNull()

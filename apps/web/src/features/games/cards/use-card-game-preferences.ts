@@ -12,7 +12,7 @@ import { useStorage } from "@/infrastructure/storage"
 export function useCardGamePreferences() {
   const storage = useStorage()
   const [variant, setVariantState] = React.useState<PlayingCardVariant>(() =>
-    readCardVariant(storage.get.bind(storage)),
+    readCardVariant(storage.get.bind(storage))
   )
 
   const setVariant = React.useCallback(
@@ -20,7 +20,7 @@ export function useCardGamePreferences() {
       setVariantState(next)
       writeCardVariant(storage.set.bind(storage), next)
     },
-    [storage],
+    [storage]
   )
 
   React.useEffect(() => {

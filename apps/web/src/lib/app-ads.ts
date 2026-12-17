@@ -51,7 +51,7 @@ export function buildAppAdsTxt(options?: {
     !unityLines.some((line) => line.startsWith("ironsrc.com,"))
   ) {
     lines.push(
-      `ironsrc.com, ${publisherId}, DIRECT, ${LEVELPLAY_IRONSOURCE_TAG}`,
+      `ironsrc.com, ${publisherId}, DIRECT, ${LEVELPLAY_IRONSOURCE_TAG}`
     )
   }
 

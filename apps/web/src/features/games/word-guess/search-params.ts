@@ -29,5 +29,5 @@ export const wordGuessSearchParams = {
 }
 
 export const wordGuessSearchParamsCache = createSearchParamsCache(
-  wordGuessSearchParams,
+  wordGuessSearchParams
 )

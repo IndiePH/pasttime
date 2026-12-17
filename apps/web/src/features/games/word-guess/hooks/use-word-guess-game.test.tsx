@@ -162,7 +162,9 @@ describe("useWordGuessGame", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit" }))
 
     expect(screen.getByTestId("guess-count").textContent).toBe("1")
-    expect(screen.getByTestId("feedback").textContent).not.toBe("Word not in dictionary.")
+    expect(screen.getByTestId("feedback").textContent).not.toBe(
+      "Word not in dictionary."
+    )
   })
 
   it("shows feedback for invalid dictionary guess", () => {
@@ -176,7 +178,9 @@ describe("useWordGuessGame", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit" }))
 
     expect(screen.getByTestId("guess-count").textContent).toBe("0")
-    expect(screen.getByTestId("feedback").textContent).toBe("Word not in dictionary.")
+    expect(screen.getByTestId("feedback").textContent).toBe(
+      "Word not in dictionary."
+    )
   })
 })
 
@@ -270,7 +274,6 @@ describe("current-row cell editing", () => {
     expect(screen.getByTestId("current-guess")).toHaveTextContent("APPLT")
     expect(screen.getByTestId("selected-column")).toHaveTextContent("4")
   })
-
 })
 
 describe("hard mode", () => {

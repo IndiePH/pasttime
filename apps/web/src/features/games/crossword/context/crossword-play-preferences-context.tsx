@@ -38,7 +38,7 @@ export function CrosswordPlayPreferencesProvider({
   const storage = useStorage()
 
   const [prefs, setPrefs] = React.useState<CrosswordPlayPreferences>(() =>
-    readCrosswordPlayPreferences(storage.get.bind(storage)),
+    readCrosswordPlayPreferences(storage.get.bind(storage))
   )
 
   const setShowErrors = React.useCallback(
@@ -49,7 +49,7 @@ export function CrosswordPlayPreferencesProvider({
         return next
       })
     },
-    [storage],
+    [storage]
   )
 
   const setAutoCheck = React.useCallback(
@@ -60,7 +60,7 @@ export function CrosswordPlayPreferencesProvider({
         return next
       })
     },
-    [storage],
+    [storage]
   )
 
   const setShowWordSpanHighlight = React.useCallback(
@@ -71,7 +71,7 @@ export function CrosswordPlayPreferencesProvider({
         return next
       })
     },
-    [storage],
+    [storage]
   )
 
   const setShowCornerArrowGlyph = React.useCallback(
@@ -82,7 +82,7 @@ export function CrosswordPlayPreferencesProvider({
         return next
       })
     },
-    [storage],
+    [storage]
   )
 
   const setShowDirectionBorderColor = React.useCallback(
@@ -93,7 +93,7 @@ export function CrosswordPlayPreferencesProvider({
         return next
       })
     },
-    [storage],
+    [storage]
   )
 
   const setBlinkActiveClue = React.useCallback(
@@ -104,7 +104,7 @@ export function CrosswordPlayPreferencesProvider({
         return next
       })
     },
-    [storage],
+    [storage]
   )
 
   const value = React.useMemo(
@@ -135,7 +135,7 @@ export function CrosswordPlayPreferencesProvider({
       setShowCornerArrowGlyph,
       setShowDirectionBorderColor,
       setBlinkActiveClue,
-    ],
+    ]
   )
 
   return (
@@ -149,7 +149,7 @@ export function useCrosswordPlayPreferences(): CrosswordPlayPreferencesContextVa
   const ctx = React.useContext(CrosswordPlayPreferencesContext)
   if (!ctx) {
     throw new Error(
-      "useCrosswordPlayPreferences must be used inside CrosswordPlayPreferencesProvider",
+      "useCrosswordPlayPreferences must be used inside CrosswordPlayPreferencesProvider"
     )
   }
   return ctx

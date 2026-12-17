@@ -1,7 +1,10 @@
 /// <reference lib="webworker" />
 
 import { generateSudoku } from "@pasttime/domain/games/sudoku"
-import type { SudokuDifficulty, SudokuPuzzle } from "@pasttime/domain/games/sudoku"
+import type {
+  SudokuDifficulty,
+  SudokuPuzzle,
+} from "@pasttime/domain/games/sudoku"
 
 /** Request/response protocol for the Sudoku generation worker. */
 export interface SudokuGenerateRequest {

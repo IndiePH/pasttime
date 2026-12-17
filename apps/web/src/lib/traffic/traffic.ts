@@ -47,13 +47,15 @@ export function utcDay(date: Date): string {
 
 export function trafficSinceDay(range: TrafficRange, now: Date): string {
   const start = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
   )
   start.setUTCDate(start.getUTCDate() - (range - 1))
   return utcDay(start)
 }
 
-export function parseTrafficRange(value: string | string[] | undefined): TrafficRange {
+export function parseTrafficRange(
+  value: string | string[] | undefined
+): TrafficRange {
   const raw = Array.isArray(value) ? value[0] : value
   const parsed = Number(raw)
   if (parsed === 7 || parsed === 30 || parsed === 90) return parsed
@@ -86,7 +88,11 @@ export function normalizeTrafficPath(input: unknown): string | null {
   if (typeof input !== "string") return null
   const trimmed = input.trim()
   if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return null
-  if (trimmed.includes("\\") || trimmed.includes("\0") || trimmed.includes("..")) {
+  if (
+    trimmed.includes("\\") ||
+    trimmed.includes("\0") ||
+    trimmed.includes("..")
+  ) {
     return null
   }
 
@@ -132,7 +138,11 @@ export function isSameSiteTrafficRequest(request: {
   return site === "same-origin"
 }
 
-export function hitToken(path: string, now: number, windowMs = TRAFFIC_HIT_WINDOW_MS): string {
+export function hitToken(
+  path: string,
+  now: number,
+  windowMs = TRAFFIC_HIT_WINDOW_MS
+): string {
   return `${Math.floor(now / windowMs)}.${encodeURIComponent(path)}`
 }
 
@@ -181,8 +191,13 @@ export async function digestKey(key: string): Promise<string> {
 }
 
 async function sha256(value: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))
-  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("")
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(value)
+  )
+  return [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")
 }
 
 export function hexTokensMatch(a: string, b: string): boolean {

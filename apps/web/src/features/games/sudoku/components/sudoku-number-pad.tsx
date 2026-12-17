@@ -30,7 +30,10 @@ export function SudokuNumberPad({
   onUndo,
 }: SudokuNumberPadProps) {
   return (
-    <div className="flex flex-col items-center gap-2" aria-label="Sudoku number pad">
+    <div
+      className="flex flex-col items-center gap-2"
+      aria-label="Sudoku number pad"
+    >
       <div className="grid grid-cols-9 gap-1 sm:gap-1.5">
         {DIGITS.map((digit) => (
           <Button

@@ -26,9 +26,9 @@ export function HubGameSearch({ className }: { className?: string }) {
         className={cn(
           "h-9 w-full rounded-lg border border-border bg-background py-2 pr-9 pl-9 text-sm",
           "text-foreground placeholder:text-muted-foreground",
-          "outline-none transition-colors",
+          "transition-colors outline-none",
           "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-          "dark:border-input dark:bg-input/30",
+          "dark:border-input dark:bg-input/30"
         )}
       />
       {query ? (

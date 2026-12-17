@@ -44,7 +44,7 @@ export function JoinRoomPanel({
       return
     }
     router.push(
-      roomHrefForCode ? roomHrefForCode(code) : gameRoomPath(gameId, code),
+      roomHrefForCode ? roomHrefForCode(code) : gameRoomPath(gameId, code)
     )
   }
 

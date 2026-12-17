@@ -144,11 +144,12 @@ export default function WordGuessPolicyPage() {
           content: (
             <div className="space-y-3">
               <p>
-                On-device data uses standard Android storage until you uninstall.
-                Cloud data (if signed in) is stored in Firebase Firestore. You
-                may sign out in Settings, purchase Pro to remove interstitial
-                ads, opt out of ads personalization in Google settings, or
-                contact us to request access or deletion of cloud data.
+                On-device data uses standard Android storage until you
+                uninstall. Cloud data (if signed in) is stored in Firebase
+                Firestore. You may sign out in Settings, purchase Pro to remove
+                interstitial ads, opt out of ads personalization in Google
+                settings, or contact us to request access or deletion of cloud
+                data.
               </p>
               <p>
                 Cloud features may involve international transfers to countries

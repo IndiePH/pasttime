@@ -20,14 +20,13 @@ export function SudokuHowToPlay({ game }: SudokuHowToPlayProps) {
             <strong>Normal</strong> mode enters your final answer for a cell.
           </li>
           <li>
-            <strong>Candidates</strong>{" "}
-            mode marks small pencil notes for digits you&rsquo;re still
-            considering. Toggle it from the number pad.
+            <strong>Candidates</strong> mode marks small pencil notes for digits
+            you&rsquo;re still considering. Toggle it from the number pad.
           </li>
           <li>
             Turning on auto-candidates fills in every cell&rsquo;s remaining
-            possibilities automatically as you play, so you only need to
-            narrow them down.
+            possibilities automatically as you play, so you only need to narrow
+            them down.
           </li>
         </ul>
       </section>
@@ -35,8 +34,8 @@ export function SudokuHowToPlay({ game }: SudokuHowToPlayProps) {
       <section>
         <h3 className="font-medium">Undo &amp; timer</h3>
         <p className="mt-2 text-muted-foreground">
-          Use Undo to step back through recent moves. The timer keeps
-          running while you play and freezes once the board is solved.
+          Use Undo to step back through recent moves. The timer keeps running
+          while you play and freezes once the board is solved.
         </p>
       </section>
 

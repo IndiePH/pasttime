@@ -17,7 +17,7 @@ describe("buildAppAdsTxt", () => {
     const body = buildAppAdsTxt()
     expect(body.startsWith(`ownerdomain=${APP_ADS_OWNER_DOMAIN}\n`)).toBe(true)
     expect(body).toContain(
-      `ironsrc.com, ${LEVELPLAY_PUBLISHER_ID}, DIRECT, ${LEVELPLAY_IRONSOURCE_TAG}`,
+      `ironsrc.com, ${LEVELPLAY_PUBLISHER_ID}, DIRECT, ${LEVELPLAY_IRONSOURCE_TAG}`
     )
     expect(body).toContain(`unity.com, 8830872, DIRECT, ${UNITY_ADS_TAG}`)
     expect(body).toContain(`unity3d.com, 8830872, DIRECT, ${UNITY_ADS_TAG}`)
@@ -33,10 +33,8 @@ describe("buildAppAdsTxt", () => {
   it("allows overriding the publisher ID", () => {
     const body = buildAppAdsTxt({ publisherId: "1234" })
     expect(body).toContain(
-      `ironsrc.com, 1234, DIRECT, ${LEVELPLAY_IRONSOURCE_TAG}`,
+      `ironsrc.com, 1234, DIRECT, ${LEVELPLAY_IRONSOURCE_TAG}`
     )
-    expect(body).not.toContain(
-      `ironsrc.com, ${LEVELPLAY_PUBLISHER_ID}, DIRECT`,
-    )
+    expect(body).not.toContain(`ironsrc.com, ${LEVELPLAY_PUBLISHER_ID}, DIRECT`)
   })
 })

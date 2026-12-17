@@ -38,7 +38,7 @@ vi.mock(
       autoStackEnabled: false,
       setAutoStackEnabled: () => {},
     }),
-  }),
+  })
 )
 
 function boardSignature(state: KlondikeState): string {
@@ -83,7 +83,9 @@ describe("useKlondikeGame daily and random deals", () => {
     const second = await mountReady(1, "daily")
     expect(boardSignature(second.result.current.state)).toBe(opening)
     expect(second.result.current.state.moves).toBe(9)
-    expect(second.result.current.state.seed).toBe(klondikeDailySeed(new Date(), 1))
+    expect(second.result.current.state.seed).toBe(
+      klondikeDailySeed(new Date(), 1)
+    )
   })
 
   it("keeps a won daily instead of dealing again", async () => {
@@ -105,16 +107,18 @@ describe("useKlondikeGame daily and random deals", () => {
     const draw1 = await mountReady(1, "daily")
     const draw3 = await mountReady(3, "daily")
 
-    expect(draw3.result.current.state.seed).not.toBe(draw1.result.current.state.seed)
+    expect(draw3.result.current.state.seed).not.toBe(
+      draw1.result.current.state.seed
+    )
     expect(boardSignature(draw3.result.current.state)).not.toBe(
-      boardSignature(draw1.result.current.state),
+      boardSignature(draw1.result.current.state)
     )
-    expect(storageMap.has(getKlondikeStorageKey("klondike-draw1", "daily"))).toBe(
-      true,
-    )
-    expect(storageMap.has(getKlondikeStorageKey("klondike-draw3", "daily"))).toBe(
-      true,
-    )
+    expect(
+      storageMap.has(getKlondikeStorageKey("klondike-draw1", "daily"))
+    ).toBe(true)
+    expect(
+      storageMap.has(getKlondikeStorageKey("klondike-draw3", "daily"))
+    ).toBe(true)
   })
 
   it("stores a random deal apart from today's daily", async () => {
@@ -128,9 +132,9 @@ describe("useKlondikeGame daily and random deals", () => {
     expect(random.result.current.state.seed).toBeNull()
     expect(boardSignature(random.result.current.state)).not.toBe(dailyBoard)
     expect(storageMap.get(dailyKey)).toEqual(saved)
-    expect(storageMap.has(getKlondikeStorageKey("klondike-draw1", "random"))).toBe(
-      true,
-    )
+    expect(
+      storageMap.has(getKlondikeStorageKey("klondike-draw1", "random"))
+    ).toBe(true)
   })
 
   it("replaces a stored daily whose seed is not today's", async () => {
@@ -210,16 +214,16 @@ type StoredCompletion = {
 }
 
 function storedCompletions(): StoredCompletion[] {
-  return (storageMap.get(COMPLETIONS_KEY) as StoredCompletion[] | undefined) ?? []
+  return (
+    (storageMap.get(COMPLETIONS_KEY) as StoredCompletion[] | undefined) ?? []
+  )
 }
 
 async function winStoredDeal(drawCount: 1 | 3, round: "daily" | "random") {
   const layout = drawCount === 3 ? "klondike-draw3" : "klondike-draw1"
-  const seed = round === "daily" ? klondikeDailySeed(new Date(), drawCount) : null
-  storageMap.set(
-    getKlondikeStorageKey(layout, round),
-    nearWin(drawCount, seed),
-  )
+  const seed =
+    round === "daily" ? klondikeDailySeed(new Date(), drawCount) : null
+  storageMap.set(getKlondikeStorageKey(layout, round), nearWin(drawCount, seed))
   const hook = await mountReady(drawCount, round)
   act(() => {
     hook.result.current.moveCards({ pile: "waste" }, 1, {

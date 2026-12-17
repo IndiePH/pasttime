@@ -48,7 +48,7 @@ describe("SudokuPlayPreferencesProvider", () => {
     render(
       <SudokuPlayPreferencesProvider>
         <ContextConsumer />
-      </SudokuPlayPreferencesProvider>,
+      </SudokuPlayPreferencesProvider>
     )
     expect(screen.getByTestId("autoCandidates").textContent).toBe("false")
   })
@@ -58,7 +58,7 @@ describe("SudokuPlayPreferencesProvider", () => {
     render(
       <SudokuPlayPreferencesProvider>
         <ContextConsumer />
-      </SudokuPlayPreferencesProvider>,
+      </SudokuPlayPreferencesProvider>
     )
     expect(screen.getByTestId("autoCandidates").textContent).toBe("true")
   })
@@ -67,7 +67,7 @@ describe("SudokuPlayPreferencesProvider", () => {
     render(
       <SudokuPlayPreferencesProvider>
         <ContextConsumer />
-      </SudokuPlayPreferencesProvider>,
+      </SudokuPlayPreferencesProvider>
     )
 
     act(() => {
@@ -75,12 +75,14 @@ describe("SudokuPlayPreferencesProvider", () => {
     })
 
     expect(screen.getByTestId("autoCandidates").textContent).toBe("true")
-    expect(storageMap.get("sudoku:play-prefs")).toEqual({ autoCandidates: true })
+    expect(storageMap.get("sudoku:play-prefs")).toEqual({
+      autoCandidates: true,
+    })
   })
 
   it("throws when used outside the provider", () => {
     expect(() => render(<ContextConsumer />)).toThrow(
-      /useSudokuPlayPreferences must be used inside SudokuPlayPreferencesProvider/,
+      /useSudokuPlayPreferences must be used inside SudokuPlayPreferencesProvider/
     )
   })
 })

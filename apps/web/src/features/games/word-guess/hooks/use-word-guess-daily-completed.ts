@@ -24,12 +24,12 @@ function subscribe(onStoreChange: () => void): () => void {
 }
 
 export function useWordGuessDailyCompleted(
-  wordLength: WordGuessLength,
+  wordLength: WordGuessLength
 ): boolean {
   const storage = useStorage()
   const storageKey = useMemo(
     () => getWordGuessSoloStorageKey(wordLength, "daily"),
-    [wordLength],
+    [wordLength]
   )
 
   // Default to false during SSR/first render to avoid hydration mismatch;
@@ -38,7 +38,7 @@ export function useWordGuessDailyCompleted(
   const completed = useSyncExternalStore(
     subscribe,
     () => isWordGuessDailyCompleted(storage.get(storageKey), wordLength),
-    () => false,
+    () => false
   )
 
   return completed

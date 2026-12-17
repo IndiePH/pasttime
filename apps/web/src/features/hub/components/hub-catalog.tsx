@@ -23,7 +23,7 @@ function GameGrid({
         "grid items-start",
         cardSize === "compact"
           ? "gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-          : "gap-5 sm:grid-cols-2 lg:grid-cols-3",
+          : "gap-5 sm:grid-cols-2 lg:grid-cols-3"
       )}
     >
       {games.map((game) => (
@@ -83,10 +83,7 @@ export function HubCatalog({
           >
             {showSplitLayout ? "All games" : "Games"}
           </h2>
-          <GameGrid
-            cardSize="compact"
-            games={showSplitLayout ? rest : games}
-          />
+          <GameGrid cardSize="compact" games={showSplitLayout ? rest : games} />
         </section>
       ) : null}
 

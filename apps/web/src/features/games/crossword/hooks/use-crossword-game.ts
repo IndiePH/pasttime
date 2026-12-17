@@ -28,7 +28,7 @@ import {
 
 const CROSSWORD_STORAGE_KEY = (
   size: CrosswordGridSize,
-  mode: CrosswordRoundMode,
+  mode: CrosswordRoundMode
 ) => `crossword:${size}:${mode}`
 
 const VALID_STATUSES = new Set(["playing", "won", "lost", "abandoned"])
@@ -37,14 +37,14 @@ type LoadStatus = "loading" | "ready" | "error"
 
 function withHydratedClock(
   state: CrosswordGameState,
-  now = Date.now(),
+  now = Date.now()
 ): CrosswordGameState {
   return { ...state, ...readStoredPlayClock(state, now) }
 }
 
 function applyCrosswordMutation(
   state: CrosswordGameState,
-  mutate: (state: CrosswordGameState) => CrosswordGameState,
+  mutate: (state: CrosswordGameState) => CrosswordGameState
 ): CrosswordGameState {
   return reconcilePlayClock(state, mutate(state))
 }
@@ -61,12 +61,12 @@ function isCrosswordGameState(value: unknown): value is CrosswordGameState {
 
 export function useCrosswordGame(
   size: CrosswordGridSize,
-  mode: CrosswordRoundMode,
+  mode: CrosswordRoundMode
 ) {
   const storage = useStorage()
   const storageKey = useMemo(
     () => CROSSWORD_STORAGE_KEY(size, mode),
-    [size, mode],
+    [size, mode]
   )
 
   const [gameState, setGameState] = useState<CrosswordGameState | null>(null)
@@ -103,7 +103,7 @@ export function useCrosswordGame(
         if (cancelled) return
         setLoadedKey(null)
         setLoadError(
-          cause instanceof Error ? cause.message : "Failed to load crossword",
+          cause instanceof Error ? cause.message : "Failed to load crossword"
         )
       })
 
@@ -162,7 +162,7 @@ export function useCrosswordGame(
               status: "playing" as const,
               ...freshPlayClock(),
             }
-          : prev,
+          : prev
       )
       return
     }
@@ -179,33 +179,34 @@ export function useCrosswordGame(
       .catch((cause: unknown) => {
         setLoadedKey(null)
         setLoadError(
-          cause instanceof Error ? cause.message : "Failed to load crossword",
+          cause instanceof Error ? cause.message : "Failed to load crossword"
         )
       })
   }, [gameState, mode, size, storageKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const updateInput = useCallback(
-    (row: number, col: number, value: string) => {
-      setGameState((prev) => {
-        if (!prev || !isCellFilled(prev.puzzle, row, col)) return prev
+  const updateInput = useCallback((row: number, col: number, value: string) => {
+    setGameState((prev) => {
+      if (!prev || !isCellFilled(prev.puzzle, row, col)) return prev
 
-        const cellKey = getCellKey(row, col)
-        const newInputs = { ...prev.inputs }
-        if (value) {
-          newInputs[cellKey] = value.toUpperCase()
-        } else {
-          delete newInputs[cellKey]
-        }
+      const cellKey = getCellKey(row, col)
+      const newInputs = { ...prev.inputs }
+      if (value) {
+        newInputs[cellKey] = value.toUpperCase()
+      } else {
+        delete newInputs[cellKey]
+      }
 
-        return applyCrosswordMutation(prev, (current) => ({
-          ...current,
-          inputs: newInputs,
-          status: resolveCrosswordStatus(current.puzzle, newInputs, current.status),
-        }))
-      })
-    },
-    [],
-  )
+      return applyCrosswordMutation(prev, (current) => ({
+        ...current,
+        inputs: newInputs,
+        status: resolveCrosswordStatus(
+          current.puzzle,
+          newInputs,
+          current.status
+        ),
+      }))
+    })
+  }, [])
 
   const recheckStatus = useCallback(() => {
     setGameState((prev) => {
@@ -213,7 +214,10 @@ export function useCrosswordGame(
       const next = resolveCrosswordStatus(prev.puzzle, prev.inputs, prev.status)
       return next === prev.status
         ? prev
-        : applyCrosswordMutation(prev, (current) => ({ ...current, status: next }))
+        : applyCrosswordMutation(prev, (current) => ({
+            ...current,
+            status: next,
+          }))
     })
   }, [])
 
@@ -227,14 +231,14 @@ export function useCrosswordGame(
         }))
       })
     },
-    [],
+    []
   )
 
   const blocks =
     gameState?.puzzle.grid.flatMap((row, r) =>
       row
         .map((cell, c) => (cell.type === "block" ? { row: r, col: c } : null))
-        .filter((x): x is { row: number; col: number } => x !== null),
+        .filter((x): x is { row: number; col: number } => x !== null)
     ) ?? []
 
   const visibleState = isStale ? null : gameState

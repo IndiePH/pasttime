@@ -59,7 +59,11 @@ export function SolitairePlaySettingsWidget({
       applyDisabled={!hasPendingChanges}
     >
       <div className="space-y-5">
-        <CardSkinPicker compact value={draftVariant} onValueChange={setDraftVariant} />
+        <CardSkinPicker
+          compact
+          value={draftVariant}
+          onValueChange={setDraftVariant}
+        />
         <SettingsToggleField
           label="Auto-stack cards"
           description="Move playable cards to foundations automatically after each move."

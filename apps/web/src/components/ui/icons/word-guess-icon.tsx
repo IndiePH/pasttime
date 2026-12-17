@@ -36,7 +36,7 @@ export function WordGuessIcon(props: SVGProps<SVGSVGElement>) {
             rx="0.85"
             {...TILE_PAINT[state]}
           />
-        )),
+        ))
       )}
     </svg>
   )

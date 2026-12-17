@@ -10,7 +10,7 @@ type LexiconStatus = "loading" | "ready" | "error"
 export function useWordGuessLexicon(length: number) {
   const [answerWords, setAnswerWords] = React.useState<readonly string[]>([])
   const [guessableSet, setGuessableSet] = React.useState<ReadonlySet<string>>(
-    () => new Set(),
+    () => new Set()
   )
   const [loadedLength, setLoadedLength] = React.useState<number | null>(null)
   const [error, setError] = React.useState<string | null>(null)
@@ -30,7 +30,9 @@ export function useWordGuessLexicon(length: number) {
       .catch((cause: unknown) => {
         if (cancelled) return
         setLoadedLength(null)
-        setError(cause instanceof Error ? cause.message : "Failed to load dictionary")
+        setError(
+          cause instanceof Error ? cause.message : "Failed to load dictionary"
+        )
       })
 
     return () => {
@@ -62,7 +64,9 @@ export function useWordGuessLexicon(length: number) {
 }
 
 export function useWordDefinition(word: string | null, enabled: boolean) {
-  const [definition, setDefinition] = React.useState<WordDefinition | null>(null)
+  const [definition, setDefinition] = React.useState<WordDefinition | null>(
+    null
+  )
   const [loadedWord, setLoadedWord] = React.useState<string | null>(null)
 
   React.useEffect(() => {

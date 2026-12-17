@@ -8,10 +8,10 @@ describe("GET /ads.txt", () => {
     const body = await response.text()
 
     expect(response.headers.get("Content-Type")).toBe(
-      "text/plain; charset=utf-8",
+      "text/plain; charset=utf-8"
     )
     expect(body).toBe(
-      "ownerdomain=pasttime.xyz\nadsterra.com, htfw-3915, DIRECT\n",
+      "ownerdomain=pasttime.xyz\nadsterra.com, htfw-3915, DIRECT\n"
     )
     expect(body).not.toContain("ironsrc.com")
     expect(body).not.toContain("unity.com")

@@ -19,7 +19,7 @@ export function KlondikeDragOverlay({ session }: KlondikeDragOverlayProps) {
   const isMounted = React.useSyncExternalStore(
     () => () => {},
     () => true,
-    () => false,
+    () => false
   )
 
   if (!isMounted || !session) {
@@ -27,8 +27,7 @@ export function KlondikeDragOverlay({ session }: KlondikeDragOverlayProps) {
   }
 
   const stackHeight =
-    session.cardHeightPx +
-    (session.cards.length - 1) * session.stackStepPx
+    session.cardHeightPx + (session.cards.length - 1) * session.stackStepPx
 
   return createPortal(
     <div
@@ -62,6 +61,6 @@ export function KlondikeDragOverlay({ session }: KlondikeDragOverlayProps) {
         </div>
       ))}
     </div>,
-    document.body,
+    document.body
   )
 }

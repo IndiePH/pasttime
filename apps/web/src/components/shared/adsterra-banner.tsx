@@ -55,7 +55,7 @@ let mountQueue = Promise.resolve()
 function mountUnit(
   container: HTMLElement,
   unit: (typeof ADSTERRA_UNITS)[AdsterraUnitName],
-  cancelled: () => boolean,
+  cancelled: () => boolean
 ): Promise<void> {
   const run = mountQueue.then(
     () =>
@@ -132,11 +132,11 @@ function mountUnit(
         }
 
         mountAttempt()
-      }),
+      })
   )
   mountQueue = run.then(
     () => undefined,
-    () => undefined,
+    () => undefined
   )
   return run
 }
@@ -173,7 +173,7 @@ export function AdOptOutControl() {
   const optedOut = useSyncExternalStore(
     subscribeAdsPreference,
     () => window.localStorage.getItem(OPT_OUT_KEY) === "1",
-    () => false,
+    () => false
   )
 
   if (optedOut) {

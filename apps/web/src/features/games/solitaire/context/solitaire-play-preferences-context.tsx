@@ -32,13 +32,12 @@ export function SolitairePlayPreferencesProvider({
 }: SolitairePlayPreferencesProviderProps) {
   const storage = useStorage()
 
-  const [cardVariant, setCardVariantState] =
-    React.useState<PlayingCardVariant>(() =>
-      readCardVariant(storage.get.bind(storage)),
-    )
+  const [cardVariant, setCardVariantState] = React.useState<PlayingCardVariant>(
+    () => readCardVariant(storage.get.bind(storage))
+  )
 
   const [autoStackEnabled, setAutoStackEnabledState] = React.useState(() =>
-    readAutoStackEnabled(storage.get.bind(storage)),
+    readAutoStackEnabled(storage.get.bind(storage))
   )
 
   const setCardVariant = React.useCallback(
@@ -46,7 +45,7 @@ export function SolitairePlayPreferencesProvider({
       setCardVariantState(variant)
       writeCardVariant(storage.set.bind(storage), variant)
     },
-    [storage],
+    [storage]
   )
 
   const setAutoStackEnabled = React.useCallback(
@@ -54,7 +53,7 @@ export function SolitairePlayPreferencesProvider({
       setAutoStackEnabledState(enabled)
       writeAutoStackEnabled(storage.set.bind(storage), enabled)
     },
-    [storage],
+    [storage]
   )
 
   const value = React.useMemo(
@@ -64,7 +63,7 @@ export function SolitairePlayPreferencesProvider({
       autoStackEnabled,
       setAutoStackEnabled,
     }),
-    [autoStackEnabled, cardVariant, setAutoStackEnabled, setCardVariant],
+    [autoStackEnabled, cardVariant, setAutoStackEnabled, setCardVariant]
   )
 
   return (
@@ -78,7 +77,7 @@ export function useSolitairePlayPreferencesContext(): SolitairePlayPreferences {
   const ctx = React.useContext(SolitairePlayPreferencesContext)
   if (!ctx) {
     throw new Error(
-      "useSolitairePlayPreferencesContext must be used inside SolitairePlayPreferencesProvider",
+      "useSolitairePlayPreferencesContext must be used inside SolitairePlayPreferencesProvider"
     )
   }
   return ctx

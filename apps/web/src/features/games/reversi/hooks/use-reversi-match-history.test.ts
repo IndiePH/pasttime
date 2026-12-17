@@ -29,7 +29,7 @@ describe("Reversi match history", () => {
     recordReversiMatch(second)
 
     expect(window.localStorage.getItem(REVERSI_MATCH_HISTORY_KEY)).toContain(
-      '"blackScore":38',
+      '"blackScore":38'
     )
     expect(loadReversiMatches()).toEqual([first, second])
   })
@@ -37,7 +37,7 @@ describe("Reversi match history", () => {
   it("ignores malformed stored history", () => {
     window.localStorage.setItem(
       REVERSI_MATCH_HISTORY_KEY,
-      JSON.stringify([{ result: "win" }]),
+      JSON.stringify([{ result: "win" }])
     )
 
     expect(loadReversiMatches()).toEqual([])

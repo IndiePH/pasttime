@@ -27,7 +27,10 @@ type WordGuessModePickerProps = {
 
 export function WordGuessModePicker(props: WordGuessModePickerProps) {
   const { className, compact = false, value, onValueChange } = props
-  const [modeParam, setModeParam] = useQueryState("mode", wordGuessSearchParams.mode)
+  const [modeParam, setModeParam] = useQueryState(
+    "mode",
+    wordGuessSearchParams.mode
+  )
   const isControlled = onValueChange !== undefined
   const activeMode = isControlled ? value : (modeParam as WordGuessRoundMode)
 
@@ -40,7 +43,9 @@ export function WordGuessModePicker(props: WordGuessModePickerProps) {
   }
 
   return (
-    <fieldset className={cn(compact ? "space-y-2" : "space-y-3 text-left", className)}>
+    <fieldset
+      className={cn(compact ? "space-y-2" : "space-y-3 text-left", className)}
+    >
       {compact ? (
         <legend className="sr-only">Round Type</legend>
       ) : (
@@ -51,7 +56,11 @@ export function WordGuessModePicker(props: WordGuessModePickerProps) {
           </p>
         </>
       )}
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Round type">
+      <div
+        className="flex flex-wrap gap-2"
+        role="group"
+        aria-label="Round type"
+      >
         {WORD_GUESS_ROUND_MODES.map((mode) => {
           const isActive = activeMode === mode
           return (

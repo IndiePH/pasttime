@@ -21,7 +21,9 @@ interface ReversiSettingsWidgetProps {
   className?: string
 }
 
-export function ReversiSettingsWidget({ className }: ReversiSettingsWidgetProps) {
+export function ReversiSettingsWidget({
+  className,
+}: ReversiSettingsWidgetProps) {
   const difficulty = useReversiDifficulty()
   const flipAnimation = useReversiFlipAnimation()
   const [draft, setDraft] = useState<Difficulty>(difficulty)
@@ -47,7 +49,11 @@ export function ReversiSettingsWidget({ className }: ReversiSettingsWidgetProps)
         <legend className="text-xs font-medium text-muted-foreground">
           Difficulty
         </legend>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Difficulty">
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Difficulty"
+        >
           {REVERSI_DIFFICULTIES.map((option) => (
             <Button
               key={option}

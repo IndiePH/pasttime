@@ -22,10 +22,10 @@ export function SampleGridIcon(props: SVGProps<SVGSVGElement>) {
             height="6"
             rx="1"
             className={cn(
-              (row + col) % 2 === 0 ? "fill-primary/70" : "fill-primary/35",
+              (row + col) % 2 === 0 ? "fill-primary/70" : "fill-primary/35"
             )}
           />
-        )),
+        ))
       )}
     </svg>
   )

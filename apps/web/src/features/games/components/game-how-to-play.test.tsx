@@ -14,7 +14,7 @@ describe("GameHowToPlay", () => {
     render(<GameHowToPlay game={game} />)
     expect(document.body.textContent).toContain("How To Play")
     expect(document.body.textContent).toContain(
-      "Fill every row, column, and 3×3 box",
+      "Fill every row, column, and 3×3 box"
     )
   })
 

@@ -17,8 +17,7 @@ type FeedbackCategoryId = (typeof FEEDBACK_CATEGORIES)[number]["id"]
 
 export function FeedbackWidget() {
   const [isOpen, setIsOpen] = React.useState(false)
-  const [category, setCategory] =
-    React.useState<FeedbackCategoryId>("general")
+  const [category, setCategory] = React.useState<FeedbackCategoryId>("general")
   const [message, setMessage] = React.useState("")
   const [email, setEmail] = React.useState("")
   const [isSubmitted, setIsSubmitted] = React.useState(false)
@@ -70,11 +69,11 @@ export function FeedbackWidget() {
         })
 
         if (!response.ok) {
-          const payload = (await response.json().catch(() => null)) as
-            | { error?: string }
-            | null
+          const payload = (await response.json().catch(() => null)) as {
+            error?: string
+          } | null
           setSubmitError(
-            payload?.error ?? "Something went wrong. Please try again.",
+            payload?.error ?? "Something went wrong. Please try again."
           )
           return
         }
@@ -86,7 +85,7 @@ export function FeedbackWidget() {
         setIsSubmitting(false)
       }
     },
-    [category, email, isSubmitting, message],
+    [category, email, isSubmitting, message]
   )
 
   React.useEffect(() => {
@@ -181,7 +180,7 @@ export function FeedbackWidget() {
                           "rounded-lg border px-2.5 py-2 text-left text-xs leading-snug transition-colors",
                           isSelected
                             ? "border-foreground/70 bg-muted/60 text-foreground"
-                            : "border-border bg-background/60 text-muted-foreground hover:border-foreground/30 hover:text-foreground",
+                            : "border-border bg-background/60 text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                         )}
                       >
                         {item.label}
@@ -252,7 +251,7 @@ export function FeedbackWidget() {
         onClick={isOpen ? handleClose : handleOpen}
         className={cn(
           "inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground",
-          isOpen && "invisible",
+          isOpen && "invisible"
         )}
         tabIndex={isOpen ? -1 : 0}
         aria-hidden={isOpen}

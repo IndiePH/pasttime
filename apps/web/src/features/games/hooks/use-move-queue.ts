@@ -102,7 +102,7 @@ export function useMoveQueue<TSession>({
       onApply(next)
       gapTimeoutRef.current = window.setTimeout(
         () => scheduleNextRef.current?.(),
-        REDUCED_MOTION_GAP_MS,
+        REDUCED_MOTION_GAP_MS
       )
       return
     }

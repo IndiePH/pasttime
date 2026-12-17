@@ -65,7 +65,7 @@ export function WordGuessTile({
   // Detect reduced motion preference
   const prefersReducedMotion = React.useRef(
     typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
 
   // When a new flip animation starts, hold the "filled" state
@@ -80,16 +80,16 @@ export function WordGuessTile({
   React.useEffect(() => {
     if (!flip) return
 
-      // Reveal color at the midpoint of the flip animation.
-      // The CSS keyframe reaches 50% (rotateX -90°) at 200ms, which is
-      // the ideal moment to swap the visible face.
-      // For reduced motion, reveal immediately (no animation to wait for).
-      const revealMs = prefersReducedMotion.current ? 0 : flipIndex * 80 + 200
-      timerRef.current = setTimeout(() => setRevealed(true), revealMs)
+    // Reveal color at the midpoint of the flip animation.
+    // The CSS keyframe reaches 50% (rotateX -90°) at 200ms, which is
+    // the ideal moment to swap the visible face.
+    // For reduced motion, reveal immediately (no animation to wait for).
+    const revealMs = prefersReducedMotion.current ? 0 : flipIndex * 80 + 200
+    timerRef.current = setTimeout(() => setRevealed(true), revealMs)
 
-      return () => {
-        if (timerRef.current) clearTimeout(timerRef.current)
-      }
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
   }, [flip, flipIndex])
 
   // During an active flip, show "filled" until the midpoint reveal
@@ -110,7 +110,7 @@ export function WordGuessTile({
         TILE_STATE_CLASS_NAME[displayState],
         selected && "relative z-10 ring-2 ring-primary",
         flip && "word-guess-tile-flip",
-        flip && `word-guess-tile-flip-delay-${Math.min(flipIndex, 9)}`,
+        flip && `word-guess-tile-flip-delay-${Math.min(flipIndex, 9)}`
       )}
       aria-label={ariaLabel}
     >

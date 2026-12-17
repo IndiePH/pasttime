@@ -17,18 +17,18 @@ describe("theme presets", () => {
   })
 
   it("resolves system mode within the active family", () => {
+    expect(resolvePreset({ family: "retro", mode: "system" }, "dark").id).toBe(
+      "retro-dark"
+    )
     expect(
-      resolvePreset({ family: "retro", mode: "system" }, "dark").id,
-    ).toBe("retro-dark")
-    expect(
-      resolvePreset({ family: "default", mode: "system" }, "light").id,
+      resolvePreset({ family: "default", mode: "system" }, "light").id
     ).toBe("default-light")
   })
 
   it("falls back to default family when family is unknown", () => {
-    expect(
-      resolvePreset({ family: "missing", mode: "light" }, "dark").id,
-    ).toBe("default-light")
+    expect(resolvePreset({ family: "missing", mode: "light" }, "dark").id).toBe(
+      "default-light"
+    )
   })
 
   it("falls back to the family's only preset when desired mode is missing", () => {
@@ -41,18 +41,12 @@ describe("theme presets", () => {
       },
     ]
     expect(
-      resolveFromPresets(
-        lightOnly,
-        { family: "paper", mode: "dark" },
-        "dark",
-      ).id,
+      resolveFromPresets(lightOnly, { family: "paper", mode: "dark" }, "dark")
+        .id
     ).toBe("paper-light")
     expect(
-      resolveFromPresets(
-        lightOnly,
-        { family: "paper", mode: "system" },
-        "dark",
-      ).id,
+      resolveFromPresets(lightOnly, { family: "paper", mode: "system" }, "dark")
+        .id
     ).toBe("paper-light")
   })
 
@@ -75,9 +69,7 @@ describe("theme presets", () => {
 
   it("snaps unavailable families (e.g. hidden retro) back to default", () => {
     expect(
-      parseStoredPreference(
-        JSON.stringify({ family: "retro", mode: "light" }),
-      ),
+      parseStoredPreference(JSON.stringify({ family: "retro", mode: "light" }))
     ).toEqual({ family: "default", mode: "light" })
   })
 })

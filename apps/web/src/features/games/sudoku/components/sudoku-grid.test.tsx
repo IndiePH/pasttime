@@ -6,7 +6,9 @@ import type { SudokuCell, SudokuDigit } from "@pasttime/domain/games/sudoku"
 import { SudokuGrid } from "./sudoku-grid"
 
 /** 81 empty, non-given cells by default; overrides patch specific indexes. */
-function buildCells(overrides: Record<number, Partial<SudokuCell>> = {}): SudokuCell[] {
+function buildCells(
+  overrides: Record<number, Partial<SudokuCell>> = {}
+): SudokuCell[] {
   return Array.from({ length: 81 }, (_, i) => ({
     given: false,
     value: 0,
@@ -29,7 +31,7 @@ describe("SudokuGrid", () => {
         onPlaceDigit={vi.fn()}
         onClear={vi.fn()}
         onToggleCandidateMode={vi.fn()}
-      />,
+      />
     )
     expect(screen.getAllByRole("gridcell")).toHaveLength(81)
   })
@@ -43,7 +45,7 @@ describe("SudokuGrid", () => {
         onPlaceDigit={vi.fn()}
         onClear={vi.fn()}
         onToggleCandidateMode={vi.fn()}
-      />,
+      />
     )
     expect(screen.getByText("7")).toBeInTheDocument()
   })
@@ -57,7 +59,7 @@ describe("SudokuGrid", () => {
         onPlaceDigit={vi.fn()}
         onClear={vi.fn()}
         onToggleCandidateMode={vi.fn()}
-      />,
+      />
     )
     expect(screen.getByText("1")).toBeInTheDocument()
     expect(screen.getByText("5")).toBeInTheDocument()
@@ -76,7 +78,7 @@ describe("SudokuGrid", () => {
         onPlaceDigit={vi.fn()}
         onClear={vi.fn()}
         onToggleCandidateMode={vi.fn()}
-      />,
+      />
     )
     const cells = screen.getAllByRole("gridcell")
     expect(cells[5]).toHaveAttribute("aria-selected", "true")
@@ -95,7 +97,7 @@ describe("SudokuGrid", () => {
         onPlaceDigit={vi.fn()}
         onClear={vi.fn()}
         onToggleCandidateMode={vi.fn()}
-      />,
+      />
     )
     const cells = screen.getAllByRole("gridcell")
     expect(cells[0]).toHaveClass("text-destructive")
@@ -114,7 +116,7 @@ describe("SudokuGrid", () => {
         onPlaceDigit={onPlaceDigit}
         onClear={onClear}
         onToggleCandidateMode={onToggleCandidateMode}
-      />,
+      />
     )
     const cell = screen.getAllByRole("gridcell")[0]
 
@@ -141,7 +143,7 @@ describe("SudokuGrid", () => {
         onPlaceDigit={vi.fn()}
         onClear={vi.fn()}
         onToggleCandidateMode={vi.fn()}
-      />,
+      />
     )
     const cell = screen.getAllByRole("gridcell")[10]
 
@@ -164,7 +166,7 @@ describe("SudokuGrid", () => {
         onPlaceDigit={onPlaceDigit}
         onClear={vi.fn()}
         onToggleCandidateMode={vi.fn()}
-      />,
+      />
     )
     const cells = screen.getAllByRole("gridcell")
     fireEvent.click(cells[1])

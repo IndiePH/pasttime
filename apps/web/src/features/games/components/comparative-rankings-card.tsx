@@ -1,11 +1,6 @@
 "use client"
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { ComparativeRanking } from "@pasttime/domain/engagement"
 import { ComparativeRankingsList } from "@/features/games/components/comparative-rankings-list"
 

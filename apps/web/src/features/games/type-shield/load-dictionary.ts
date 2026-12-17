@@ -21,8 +21,7 @@ export async function loadTypeShieldDictionary(): Promise<readonly string[]> {
     const words = payload.words
       .map((word) => word.toLowerCase())
       .filter(
-        (word) =>
-          word.length >= TYPE_SHIELD_MIN_LENGTH && /^[a-z]+$/.test(word),
+        (word) => word.length >= TYPE_SHIELD_MIN_LENGTH && /^[a-z]+$/.test(word)
       )
     if (words.length > 0) {
       cachedWords = words

@@ -52,14 +52,14 @@ interface UseKlondikeDragOptions {
   moveCards: (
     from: KlondikePileRef,
     cardCount: number,
-    to: KlondikePileRef,
+    to: KlondikePileRef
   ) => boolean
   clearSelection: () => void
 }
 
 function getPileCards(
   state: KlondikeState,
-  from: KlondikePileRef,
+  from: KlondikePileRef
 ): KlondikeCard[] {
   switch (from.pile) {
     case "stock":
@@ -96,7 +96,10 @@ function parseDropTarget(value: string | null): KlondikePileRef | null {
   return null
 }
 
-function resolveDropTarget(clientX: number, clientY: number): KlondikePileRef | null {
+function resolveDropTarget(
+  clientX: number,
+  clientY: number
+): KlondikePileRef | null {
   const element = document.elementFromPoint(clientX, clientY)
   const dropTarget = element?.closest(`[${DROP_TARGET_ATTR}]`)
   if (!dropTarget) {
@@ -113,9 +116,8 @@ export function useKlondikeDrag({
   moveCards,
   clearSelection,
 }: UseKlondikeDragOptions) {
-  const [dragSession, setDragSession] = React.useState<KlondikeDragSession | null>(
-    null,
-  )
+  const [dragSession, setDragSession] =
+    React.useState<KlondikeDragSession | null>(null)
   const [hoverDropId, setHoverDropId] = React.useState<string | null>(null)
   const stateRef = React.useRef(state)
   const pendingRef = React.useRef<{
@@ -159,7 +161,7 @@ export function useKlondikeDrag({
       setDragSession(null)
       setHoverDropId(null)
     },
-    [clearSelection, moveCards],
+    [clearSelection, moveCards]
   )
 
   React.useEffect(() => {
@@ -200,9 +202,7 @@ export function useKlondikeDrag({
       }
 
       setDragSession((current) =>
-        current
-          ? { ...current, x: event.clientX, y: event.clientY }
-          : current,
+        current ? { ...current, x: event.clientX, y: event.clientY } : current
       )
 
       const dropElement = document
@@ -256,7 +256,7 @@ export function useKlondikeDrag({
         },
       }
     },
-    [enabled],
+    [enabled]
   )
 
   const getDropTargetProps = React.useCallback(
@@ -264,7 +264,7 @@ export function useKlondikeDrag({
       [DROP_TARGET_ATTR]: dropId,
       "data-drop-active": hoverDropId === dropId ? "true" : undefined,
     }),
-    [hoverDropId],
+    [hoverDropId]
   )
 
   const consumeSuppressedClick = React.useCallback(() => {
@@ -306,7 +306,7 @@ export function useKlondikeDrag({
 
       return false
     },
-    [dragSession, state.tableau],
+    [dragSession, state.tableau]
   )
 
   return {

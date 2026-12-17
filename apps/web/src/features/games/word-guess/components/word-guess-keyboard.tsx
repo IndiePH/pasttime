@@ -44,13 +44,13 @@ const KEY_STATE_CLASS_NAME: Partial<Record<WordGuessLetterState, string>> = {
 
 function letterKeyClassName(
   letter: string,
-  keyStates: Partial<Record<string, WordGuessLetterState>>,
+  keyStates: Partial<Record<string, WordGuessLetterState>>
 ): string {
   const state = keyStates[letter]
 
   return cn(
     KEY_BASE_CLASS_NAME,
-    state ? KEY_STATE_CLASS_NAME[state] : AVAILABLE_KEY_CLASS_NAME,
+    state ? KEY_STATE_CLASS_NAME[state] : AVAILABLE_KEY_CLASS_NAME
   )
 }
 
@@ -62,7 +62,10 @@ export function WordGuessKeyboard({
   onBackspace,
 }: WordGuessKeyboardProps) {
   const normalizedKeyStates = Object.fromEntries(
-    Object.entries(keyStates).map(([letter, state]) => [letter.toUpperCase(), state]),
+    Object.entries(keyStates).map(([letter, state]) => [
+      letter.toUpperCase(),
+      state,
+    ])
   ) as Partial<Record<string, WordGuessLetterState>>
 
   return (

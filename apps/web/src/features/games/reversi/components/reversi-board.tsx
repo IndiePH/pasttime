@@ -31,7 +31,7 @@ export function ReversiBoard({
   const legal = new Set(
     canPlay
       ? legalMoves(position).map((square) => `${square.row},${square.col}`)
-      : [],
+      : []
   )
 
   return (
@@ -66,7 +66,7 @@ export function ReversiBoard({
               ) : null}
             </button>
           )
-        }),
+        })
       )}
     </div>
   )
@@ -88,7 +88,7 @@ function DiscFace({
           ? undefined
           : disc === "black"
             ? "bg-neutral-950"
-            : "border border-neutral-300 bg-white",
+            : "border border-neutral-300 bg-white"
       )}
       style={discMotionStyle(motion)}
     />
@@ -98,7 +98,7 @@ function DiscFace({
 function motionHere(
   motion: FlipMotion | null,
   row: number,
-  col: number,
+  col: number
 ): FlipMotion | null {
   if (!motion || motion.square.row !== row || motion.square.col !== col) {
     return null
@@ -128,7 +128,7 @@ function squareLabel(
   position: Position,
   row: number,
   col: number,
-  legal: boolean,
+  legal: boolean
 ): string {
   const file = "abcdefgh"[col] ?? "?"
   const rank = 8 - row

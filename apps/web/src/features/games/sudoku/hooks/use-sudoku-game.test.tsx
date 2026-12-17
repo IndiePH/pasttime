@@ -14,7 +14,8 @@ import { useSudokuGame } from "./use-sudoku-game"
 const mockGenerateSudokuInWorker = vi.fn()
 
 vi.mock("../lib/generate-sudoku.client", () => ({
-  generateSudokuInWorker: (...args: unknown[]) => mockGenerateSudokuInWorker(...args),
+  generateSudokuInWorker: (...args: unknown[]) =>
+    mockGenerateSudokuInWorker(...args),
 }))
 
 // ---------------------------------------------------------------------------
@@ -44,7 +45,9 @@ vi.mock("@/infrastructure/storage", () => {
 // always valid without needing to stub the domain generator's internals.
 const FIXTURE_PUZZLE = generateSudoku({ difficulty: "easy", seed: 1 })
 
-function buildPlayingState(mode: "daily" | "random" = "random"): SudokuGameState {
+function buildPlayingState(
+  mode: "daily" | "random" = "random"
+): SudokuGameState {
   return createSudokuGame(FIXTURE_PUZZLE, mode, { now: Date.now() })
 }
 
@@ -89,7 +92,10 @@ describe("useSudokuGame — generation + hydration", () => {
     const { result } = await mountReady("random")
 
     expect(mockGenerateSudokuInWorker).toHaveBeenCalledTimes(1)
-    expect(mockGenerateSudokuInWorker).toHaveBeenCalledWith("easy", expect.any(Number))
+    expect(mockGenerateSudokuInWorker).toHaveBeenCalledWith(
+      "easy",
+      expect.any(Number)
+    )
     expect(result.current.state?.puzzle).toEqual(FIXTURE_PUZZLE)
     expect(result.current.error).toBeNull()
   })
@@ -97,7 +103,8 @@ describe("useSudokuGame — generation + hydration", () => {
   it("uses the daily seed (getDailySeed) when generating for daily mode", async () => {
     await mountReady("daily")
     expect(mockGenerateSudokuInWorker).toHaveBeenCalledTimes(1)
-    const [difficultyArg, seedArg] = mockGenerateSudokuInWorker.mock.calls[0] as [string, number]
+    const [difficultyArg, seedArg] = mockGenerateSudokuInWorker.mock
+      .calls[0] as [string, number]
     expect(difficultyArg).toBe("easy")
     // getDailySeed produces an 8-digit YYYYMMDD-shaped integer.
     expect(seedArg).toBeGreaterThan(10_000_000)
@@ -129,7 +136,10 @@ describe("useSudokuGame — generation + hydration", () => {
     // startedAt is intentionally refreshed to "now" on hydrate of a playing
     // round (see the timer-hydration tests below) — every other field must
     // round-trip unchanged.
-    expect(result.current.state).toEqual({ ...stored, startedAt: expect.any(Number) })
+    expect(result.current.state).toEqual({
+      ...stored,
+      startedAt: expect.any(Number),
+    })
   })
 
   it("ignores corrupt stored state and falls back to generation", async () => {
@@ -188,7 +198,9 @@ describe("useSudokuGame — mutations + persistence", () => {
     storageMap.set(RANDOM_KEY, stored)
     const { result } = await mountReady("random")
 
-    const emptyIndex = result.current.state!.cells.findIndex((cell) => !cell.given)
+    const emptyIndex = result.current.state!.cells.findIndex(
+      (cell) => !cell.given
+    )
     act(() => {
       result.current.selectCell(emptyIndex)
     })
@@ -214,7 +226,7 @@ describe("useSudokuGame — mutations + persistence", () => {
     })
 
     expect(result.current.state!.cells[emptyIndex].value).toBe(
-      FIXTURE_PUZZLE.solution[emptyIndex],
+      FIXTURE_PUZZLE.solution[emptyIndex]
     )
   })
 
@@ -281,8 +293,12 @@ describe("useSudokuGame — mutations + persistence", () => {
       result.current.setAutoCandidates(true)
     })
 
-    const emptyIndex = result.current.state!.cells.findIndex((cell) => !cell.given)
-    expect(result.current.state!.cells[emptyIndex].candidates.length).toBeGreaterThan(0)
+    const emptyIndex = result.current.state!.cells.findIndex(
+      (cell) => !cell.given
+    )
+    expect(
+      result.current.state!.cells[emptyIndex].candidates.length
+    ).toBeGreaterThan(0)
   })
 
   it("does not persist stale state under the new key when difficulty changes mid-flight (regression)", async () => {
@@ -297,7 +313,10 @@ describe("useSudokuGame — mutations + persistence", () => {
       initialProps: { difficulty: "easy" },
     })
     await waitFor(() => expect(result.current.status).toBe("ready"))
-    expect(result.current.state).toEqual({ ...easyStored, startedAt: expect.any(Number) })
+    expect(result.current.state).toEqual({
+      ...easyStored,
+      startedAt: expect.any(Number),
+    })
 
     rerender({ difficulty: "medium" })
 
@@ -345,7 +364,9 @@ describe("useSudokuGame — win + engagement + timer", () => {
     })
 
     await waitFor(() => {
-      const completions = storageMap.get("sudoku:daily:completions") as unknown[] | undefined
+      const completions = storageMap.get("sudoku:daily:completions") as
+        | unknown[]
+        | undefined
       expect(completions?.length).toBe(1)
     })
   })
@@ -368,7 +389,9 @@ describe("useSudokuGame — win + engagement + timer", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(3000)
     })
-    expect(shownElapsed(result.current.state)).toBeGreaterThanOrEqual(elapsedBefore + 3000)
+    expect(shownElapsed(result.current.state)).toBeGreaterThanOrEqual(
+      elapsedBefore + 3000
+    )
 
     const elapsedAtWinTime = shownElapsed(result.current.state)
     act(() => {
@@ -423,7 +446,9 @@ describe("useSudokuGame — win + engagement + timer", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000)
     })
-    expect(shownElapsed(first.result.current.state)).toBeGreaterThanOrEqual(60_000)
+    expect(shownElapsed(first.result.current.state)).toBeGreaterThanOrEqual(
+      60_000
+    )
 
     act(() => {
       first.unmount()
@@ -439,7 +464,9 @@ describe("useSudokuGame — win + engagement + timer", () => {
       await vi.advanceTimersByTimeAsync(0)
     })
     expect(second.result.current.status).toBe("ready")
-    expect(shownElapsed(second.result.current.state)).toBeGreaterThanOrEqual(60_000)
+    expect(shownElapsed(second.result.current.state)).toBeGreaterThanOrEqual(
+      60_000
+    )
     expect(shownElapsed(second.result.current.state)).toBeLessThan(90_000)
     second.unmount()
   })

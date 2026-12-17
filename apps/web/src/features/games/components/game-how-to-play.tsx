@@ -21,11 +21,13 @@ export function GameHowToPlay({ game, className }: GameHowToPlayProps) {
   }
 
   return (
-    <details className={cn("flex w-full flex-col items-center text-left", className)}>
+    <details
+      className={cn("flex w-full flex-col items-center text-left", className)}
+    >
       <summary
         className={cn(
           buttonVariants({ variant: "outline" }),
-          "w-60 cursor-pointer list-none marker:content-none [&::-webkit-details-marker]:hidden",
+          "w-60 cursor-pointer list-none marker:content-none [&::-webkit-details-marker]:hidden"
         )}
       >
         How To Play

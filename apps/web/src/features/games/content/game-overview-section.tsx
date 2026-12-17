@@ -25,7 +25,7 @@ export function GameOverviewSection({
     <article
       className={cn(
         "mx-auto w-full max-w-2xl px-4 pb-16 text-left sm:px-6",
-        className,
+        className
       )}
       aria-labelledby={`${gameId}-overview-heading`}
     >
@@ -37,7 +37,10 @@ export function GameOverviewSection({
       </h2>
       <div className="mt-4 space-y-3">
         {overview.intro.map((paragraph) => (
-          <p key={paragraph.slice(0, 48)} className="leading-relaxed text-muted-foreground">
+          <p
+            key={paragraph.slice(0, 48)}
+            className="leading-relaxed text-muted-foreground"
+          >
             {paragraph}
           </p>
         ))}
@@ -45,7 +48,9 @@ export function GameOverviewSection({
       <div className="mt-8 space-y-8">
         {overview.sections.map((section) => (
           <section key={section.title} className="space-y-3">
-            <h3 className="text-lg font-medium tracking-tight">{section.title}</h3>
+            <h3 className="text-lg font-medium tracking-tight">
+              {section.title}
+            </h3>
             {section.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 48)}

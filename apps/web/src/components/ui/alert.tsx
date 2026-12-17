@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const alertVariants = cva(
-  "relative w-full rounded-lg border px-4 py-3 text-sm grid has-data-[slot=alert-title]:has-data-[slot=alert-description]:[&>svg+div]:translate-y-[-3px] has-data-[slot=alert-title]:[&>svg]:absolute has-data-[slot=alert-title]:[&>svg]:left-4 has-data-[slot=alert-title]:[&>svg]:top-4 has-data-[slot=alert-title]:[&>svg~*]:pl-7",
+  "relative grid w-full rounded-lg border px-4 py-3 text-sm has-data-[slot=alert-title]:[&>svg]:absolute has-data-[slot=alert-title]:[&>svg]:top-4 has-data-[slot=alert-title]:[&>svg]:left-4 has-data-[slot=alert-title]:has-data-[slot=alert-description]:[&>svg+div]:translate-y-[-3px] has-data-[slot=alert-title]:[&>svg~*]:pl-7",
   {
     variants: {
       variant: {
@@ -16,15 +16,14 @@ const alertVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  },
+  }
 )
 
 function Alert({
   className,
   variant = "default",
   ...props
-}: React.ComponentProps<"div"> &
-  VariantProps<typeof alertVariants>) {
+}: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
   return (
     <div
       role="alert"
@@ -40,7 +39,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"h5">) {
   return (
     <h5
       data-slot="alert-title"
-      className={cn("mb-1 font-medium leading-none tracking-tight", className)}
+      className={cn("mb-1 leading-none font-medium tracking-tight", className)}
       {...props}
     />
   )

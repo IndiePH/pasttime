@@ -26,11 +26,7 @@ function buildTestPuzzle(): CrosswordPuzzle {
     row,
     col,
   })
-  const letter = (
-    row: number,
-    col: number,
-    ch: string,
-  ): CrosswordCell => ({
+  const letter = (row: number, col: number, ch: string): CrosswordCell => ({
     type: "letter",
     row,
     col,
@@ -38,22 +34,94 @@ function buildTestPuzzle(): CrosswordPuzzle {
   })
 
   const grid: CrosswordCell[][] = [
-    [letter(0, 0, "C"), letter(0, 1, "A"), letter(0, 2, "T"), block(0, 3), block(0, 4)],
-    [letter(1, 0, "A"), letter(1, 1, "B"), letter(1, 2, "S"), block(1, 3), block(1, 4)],
-    [letter(2, 0, "D"), letter(2, 1, "O"), letter(2, 2, "G"), letter(2, 3, "S"), block(2, 4)],
+    [
+      letter(0, 0, "C"),
+      letter(0, 1, "A"),
+      letter(0, 2, "T"),
+      block(0, 3),
+      block(0, 4),
+    ],
+    [
+      letter(1, 0, "A"),
+      letter(1, 1, "B"),
+      letter(1, 2, "S"),
+      block(1, 3),
+      block(1, 4),
+    ],
+    [
+      letter(2, 0, "D"),
+      letter(2, 1, "O"),
+      letter(2, 2, "G"),
+      letter(2, 3, "S"),
+      block(2, 4),
+    ],
     [block(3, 0), block(3, 1), block(3, 2), block(3, 3), block(3, 4)],
-    [block(4, 0), block(4, 1), letter(4, 2, "A"), letter(4, 3, "T"), block(4, 4)],
+    [
+      block(4, 0),
+      block(4, 1),
+      letter(4, 2, "A"),
+      letter(4, 3, "T"),
+      block(4, 4),
+    ],
   ]
 
   const across: CrosswordClue[] = [
-    { id: "a1", number: 1, direction: "across", text: "Feline", answer: "CAT", row: 0, col: 0 },
-    { id: "a4", number: 4, direction: "across", text: "Pets, plural", answer: "DOGS", row: 2, col: 0 },
-    { id: "a7", number: 7, direction: "across", text: "Ticklish", answer: "AT", row: 4, col: 2 },
+    {
+      id: "a1",
+      number: 1,
+      direction: "across",
+      text: "Feline",
+      answer: "CAT",
+      row: 0,
+      col: 0,
+    },
+    {
+      id: "a4",
+      number: 4,
+      direction: "across",
+      text: "Pets, plural",
+      answer: "DOGS",
+      row: 2,
+      col: 0,
+    },
+    {
+      id: "a7",
+      number: 7,
+      direction: "across",
+      text: "Ticklish",
+      answer: "AT",
+      row: 4,
+      col: 2,
+    },
   ]
   const down: CrosswordClue[] = [
-    { id: "d1", number: 1, direction: "down", text: "Bad driver", answer: "CAD", row: 0, col: 0 },
-    { id: "d2", number: 2, direction: "down", text: "Blood letters", answer: "AB", row: 0, col: 1 },
-    { id: "d3", number: 3, direction: "down", text: "Stamps", answer: "TS", row: 0, col: 2 },
+    {
+      id: "d1",
+      number: 1,
+      direction: "down",
+      text: "Bad driver",
+      answer: "CAD",
+      row: 0,
+      col: 0,
+    },
+    {
+      id: "d2",
+      number: 2,
+      direction: "down",
+      text: "Blood letters",
+      answer: "AB",
+      row: 0,
+      col: 1,
+    },
+    {
+      id: "d3",
+      number: 3,
+      direction: "down",
+      text: "Stamps",
+      answer: "TS",
+      row: 0,
+      col: 2,
+    },
   ]
 
   return { id: "grid-test", grid, across, down }
@@ -66,27 +134,59 @@ function cellIndex(row: number, col: number): number {
 }
 
 const blocks = [
-  { row: 0, col: 3 }, { row: 0, col: 4 },
-  { row: 1, col: 3 }, { row: 1, col: 4 },
+  { row: 0, col: 3 },
+  { row: 0, col: 4 },
+  { row: 1, col: 3 },
+  { row: 1, col: 4 },
   { row: 2, col: 4 },
-  { row: 3, col: 0 }, { row: 3, col: 1 }, { row: 3, col: 2 }, { row: 3, col: 3 }, { row: 3, col: 4 },
-  { row: 4, col: 0 }, { row: 4, col: 1 }, { row: 4, col: 4 },
+  { row: 3, col: 0 },
+  { row: 3, col: 1 },
+  { row: 3, col: 2 },
+  { row: 3, col: 3 },
+  { row: 3, col: 4 },
+  { row: 4, col: 0 },
+  { row: 4, col: 1 },
+  { row: 4, col: 4 },
 ]
 
 const CAT_CLUE: CrosswordClue = {
-  id: "a1", number: 1, direction: "across", text: "Feline", answer: "CAT", row: 0, col: 0,
+  id: "a1",
+  number: 1,
+  direction: "across",
+  text: "Feline",
+  answer: "CAT",
+  row: 0,
+  col: 0,
 }
 
 const DOGS_CLUE: CrosswordClue = {
-  id: "a4", number: 4, direction: "across", text: "Pets, plural", answer: "DOGS", row: 2, col: 0,
+  id: "a4",
+  number: 4,
+  direction: "across",
+  text: "Pets, plural",
+  answer: "DOGS",
+  row: 2,
+  col: 0,
 }
 
 const AT_CLUE: CrosswordClue = {
-  id: "a7", number: 7, direction: "across", text: "Ticklish", answer: "AT", row: 4, col: 2,
+  id: "a7",
+  number: 7,
+  direction: "across",
+  text: "Ticklish",
+  answer: "AT",
+  row: 4,
+  col: 2,
 }
 
 const CAD_CLUE: CrosswordClue = {
-  id: "d1", number: 1, direction: "down", text: "Bad driver", answer: "CAD", row: 0, col: 0,
+  id: "d1",
+  number: 1,
+  direction: "down",
+  text: "Bad driver",
+  answer: "CAD",
+  row: 0,
+  col: 0,
 }
 
 // Default prefs — all indicators off so tests don't depend on indicator rendering
@@ -131,7 +231,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 0)], { key: " " })
@@ -148,7 +248,13 @@ describe("CrosswordGrid handleKeyDown", () => {
 
       // Cell (2,1) is only-across (DOGS), no down word
       const dogsOnlyCell: CrosswordClue = {
-        id: "a4", number: 4, direction: "across", text: "Pets", answer: "DOGS", row: 2, col: 0,
+        id: "a4",
+        number: 4,
+        direction: "across",
+        text: "Pets",
+        answer: "DOGS",
+        row: 2,
+        col: 0,
       }
 
       render(
@@ -165,7 +271,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(2, 1)], { key: " " })
@@ -196,7 +302,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 0)], { key: "X" })
@@ -224,7 +330,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 2)], { key: "Z" })
@@ -252,7 +358,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 1)], { key: "Q" })
@@ -282,7 +388,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       // ArrowRight is parallel in across mode
@@ -311,7 +417,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       // ArrowDown is perpendicular in across mode; (0,0) has CAD down word
@@ -328,7 +434,13 @@ describe("CrosswordGrid handleKeyDown", () => {
 
       // Cell (2,1) is only-across (DOGS), no down word
       const dogsClue: CrosswordClue = {
-        id: "a4", number: 4, direction: "across", text: "Pets", answer: "DOGS", row: 2, col: 0,
+        id: "a4",
+        number: 4,
+        direction: "across",
+        text: "Pets",
+        answer: "DOGS",
+        row: 2,
+        col: 0,
       }
 
       render(
@@ -345,7 +457,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       // ArrowDown is perpendicular; (2,1) has no down word
@@ -374,7 +486,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           blocks={blocks}
           gridData={puzzle.grid}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(2, 3)], { key: "ArrowRight" })
@@ -403,7 +515,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(4, 3)], { key: "ArrowRight" })
@@ -433,7 +545,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 1)], { key: "Backspace" })
@@ -461,7 +573,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 1)], { key: "Backspace" })
@@ -490,7 +602,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 0)], { key: "Backspace" })
@@ -518,7 +630,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 0)], { key: "Backspace" })
@@ -548,7 +660,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 1)], { key: "Delete" })
@@ -577,7 +689,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 0)], { key: "Tab" })
@@ -604,7 +716,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           gridData={puzzle.grid}
           puzzle={puzzle}
           {...defaultPrefs}
-        />,
+        />
       )
 
       fireEvent.keyDown(getGridcells()[cellIndex(0, 0)], {
@@ -638,7 +750,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           showWordSpanHighlight={true}
           showCornerArrowGlyph={false}
           showDirectionBorderColor={false}
-        />,
+        />
       )
 
       const cells = getGridcells()
@@ -669,7 +781,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           showWordSpanHighlight={false}
           showCornerArrowGlyph={false}
           showDirectionBorderColor={false}
-        />,
+        />
       )
 
       const cells = getGridcells()
@@ -696,7 +808,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           showWordSpanHighlight={false}
           showCornerArrowGlyph={true}
           showDirectionBorderColor={false}
-        />,
+        />
       )
 
       const cells = getGridcells()
@@ -722,7 +834,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           showWordSpanHighlight={false}
           showCornerArrowGlyph={true}
           showDirectionBorderColor={false}
-        />,
+        />
       )
 
       const cellsDown = getGridcells()
@@ -748,7 +860,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           showWordSpanHighlight={false}
           showCornerArrowGlyph={false}
           showDirectionBorderColor={false}
-        />,
+        />
       )
 
       const cells = getGridcells()
@@ -776,7 +888,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           showWordSpanHighlight={false}
           showCornerArrowGlyph={false}
           showDirectionBorderColor={true}
-        />,
+        />
       )
 
       const cells = getGridcells()
@@ -801,7 +913,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           showWordSpanHighlight={false}
           showCornerArrowGlyph={false}
           showDirectionBorderColor={true}
-        />,
+        />
       )
 
       const cellsDown = getGridcells()
@@ -831,7 +943,7 @@ describe("CrosswordGrid handleKeyDown", () => {
           showWordSpanHighlight={true}
           showCornerArrowGlyph={false}
           showDirectionBorderColor={false}
-        />,
+        />
       )
 
       const cells = getGridcells()

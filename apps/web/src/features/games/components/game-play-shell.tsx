@@ -35,8 +35,10 @@ export function GamePlayShell({
       data-play-shell
       data-side-banner={sideBanner ? undefined : "off"}
       className={cn(
-        layout === "board" ? gamePlayBoardShellClassName : gamePageShellClassName,
-        className,
+        layout === "board"
+          ? gamePlayBoardShellClassName
+          : gamePageShellClassName,
+        className
       )}
     >
       {children}

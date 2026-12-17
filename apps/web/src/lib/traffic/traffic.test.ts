@@ -19,7 +19,7 @@ import {
 const NOW = Date.parse("2026-11-04T15:00:00.000Z")
 
 function decide(
-  overrides: Partial<Parameters<typeof decideTrafficWrite>[0]> = {},
+  overrides: Partial<Parameters<typeof decideTrafficWrite>[0]> = {}
 ) {
   return decideTrafficWrite({
     sameSite: true,
@@ -35,7 +35,7 @@ function decide(
 describe("traffic path and country", () => {
   it("keeps a site path and drops queries", () => {
     expect(normalizeTrafficPath("/games/sudoku/play?daily=1")).toBe(
-      "/games/sudoku/play",
+      "/games/sudoku/play"
     )
   })
 
@@ -88,7 +88,7 @@ describe("decideTrafficWrite", () => {
       decide({
         userAgent:
           "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
-      }),
+      })
     ).toEqual({ action: "ignore" })
   })
 
@@ -122,7 +122,9 @@ describe("visitor identity", () => {
 describe("traffic view key", () => {
   it("matches only the same key", async () => {
     const expected = await digestKey("correct horse")
-    expect(hexTokensMatch(await digestKey("correct horse"), expected)).toBe(true)
+    expect(hexTokensMatch(await digestKey("correct horse"), expected)).toBe(
+      true
+    )
     expect(hexTokensMatch(await digestKey("wrong horse"), expected)).toBe(false)
     expect(hexTokensMatch("short", expected)).toBe(false)
   })

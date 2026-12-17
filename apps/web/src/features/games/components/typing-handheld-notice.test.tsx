@@ -12,7 +12,9 @@ describe("TypingHandheldNotice", () => {
   beforeEach(() => {
     window.localStorage.removeItem("pasttime.typing.handheld-notice")
     window.localStorage.removeItem("pasttime.typing.handheld-notice.type-rush")
-    window.localStorage.removeItem("pasttime.typing.handheld-notice.type-shield")
+    window.localStorage.removeItem(
+      "pasttime.typing.handheld-notice.type-shield"
+    )
     window.localStorage.removeItem("pasttime.typing.handheld-notice.type-lanes")
     resetTypingHandheldNotice()
   })

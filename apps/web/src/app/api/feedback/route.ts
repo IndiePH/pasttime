@@ -32,10 +32,12 @@ export async function POST(request: Request) {
   const fromEmail = process.env.FEEDBACK_FROM_EMAIL?.trim()
 
   if (!apiKey || !toEmail || !fromEmail) {
-    console.error("feedback: missing RESEND_API_KEY, FEEDBACK_TO_EMAIL, or FEEDBACK_FROM_EMAIL")
+    console.error(
+      "feedback: missing RESEND_API_KEY, FEEDBACK_TO_EMAIL, or FEEDBACK_FROM_EMAIL"
+    )
     return NextResponse.json(
       { error: "Feedback is not configured" },
-      { status: 503 },
+      { status: 503 }
     )
   }
 
@@ -48,8 +50,7 @@ export async function POST(request: Request) {
 
   const category = typeof body.category === "string" ? body.category.trim() : ""
   const message = typeof body.message === "string" ? body.message.trim() : ""
-  const email =
-    typeof body.email === "string" ? body.email.trim() : ""
+  const email = typeof body.email === "string" ? body.email.trim() : ""
 
   if (!isFeedbackCategory(category)) {
     return NextResponse.json({ error: "Invalid category" }, { status: 400 })
@@ -83,7 +84,10 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error("feedback: resend error", error)
-    return NextResponse.json({ error: "Failed to send feedback" }, { status: 500 })
+    return NextResponse.json(
+      { error: "Failed to send feedback" },
+      { status: 500 }
+    )
   }
 
   return NextResponse.json({ ok: true })

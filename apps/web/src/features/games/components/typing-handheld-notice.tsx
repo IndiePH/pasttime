@@ -65,7 +65,10 @@ export function useTypingHandheldNotice(gameId: string): NoticePhase {
   )
 }
 
-export function dismissTypingHandheldNotice(gameId: string, permanent: boolean) {
+export function dismissTypingHandheldNotice(
+  gameId: string,
+  permanent: boolean
+) {
   hydrate(gameId)
   phases.set(gameId, "closed")
   if (permanent) {

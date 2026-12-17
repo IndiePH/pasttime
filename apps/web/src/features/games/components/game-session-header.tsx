@@ -21,11 +21,14 @@ export function GameSessionHeader({
       className={cn(
         "flex flex-col items-center text-center",
         isCompact &&
-          "landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-4 landscape:text-left",
+          "landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-4 landscape:text-left"
       )}
     >
       {isCompact ? null : (
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-4 text-sm text-muted-foreground"
+        >
           <ol className="flex items-center justify-center gap-1.5">
             <li>
               <PlatformLink href="/" className="hover:text-foreground">
@@ -49,16 +52,14 @@ export function GameSessionHeader({
         className={cn(
           "flex flex-col items-center text-center",
           isCompact &&
-            "landscape:flex-row landscape:items-center landscape:gap-3 landscape:text-left",
+            "landscape:flex-row landscape:items-center landscape:gap-3 landscape:text-left"
         )}
       >
         <GameIcon
           id={game.icon}
           className={cn(
             "rounded-2xl",
-            isCompact
-              ? "size-14 landscape:size-11"
-              : "size-20",
+            isCompact ? "size-14 landscape:size-11" : "size-20"
           )}
           title={game.title}
         />
@@ -68,7 +69,7 @@ export function GameSessionHeader({
               "font-semibold tracking-tight",
               isCompact
                 ? "mt-2 text-xl landscape:mt-0 landscape:text-lg"
-                : "mt-2 text-2xl",
+                : "mt-2 text-2xl"
             )}
           >
             {game.title}
@@ -77,9 +78,7 @@ export function GameSessionHeader({
             <p
               className={cn(
                 "text-muted-foreground",
-                isCompact
-                  ? "mt-1 text-sm landscape:mt-0"
-                  : "mt-2",
+                isCompact ? "mt-1 text-sm landscape:mt-0" : "mt-2"
               )}
             >
               {subtitle}

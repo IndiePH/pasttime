@@ -62,15 +62,13 @@ describe("CrosswordPlayPreferencesProvider extension", () => {
     render(
       <CrosswordPlayPreferencesProvider>
         <ContextConsumer />
-      </CrosswordPlayPreferencesProvider>,
+      </CrosswordPlayPreferencesProvider>
     )
 
-    expect(screen.getByTestId("showWordSpanHighlight").textContent).toBe(
-      "true",
-    )
+    expect(screen.getByTestId("showWordSpanHighlight").textContent).toBe("true")
     expect(screen.getByTestId("showCornerArrowGlyph").textContent).toBe("true")
     expect(screen.getByTestId("showDirectionBorderColor").textContent).toBe(
-      "true",
+      "true"
     )
     expect(screen.getByTestId("blinkActiveClue").textContent).toBe("true")
   })

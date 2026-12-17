@@ -35,13 +35,13 @@ export function TypeShieldPlayPreferencesProvider({
 }) {
   const storage = useStorage()
   const [cometEffects, setCometEffectsState] = React.useState(() =>
-    readCometEffects(storage.get.bind(storage)),
+    readCometEffects(storage.get.bind(storage))
   )
   const [difficulty, setDifficultyState] = React.useState<TypeShieldDifficulty>(
-    () => readDifficulty(storage.get.bind(storage)),
+    () => readDifficulty(storage.get.bind(storage))
   )
   const [mode, setModeState] = React.useState<TypeShieldMode>(() =>
-    readMode(storage.get.bind(storage)),
+    readMode(storage.get.bind(storage))
   )
 
   const setCometEffects = React.useCallback(
@@ -49,7 +49,7 @@ export function TypeShieldPlayPreferencesProvider({
       setCometEffectsState(enabled)
       writeCometEffects(storage.set.bind(storage), enabled)
     },
-    [storage],
+    [storage]
   )
 
   const setDifficulty = React.useCallback(
@@ -57,7 +57,7 @@ export function TypeShieldPlayPreferencesProvider({
       setDifficultyState(next)
       writeDifficulty(storage.set.bind(storage), next)
     },
-    [storage],
+    [storage]
   )
 
   const setMode = React.useCallback(
@@ -65,7 +65,7 @@ export function TypeShieldPlayPreferencesProvider({
       setModeState(next)
       writeMode(storage.set.bind(storage), next)
     },
-    [storage],
+    [storage]
   )
 
   const value = React.useMemo(
@@ -77,7 +77,7 @@ export function TypeShieldPlayPreferencesProvider({
       mode,
       setMode,
     }),
-    [cometEffects, difficulty, mode, setCometEffects, setDifficulty, setMode],
+    [cometEffects, difficulty, mode, setCometEffects, setDifficulty, setMode]
   )
 
   return (
@@ -91,7 +91,7 @@ export function useTypeShieldPlayPreferences(): TypeShieldPlayPreferencesContext
   const value = React.useContext(TypeShieldPlayPreferencesContext)
   if (!value) {
     throw new Error(
-      "useTypeShieldPlayPreferences must be used inside TypeShieldPlayPreferencesProvider",
+      "useTypeShieldPlayPreferences must be used inside TypeShieldPlayPreferencesProvider"
     )
   }
   return value

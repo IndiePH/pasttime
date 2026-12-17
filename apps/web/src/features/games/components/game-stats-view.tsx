@@ -37,7 +37,9 @@ export interface GameStatsViewProps {
  */
 export function GameStatsView({ game }: GameStatsViewProps) {
   const storage = useStorage()
-  const [completions, setCompletions] = React.useState<ReturnType<typeof loadCompletions>>([])
+  const [completions, setCompletions] = React.useState<
+    ReturnType<typeof loadCompletions>
+  >([])
 
   // SSR-safe external-store read: storage is unavailable during SSR, so we
   // read after mount. loadCompletions returns a fresh array, so it can't be
@@ -51,7 +53,7 @@ export function GameStatsView({ game }: GameStatsViewProps) {
   const stats = React.useMemo(() => computeStats(completions), [completions])
   const comparativeRankings = React.useMemo(
     () => computeComparativeRankings(game.id, stats),
-    [game.id, stats],
+    [game.id, stats]
   )
 
   if (completions.length === 0) {
@@ -117,15 +119,9 @@ export function GameStatsView({ game }: GameStatsViewProps) {
             <CardTitle className="text-base">Overview</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <StatRow
-              label="Solves"
-              value={String(stats.totalSolves ?? "—")}
-            />
+            <StatRow label="Solves" value={String(stats.totalSolves ?? "—")} />
             {stats.totalGames !== undefined && (
-              <StatRow
-                label="Games played"
-                value={String(stats.totalGames)}
-              />
+              <StatRow label="Games played" value={String(stats.totalGames)} />
             )}
             {stats.winRate !== undefined && (
               <StatRow
@@ -166,7 +162,7 @@ export function GameStatsView({ game }: GameStatsViewProps) {
                 const barWidth = maxCount > 0 ? (count / maxCount) * 100 : 0
                 return (
                   <div key={i} className="flex items-center gap-2">
-                    <span className="w-5 text-right text-xs tabular-nums text-muted-foreground">
+                    <span className="w-5 text-right text-xs text-muted-foreground tabular-nums">
                       {i + 1}
                     </span>
                     <div className="flex flex-1 items-center gap-2">

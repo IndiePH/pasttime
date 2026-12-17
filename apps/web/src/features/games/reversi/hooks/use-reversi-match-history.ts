@@ -34,7 +34,7 @@ export function saveReversiMatches(matches: ReversiMatch[]): void {
   }
   window.localStorage.setItem(
     REVERSI_MATCH_HISTORY_KEY,
-    JSON.stringify(matches),
+    JSON.stringify(matches)
   )
 }
 

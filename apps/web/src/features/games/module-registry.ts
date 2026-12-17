@@ -129,9 +129,11 @@ const ReversiPlayView = dynamic(() =>
 )
 
 const ReversiStatsView = dynamic(() =>
-  import("@/features/games/reversi/components/reversi-stats-view").then((m) => ({
-    default: m.ReversiStatsView,
-  }))
+  import("@/features/games/reversi/components/reversi-stats-view").then(
+    (m) => ({
+      default: m.ReversiStatsView,
+    })
+  )
 )
 
 export const GAME_MODULES: Partial<Record<string, GameModule>> = {

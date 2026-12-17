@@ -46,7 +46,9 @@ describe("generateSudokuInWorker", () => {
 
     const puzzle = await generateSudokuInWorker("easy", 20260718)
 
-    expect(puzzle).toEqual(generateSudoku({ difficulty: "easy", seed: 20260718 }))
+    expect(puzzle).toEqual(
+      generateSudoku({ difficulty: "easy", seed: 20260718 })
+    )
   })
 
   it("resolves with the puzzle from a successful worker reply", async () => {
@@ -56,7 +58,10 @@ describe("generateSudokuInWorker", () => {
     const promise = generateSudokuInWorker("medium", 42)
     const worker = MockWorker.latest()
 
-    worker.replyWith({ ok: true, puzzle } satisfies { ok: true; puzzle: SudokuPuzzle })
+    worker.replyWith({ ok: true, puzzle } satisfies {
+      ok: true
+      puzzle: SudokuPuzzle
+    })
 
     await expect(promise).resolves.toEqual(puzzle)
     expect(worker.terminate).toHaveBeenCalledTimes(1)

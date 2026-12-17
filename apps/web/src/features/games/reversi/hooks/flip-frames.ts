@@ -20,7 +20,7 @@ export function flipFrames(
   board: Disc[][],
   placed: Square,
   side: Exclude<Disc, null>,
-  flips: readonly Square[],
+  flips: readonly Square[]
 ): FlipFrame[] {
   const ordered = [...flips].sort((a, b) => {
     const da = Math.abs(a.row - placed.row) + Math.abs(a.col - placed.col)
@@ -56,6 +56,6 @@ function withDisc(board: Disc[][], square: Square, disc: Disc): Disc[][] {
   return board.map((row, rowIndex) =>
     rowIndex === square.row
       ? row.map((cell, colIndex) => (colIndex === square.col ? disc : cell))
-      : row,
+      : row
   )
 }

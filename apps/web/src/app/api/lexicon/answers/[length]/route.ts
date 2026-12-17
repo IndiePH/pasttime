@@ -27,10 +27,13 @@ export async function GET(_request: Request, context: RouteContext) {
         headers: {
           "Cache-Control": "public, max-age=86400, immutable",
         },
-      },
+      }
     )
   } catch (error) {
     console.error("lexicon answers fetch failed", error)
-    return NextResponse.json({ error: "Failed to load lexicon" }, { status: 500 })
+    return NextResponse.json(
+      { error: "Failed to load lexicon" },
+      { status: 500 }
+    )
   }
 }

@@ -90,12 +90,7 @@ export function GameSettingsWidget({
   }, [handleDismiss, isOpen])
 
   return (
-    <div
-      className={cn(
-        "relative z-10 flex flex-col items-center",
-        className,
-      )}
-    >
+    <div className={cn("relative z-10 flex flex-col items-center", className)}>
       {isOpen ? (
         <div
           ref={panelRef}
@@ -105,15 +100,12 @@ export function GameSettingsWidget({
           aria-modal="false"
           className={cn(
             "absolute top-full left-1/2 z-20 mt-3 w-[min(100vw-2rem,20rem)] -translate-x-1/2 overflow-hidden rounded-xl border border-border/80 bg-card p-4 text-left shadow-lg",
-            panelClassName,
+            panelClassName
           )}
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2
-                id={titleId}
-                className="text-sm font-semibold tracking-tight"
-              >
+              <h2 id={titleId} className="text-sm font-semibold tracking-tight">
                 Settings
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -155,7 +147,7 @@ export function GameSettingsWidget({
         onClick={isOpen ? handleDismiss : handleOpen}
         className={cn(
           "inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground",
-          isOpen && "invisible",
+          isOpen && "invisible"
         )}
         tabIndex={isOpen ? -1 : 0}
         aria-hidden={isOpen}
@@ -167,9 +159,7 @@ export function GameSettingsWidget({
             <span className="text-xs text-muted-foreground/80" aria-hidden>
               ·
             </span>
-            <span className="text-xs text-muted-foreground/90">
-              {summary}
-            </span>
+            <span className="text-xs text-muted-foreground/90">{summary}</span>
           </>
         ) : null}
       </button>

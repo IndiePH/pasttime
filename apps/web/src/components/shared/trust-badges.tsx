@@ -1,11 +1,7 @@
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
-const TRUST_ITEMS = [
-  "Instant play",
-  "No download",
-  "Free to play",
-] as const
+const TRUST_ITEMS = ["Instant play", "No download", "Free to play"] as const
 
 export function TrustBadges({ className }: { className?: string }) {
   return (

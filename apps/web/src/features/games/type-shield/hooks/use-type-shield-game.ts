@@ -27,7 +27,7 @@ interface TypeShieldSession {
 function previewRound(
   difficulty: TypeShieldDifficulty,
   words: readonly string[],
-  mode: TypeShieldMode,
+  mode: TypeShieldMode
 ): TypeShieldState {
   return {
     status: "playing",
@@ -54,7 +54,7 @@ function freshSession(
   now: number,
   difficulty: TypeShieldDifficulty,
   words: readonly string[],
-  mode: TypeShieldMode,
+  mode: TypeShieldMode
 ): TypeShieldSession {
   return {
     now,
@@ -82,8 +82,7 @@ export function useTypeShieldGame(options?: { holdStart?: boolean }) {
   const { difficulty, mode } = useTypeShieldPlayPreferences()
   const [session, setSession] = React.useState<TypeShieldSession | null>(null)
   const [roster, setRoster] = React.useState<readonly string[] | null>(null)
-  const [trackedDifficulty, setTrackedDifficulty] =
-    React.useState(difficulty)
+  const [trackedDifficulty, setTrackedDifficulty] = React.useState(difficulty)
   const [trackedMode, setTrackedMode] = React.useState(mode)
   const [beginsAt, setBeginsAt] = React.useState<number | null>(null)
   const [clock, setClock] = React.useState(0)
@@ -141,7 +140,7 @@ export function useTypeShieldGame(options?: { holdStart?: boolean }) {
         beginsAtRef.current = null
         setBeginsAt(null)
         setSession(
-          freshSession(now, difficultyRef.current, words, modeRef.current),
+          freshSession(now, difficultyRef.current, words, modeRef.current)
         )
       } else if (armedAt === null) {
         setSession((current) =>
@@ -200,7 +199,9 @@ export function useTypeShieldGame(options?: { holdStart?: boolean }) {
     time: finishedSession
       ? Math.max(
           0,
-          Math.floor((finishedSession.now - finishedSession.round.startedAt) / 1000),
+          Math.floor(
+            (finishedSession.now - finishedSession.round.startedAt) / 1000
+          )
         )
       : undefined,
   })

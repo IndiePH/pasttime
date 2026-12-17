@@ -36,7 +36,7 @@ function prefersReducedMotion(): boolean {
 }
 
 function toFlySessions(
-  batch: readonly KlondikeAutoCompleteMove[],
+  batch: readonly KlondikeAutoCompleteMove[]
 ): KlondikeFlySession[] {
   return batch.map((entry) => ({
     card: entry.card,
@@ -80,10 +80,13 @@ export function useKlondikeFoundationFly({
     onFinished?.(stateRef.current)
   }, [clearGapTimeout, onFinished])
 
-  const beginBatch = React.useCallback((batch: readonly KlondikeAutoCompleteMove[]) => {
-    pendingBatchRef.current = [...batch]
-    setFlySessions(toFlySessions(batch))
-  }, [])
+  const beginBatch = React.useCallback(
+    (batch: readonly KlondikeAutoCompleteMove[]) => {
+      pendingBatchRef.current = [...batch]
+      setFlySessions(toFlySessions(batch))
+    },
+    []
+  )
 
   const scheduleNextRef = React.useRef<() => void>(() => {})
 
@@ -101,7 +104,7 @@ export function useKlondikeFoundationFly({
       applyMoves(batch.map((entry) => entry.move))
       gapTimeoutRef.current = window.setTimeout(
         () => scheduleNextRef.current(),
-        REDUCED_MOTION_GAP_MS,
+        REDUCED_MOTION_GAP_MS
       )
       return
     }
@@ -165,7 +168,7 @@ export function useKlondikeFoundationFly({
 
   const hiddenCardIds = React.useMemo(
     () => new Set(flySessions.map((session) => session.card.id)),
-    [flySessions],
+    [flySessions]
   )
 
   return {

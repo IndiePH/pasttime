@@ -10,14 +10,14 @@ export function usePlatformRouter() {
     (href: string) => {
       router.push(href)
     },
-    [router],
+    [router]
   )
 
   const replace = useCallback(
     (href: string) => {
       router.replace(href)
     },
-    [router],
+    [router]
   )
 
   return { push, replace, back: router.back }

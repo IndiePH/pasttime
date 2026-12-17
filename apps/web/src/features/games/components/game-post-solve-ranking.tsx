@@ -1,11 +1,6 @@
 "use client"
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ComparativeRankingsList } from "@/features/games/components/comparative-rankings-list"
 import { usePostSolveRankings } from "@/features/games/hooks/use-post-solve-rankings"
 

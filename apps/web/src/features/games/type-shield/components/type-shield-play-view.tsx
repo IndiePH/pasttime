@@ -33,10 +33,7 @@ export function TypeShieldPlayView({
   )
 }
 
-function TypeShieldPlaySession({
-  game,
-  modeLabel,
-}: TypeShieldPlayViewProps) {
+function TypeShieldPlaySession({ game, modeLabel }: TypeShieldPlayViewProps) {
   const noticePhase = useTypingHandheldNotice(game.id)
   const shield = useTypeShieldGame({ holdStart: noticePhase !== "closed" })
   const reduceMotion = useReducedMotion()
@@ -50,7 +47,8 @@ function TypeShieldPlaySession({
     }
   }, [noticePhase, shield.loadStatus])
 
-  const playing = shield.round?.status === "playing" && shield.countdown === null
+  const playing =
+    shield.round?.status === "playing" && shield.countdown === null
   const submitCharacter = shield.submitCharacter
   const backspaceCharacter = shield.backspaceCharacter
 
@@ -97,7 +95,11 @@ function TypeShieldPlaySession({
 
   if (shield.loadStatus === "loading" || !shield.round) {
     return (
-      <GamePlayShell className="w-full max-w-5xl" sideBanner={false} game={game}>
+      <GamePlayShell
+        className="w-full max-w-5xl"
+        sideBanner={false}
+        game={game}
+      >
         <GameBoardLoading label="Raising the shield…" />
       </GamePlayShell>
     )
@@ -131,8 +133,16 @@ function TypeShieldPlaySession({
           </GamePlayFooterActions>
         }
       >
-        <div ref={stageRef} tabIndex={0} className="relative w-full outline-none">
-          <TypeShieldStage round={shield.round} now={shield.now} shake={shake} />
+        <div
+          ref={stageRef}
+          tabIndex={0}
+          className="relative w-full outline-none"
+        >
+          <TypeShieldStage
+            round={shield.round}
+            now={shield.now}
+            shake={shake}
+          />
           {shield.countdown !== null ? (
             <div
               className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/55"
@@ -145,7 +155,7 @@ function TypeShieldPlaySession({
               </p>
               <motion.p
                 key={shield.countdown}
-                className="mt-1 text-7xl font-semibold tabular-nums text-white"
+                className="mt-1 text-7xl font-semibold text-white tabular-nums"
                 initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.18 }}
@@ -165,7 +175,8 @@ function TypeShieldPlaySession({
                   {won ? "The dome held" : "The dome fell"}
                 </h2>
                 <p className="mt-2 text-sm text-white/75">
-                  Score {shield.round.score}. You cleared {shield.round.destroyed}{" "}
+                  Score {shield.round.score}. You cleared{" "}
+                  {shield.round.destroyed}{" "}
                   {shield.round.destroyed === 1 ? "comet" : "comets"}.
                 </p>
                 <Button

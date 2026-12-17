@@ -141,7 +141,7 @@ function gameGenres(game: GameDefinition): string[] {
       game.tags.flatMap((tag) => {
         const genre = GENRE_BY_TAG[tag]
         return genre ? [genre] : []
-      }),
+      })
     ),
   ]
 }
@@ -212,7 +212,7 @@ export function gameCatalogJsonLd(games: readonly GameDefinition[]) {
 }
 
 export function breadcrumbJsonLd(
-  items: readonly { name: string; path: string }[],
+  items: readonly { name: string; path: string }[]
 ) {
   return {
     "@context": "https://schema.org",
@@ -227,7 +227,7 @@ export function breadcrumbJsonLd(
 }
 
 export function faqPageJsonLd(
-  faqs: readonly { question: string; answer: string }[],
+  faqs: readonly { question: string; answer: string }[]
 ) {
   return {
     "@context": "https://schema.org",
@@ -245,7 +245,7 @@ export function faqPageJsonLd(
 
 export function gameApplicationJsonLd(
   game: GameDefinition,
-  description = game.description,
+  description = game.description
 ) {
   return {
     "@context": "https://schema.org",

@@ -19,7 +19,7 @@ export function hubFaqs(): HubFaq[] {
   const playable = filterGamesByStatus("available")
   const titles = englishList(playable.map((game) => game.title))
   const withFriends = playable.filter((game) =>
-    game.tags.includes("multiplayer"),
+    game.tags.includes("multiplayer")
   )
   const solo = playable.filter((game) => !game.tags.includes("multiplayer"))
   const friendsAnswer =
@@ -27,10 +27,10 @@ export function hubFaqs(): HubFaq[] {
       ? `${withFriends
           .map(
             (game) =>
-              `${game.title} supports ${game.playerCount ?? "more than one player"}`,
+              `${game.title} supports ${game.playerCount ?? "more than one player"}`
           )
           .join(
-            ". ",
+            ". "
           )}. ${englishList(solo.map((game) => game.title))} are solo.`
       : `The playable games are solo: ${titles}.`
 

@@ -58,7 +58,7 @@ export function SolitaireModePicker({
                 "h-auto w-full min-w-0 px-3 py-2 text-left whitespace-normal",
                 compact
                   ? "min-h-9 justify-start"
-                  : "min-h-9 flex-col items-start gap-0.5",
+                  : "min-h-9 flex-col items-start gap-0.5"
               )}
               aria-pressed={isActive}
               onClick={() => onValueChange(mode)}
@@ -70,7 +70,7 @@ export function SolitaireModePicker({
                     "text-xs font-normal",
                     isActive
                       ? "text-primary-foreground/80"
-                      : "text-muted-foreground",
+                      : "text-muted-foreground"
                   )}
                 >
                   {tagline}

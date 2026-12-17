@@ -10,7 +10,10 @@ const storageMap = new Map<string, unknown>()
 const query = vi.hoisted(() => ({ mode: "klondike-draw1" }))
 
 vi.mock("nuqs", () => ({
-  useQueryState: (key: string) => [key === "mode" ? query.mode : "daily", vi.fn()],
+  useQueryState: (key: string) => [
+    key === "mode" ? query.mode : "daily",
+    vi.fn(),
+  ],
 }))
 
 vi.mock("@/infrastructure/storage", () => ({
@@ -46,9 +49,12 @@ vi.mock("@/features/games/components/game-session-header", () => ({
   GameSessionHeader: () => null,
 }))
 
-vi.mock("@/features/games/solitaire/components/solitaire-settings-widget", () => ({
-  SolitaireSettingsWidget: () => null,
-}))
+vi.mock(
+  "@/features/games/solitaire/components/solitaire-settings-widget",
+  () => ({
+    SolitaireSettingsWidget: () => null,
+  })
+)
 
 vi.mock("@/features/games/content/game-overview-section", () => ({
   GameOverviewSection: () => null,
@@ -75,22 +81,25 @@ describe("SolitaireLaunchView daily contract", () => {
     const play = screen.getByRole("link", { name: "Play Daily Puzzle" })
     expect(play).toHaveAttribute(
       "href",
-      "/games/solitaire/play?mode=klondike-draw1&round=daily",
+      "/games/solitaire/play?mode=klondike-draw1&round=daily"
     )
     expect(screen.queryByRole("link", { name: "Play Puzzle" })).toBeNull()
   })
 
   it("shows only Play Puzzle after today's daily is won", () => {
-    storageMap.set(`solitaire:daily:klondike-draw1:${getDailySeed(new Date())}`, {
-      status: "won",
-    })
+    storageMap.set(
+      `solitaire:daily:klondike-draw1:${getDailySeed(new Date())}`,
+      {
+        status: "won",
+      }
+    )
 
     render(<SolitaireLaunchView game={game} />)
 
     const play = screen.getByRole("link", { name: "Play Puzzle" })
     expect(play).toHaveAttribute(
       "href",
-      "/games/solitaire/play?mode=klondike-draw1&round=random",
+      "/games/solitaire/play?mode=klondike-draw1&round=random"
     )
     expect(screen.queryByRole("link", { name: "Play Daily Puzzle" })).toBeNull()
   })

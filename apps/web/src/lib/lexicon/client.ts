@@ -43,13 +43,15 @@ export async function loadCrosswordAnswers(): Promise<readonly string[]> {
   if (crosswordAnswersCache) {
     return crosswordAnswersCache
   }
-  const payload = await fetchJson<ShardResponse>("/api/lexicon/crossword/answers")
+  const payload = await fetchJson<ShardResponse>(
+    "/api/lexicon/crossword/answers"
+  )
   crosswordAnswersCache = payload.words.map((word) => word.toUpperCase())
   return crosswordAnswersCache
 }
 
 export async function loadWordDefinitions(
-  words: readonly string[],
+  words: readonly string[]
 ): Promise<ReadonlyMap<string, string>> {
   const normalized = [...new Set(words.map((word) => word.toUpperCase()))]
   const missing = normalized.filter((word) => !definitionCache.has(word))
@@ -79,7 +81,7 @@ export async function loadWordDefinitions(
 }
 
 export async function loadWordDefinition(
-  word: string,
+  word: string
 ): Promise<WordDefinition | null> {
   const clues = await loadWordDefinitions([word])
   const normalized = word.toUpperCase()

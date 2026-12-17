@@ -74,10 +74,12 @@ export function useReversiGame() {
         from.board,
         placed,
         side,
-        flippedSquares(from, placed),
+        flippedSquares(from, placed)
       )
       flippingRef.current = true
-      setFlippingLabel(side === "black" ? "Black is flipping" : "White is flipping")
+      setFlippingLabel(
+        side === "black" ? "Black is flipping" : "White is flipping"
+      )
       let index = 0
       const show = () => {
         if (generation.current !== generationId) {
@@ -96,13 +98,14 @@ export function useReversiGame() {
         }
         setShown(frame.board)
         setMotion(frame.motion)
-        const wait = frame.motion.kind === "place" ? REVERSI_PLACE_MS : REVERSI_FLIP_MS
+        const wait =
+          frame.motion.kind === "place" ? REVERSI_PLACE_MS : REVERSI_FLIP_MS
         index += 1
         timer.current = setTimeout(show, wait)
       }
       show()
     },
-    [clearTimer],
+    [clearTimer]
   )
 
   useEffect(() => {
@@ -144,7 +147,7 @@ export function useReversiGame() {
       setSession(next)
       playMove(current.position, square, next.position)
     },
-    [playMove],
+    [playMove]
   )
 
   const newGame = useCallback(() => {

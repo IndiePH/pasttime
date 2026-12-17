@@ -1,4 +1,10 @@
-import { act, render, renderHook, screen, waitFor } from "@testing-library/react"
+import {
+  act,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import type { CrosswordGameState } from "@pasttime/domain/games/crossword"
@@ -53,9 +59,10 @@ vi.mock("@/infrastructure/storage", () => {
 // Cell (1,0): only 1-down             → flips direction to "down"
 // Cell (0,1): only 1-across           → no flip
 // ---------------------------------------------------------------------------
-function buildTestGameState(
-  activeCell?: { row: number; col: number },
-): CrosswordGameState {
+function buildTestGameState(activeCell?: {
+  row: number
+  col: number
+}): CrosswordGameState {
   return {
     puzzle: {
       id: "test-puzzle-5",
@@ -379,11 +386,9 @@ describe("mode-awareness: persistence", () => {
     // Find the first letter cell in the generated puzzle
     const grid = result.current.gameState!.puzzle.grid
     const letterRow = grid.findIndex((row) =>
-      row.some((c) => c.type === "letter"),
+      row.some((c) => c.type === "letter")
     )
-    const letterCol = grid[letterRow].findIndex(
-      (c) => c.type === "letter",
-    )
+    const letterCol = grid[letterRow].findIndex((c) => c.type === "letter")
 
     act(() => {
       result.current.updateInput(letterRow, letterCol, "A")
@@ -401,11 +406,9 @@ describe("mode-awareness: persistence", () => {
 
     const grid = result.current.gameState!.puzzle.grid
     const letterRow = grid.findIndex((row) =>
-      row.some((c) => c.type === "letter"),
+      row.some((c) => c.type === "letter")
     )
-    const letterCol = grid[letterRow].findIndex(
-      (c) => c.type === "letter",
-    )
+    const letterCol = grid[letterRow].findIndex((c) => c.type === "letter")
 
     act(() => {
       result.current.updateInput(letterRow, letterCol, "A")
@@ -435,17 +438,15 @@ describe("mode-awareness: newPuzzle", () => {
     // Set some inputs first
     const grid = result.current.gameState!.puzzle.grid
     const letterRow = grid.findIndex((row) =>
-      row.some((c) => c.type === "letter"),
+      row.some((c) => c.type === "letter")
     )
-    const letterCol = grid[letterRow].findIndex(
-      (c) => c.type === "letter",
-    )
+    const letterCol = grid[letterRow].findIndex((c) => c.type === "letter")
 
     act(() => {
       result.current.updateInput(letterRow, letterCol, "A")
     })
     expect(
-      Object.keys(result.current.gameState!.inputs).length,
+      Object.keys(result.current.gameState!.inputs).length
     ).toBeGreaterThan(0)
 
     // Call newPuzzle
@@ -486,12 +487,8 @@ describe("mode-awareness: newPuzzle", () => {
   })
 
   it("newPuzzle fires synchronously in both modes (no confirmation dialog — D-13)", async () => {
-    const { result: daily } = renderHook(() =>
-      useCrosswordGame(15, "daily"),
-    )
-    const { result: endless } = renderHook(() =>
-      useCrosswordGame(15, "random"),
-    )
+    const { result: daily } = renderHook(() => useCrosswordGame(15, "daily"))
+    const { result: endless } = renderHook(() => useCrosswordGame(15, "random"))
     await waitFor(() => expect(daily.current.loadStatus).toBe("ready"))
     await waitFor(() => expect(endless.current.loadStatus).toBe("ready"))
 
@@ -552,7 +549,9 @@ describe("useCrosswordGame — play clock", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(3000)
     })
-    expect(shownElapsed(result.current.gameState)).toBeGreaterThanOrEqual(elapsedBefore + 3000)
+    expect(shownElapsed(result.current.gameState)).toBeGreaterThanOrEqual(
+      elapsedBefore + 3000
+    )
 
     const elapsedAtWinTime = shownElapsed(result.current.gameState)
     const letters: Array<[number, number, string]> = [
@@ -633,7 +632,9 @@ describe("useCrosswordGame — play clock", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000)
     })
-    expect(shownElapsed(first.result.current.gameState)).toBeGreaterThanOrEqual(60_000)
+    expect(shownElapsed(first.result.current.gameState)).toBeGreaterThanOrEqual(
+      60_000
+    )
 
     act(() => {
       first.unmount()
@@ -648,7 +649,9 @@ describe("useCrosswordGame — play clock", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(0)
     })
-    expect(shownElapsed(second.result.current.gameState)).toBeGreaterThanOrEqual(60_000)
+    expect(
+      shownElapsed(second.result.current.gameState)
+    ).toBeGreaterThanOrEqual(60_000)
     expect(shownElapsed(second.result.current.gameState)).toBeLessThan(90_000)
     second.unmount()
   })
@@ -687,7 +690,7 @@ describe("useCrosswordGame — play clock", () => {
   }
 
   function fillSolution(
-    updateInput: (row: number, col: number, letter: string) => void,
+    updateInput: (row: number, col: number, letter: string) => void
   ) {
     for (const [row, col, letter] of solution) {
       updateInput(row, col, letter)

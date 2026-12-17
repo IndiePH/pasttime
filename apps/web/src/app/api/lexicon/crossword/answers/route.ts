@@ -11,10 +11,13 @@ export async function GET() {
         headers: {
           "Cache-Control": "public, max-age=86400, immutable",
         },
-      },
+      }
     )
   } catch (error) {
     console.error("crossword answers fetch failed", error)
-    return NextResponse.json({ error: "Failed to load lexicon" }, { status: 500 })
+    return NextResponse.json(
+      { error: "Failed to load lexicon" },
+      { status: 500 }
+    )
   }
 }

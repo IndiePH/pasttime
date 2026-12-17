@@ -12,10 +12,9 @@ import {
  * unloads, or the game unmounts. Time after that save is a new segment, so
  * coming back does not rewind the clock and does not count time away.
  */
-export function useSealPlayClockOnLeave<T extends PlayClock & { status: string }>(
-  state: T | null,
-  persist: (sealed: T) => void,
-) {
+export function useSealPlayClockOnLeave<
+  T extends PlayClock & { status: string },
+>(state: T | null, persist: (sealed: T) => void) {
   const stateRef = useRef(state)
   const persistRef = useRef(persist)
 

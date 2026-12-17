@@ -25,10 +25,7 @@ function subscribe(onStoreChange: () => void): () => void {
   }
 }
 
-export function useDailyCompleted(
-  gameId: string,
-  variant: string,
-): boolean {
+export function useDailyCompleted(gameId: string, variant: string): boolean {
   const storage = useStorage()
 
   const key = `${gameId}:daily:${variant}:${getDailySeed(new Date())}`
@@ -42,7 +39,7 @@ export function useDailyCompleted(
       const status = getStatus(storage.get(key))
       return status === "won" || status === "lost"
     },
-    () => false,
+    () => false
   )
 
   return completed

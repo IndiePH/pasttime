@@ -90,5 +90,14 @@ export function useEngagementRecorder({
     const completions = loadCompletions(storage, gameId)
     const updated = addCompletion(completions, completion)
     saveCompletions(storage, gameId, updated)
-  }, [status, shouldRecord, gameId, variant, time, moves, guessDistribution, storage])
+  }, [
+    status,
+    shouldRecord,
+    gameId,
+    variant,
+    time,
+    moves,
+    guessDistribution,
+    storage,
+  ])
 }

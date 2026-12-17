@@ -18,15 +18,17 @@ function KlondikeRules({ drawCount }: { drawCount: 1 | 3 }) {
   return (
     <div className="space-y-3 text-sm">
       <p className="text-muted-foreground">
-        Build all four foundations from Ace to King by suit. The tableau
-        columns alternate colors in descending order.
+        Build all four foundations from Ace to King by suit. The tableau columns
+        alternate colors in descending order.
       </p>
 
       <section>
         <h3 className="font-medium">How a turn works</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <li>
-            Tap the stock pile to draw {drawCount === 1 ? "a card" : "up to three cards"} into the waste pile.
+            Tap the stock pile to draw{" "}
+            {drawCount === 1 ? "a card" : "up to three cards"} into the waste
+            pile.
           </li>
           <li>
             Tap a card in the waste, tableau, or foundation to select it, then
@@ -93,12 +95,8 @@ function PyramidRules() {
             Tap two uncovered cards in the pyramid whose values add up to 13 to
             remove them.
           </li>
-          <li>
-            A King (value 13) can be removed by tapping it on its own.
-          </li>
-          <li>
-            Draw from the stock when you have no matches in the pyramid.
-          </li>
+          <li>A King (value 13) can be removed by tapping it on its own.</li>
+          <li>Draw from the stock when you have no matches in the pyramid.</li>
         </ol>
       </section>
 
@@ -106,7 +104,9 @@ function PyramidRules() {
         <h3 className="font-medium">Card values</h3>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
           <li>Ace = 1, 2–10 = face value, Jack = 11, Queen = 12, King = 13</li>
-          <li>Any pair that sums to 13 can be removed (e.g., 5+8, Queen+Ace)</li>
+          <li>
+            Any pair that sums to 13 can be removed (e.g., 5+8, Queen+Ace)
+          </li>
         </ul>
       </section>
 
@@ -116,9 +116,7 @@ function PyramidRules() {
           <li>
             Only uncovered cards (not overlapped by another card) are playable.
           </li>
-          <li>
-            Cards drawn from stock cannot be returned to the stock.
-          </li>
+          <li>Cards drawn from stock cannot be returned to the stock.</li>
           <li>
             You win when all cards in the pyramid and stock have been removed.
           </li>
@@ -140,15 +138,13 @@ function TriPeaksRules() {
         <h3 className="font-medium">How a turn works</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <li>
-            Tap any uncovered card on the peaks that is one rank higher or
-            lower than the top of the waste pile.
+            Tap any uncovered card on the peaks that is one rank higher or lower
+            than the top of the waste pile.
           </li>
           <li>
             The tapped card moves to the waste pile, revealing cards beneath it.
           </li>
-          <li>
-            Draw from the stock when no card on the peaks can be played.
-          </li>
+          <li>Draw from the stock when no card on the peaks can be played.</li>
         </ol>
       </section>
 
@@ -161,9 +157,7 @@ function TriPeaksRules() {
           <li>
             Aces are both high and low. You can play a 2 or a King on an Ace.
           </li>
-          <li>
-            Suit and color do not matter, only rank adjacency.
-          </li>
+          <li>Suit and color do not matter, only rank adjacency.</li>
           <li>
             You win when all cards from the peaks and stock have been removed.
           </li>
@@ -177,20 +171,18 @@ function FreeCellRules() {
   return (
     <div className="space-y-3 text-sm">
       <p className="text-muted-foreground">
-        All cards are face up from the start. Use four free cells to
-        temporarily hold cards as you build the four foundations.
+        All cards are face up from the start. Use four free cells to temporarily
+        hold cards as you build the four foundations.
       </p>
 
       <section>
         <h3 className="font-medium">How a turn works</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <li>
-            Tap a card to select it, then tap a valid destination (tableau,
-            free cell, or foundation) to move it.
+            Tap a card to select it, then tap a valid destination (tableau, free
+            cell, or foundation) to move it.
           </li>
-          <li>
-            Free cells can each hold one card as a temporary workspace.
-          </li>
+          <li>Free cells can each hold one card as a temporary workspace.</li>
           <li>
             Build tableau columns in descending order with alternating colors
             (like Klondike).
@@ -209,12 +201,8 @@ function FreeCellRules() {
             Each free cell holds at most one card. A card in a free cell can be
             moved to a tableau column or a foundation.
           </li>
-          <li>
-            Foundations build up from Ace to King by suit.
-          </li>
-          <li>
-            Nearly every deal is winnable with good strategy.
-          </li>
+          <li>Foundations build up from Ace to King by suit.</li>
+          <li>Nearly every deal is winnable with good strategy.</li>
         </ul>
       </section>
     </div>

@@ -17,4 +17,5 @@ export const sudokuSearchParams = {
     .withOptions({ scroll: false }),
 }
 
-export const sudokuSearchParamsCache = createSearchParamsCache(sudokuSearchParams)
+export const sudokuSearchParamsCache =
+  createSearchParamsCache(sudokuSearchParams)

@@ -8,8 +8,8 @@ import { ReversiPlayView } from "./reversi-play-view"
 
 const board: Disc[][] = Array.from({ length: 8 }, (_, row) =>
   Array.from({ length: 8 }, (_, col) =>
-    row * 8 + col < 40 ? "black" : "white",
-  ),
+    row * 8 + col < 40 ? "black" : "white"
+  )
 )
 
 const SESSION: Session = {
@@ -62,12 +62,12 @@ describe("ReversiPlayView result dialog", () => {
     render(<ReversiPlayView game={GAME} modeLabel="Solo play" />)
 
     expect(
-      await screen.findByRole("dialog", { name: "Black wins!" }),
+      await screen.findByRole("dialog", { name: "Black wins!" })
     ).toBeInTheDocument()
     expect(screen.getByText("Final score 40–24")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "View Stats" })).toHaveAttribute(
       "href",
-      "/games/reversi/stats",
+      "/games/reversi/stats"
     )
   })
 })

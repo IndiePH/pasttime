@@ -27,7 +27,7 @@ export function SudokuPlayPreferencesProvider({
   const storage = useStorage()
 
   const [prefs, setPrefs] = React.useState<SudokuPlayPreferences>(() =>
-    readSudokuPlayPreferences(storage.get.bind(storage)),
+    readSudokuPlayPreferences(storage.get.bind(storage))
   )
 
   const setAutoCandidates = React.useCallback(
@@ -38,7 +38,7 @@ export function SudokuPlayPreferencesProvider({
         return next
       })
     },
-    [storage],
+    [storage]
   )
 
   const value = React.useMemo(
@@ -46,7 +46,7 @@ export function SudokuPlayPreferencesProvider({
       autoCandidates: prefs.autoCandidates,
       setAutoCandidates,
     }),
-    [prefs.autoCandidates, setAutoCandidates],
+    [prefs.autoCandidates, setAutoCandidates]
   )
 
   return (
@@ -60,7 +60,7 @@ export function useSudokuPlayPreferences(): SudokuPlayPreferencesContextValue {
   const ctx = React.useContext(SudokuPlayPreferencesContext)
   if (!ctx) {
     throw new Error(
-      "useSudokuPlayPreferences must be used inside SudokuPlayPreferencesProvider",
+      "useSudokuPlayPreferences must be used inside SudokuPlayPreferencesProvider"
     )
   }
   return ctx

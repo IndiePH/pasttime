@@ -7,7 +7,11 @@ export function TrafficBeacon() {
   const pathname = usePathname()
 
   useEffect(() => {
-    if (!pathname || pathname === "/traffic" || pathname.startsWith("/traffic/")) {
+    if (
+      !pathname ||
+      pathname === "/traffic" ||
+      pathname.startsWith("/traffic/")
+    ) {
       return
     }
 

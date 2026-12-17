@@ -90,7 +90,7 @@ describe("seo helpers", () => {
           "@type": "WebSite",
           url: SITE_URL,
         }),
-      ]),
+      ])
     )
   })
 
@@ -115,7 +115,8 @@ describe("seo helpers", () => {
   })
 
   it("clips long descriptions on a word boundary", () => {
-    const source = "Pasttime Crossword is a free American-style grid in the browser: interlocking across and down answers, a shared daily puzzle, and random boards when you want another round."
+    const source =
+      "Pasttime Crossword is a free American-style grid in the browser: interlocking across and down answers, a shared daily puzzle, and random boards when you want another round."
     const clipped = clipMetaDescription(source)
     expect(clipped.length).toBeLessThanOrEqual(160)
     expect(clipped.endsWith("…")).toBe(true)
@@ -138,7 +139,7 @@ describe("seo helpers", () => {
     expect(SITE_DESCRIPTION).toContain("Reversi")
     const jsonLd = websiteJsonLd()
     const organization = jsonLd["@graph"].find(
-      (node) => node["@type"] === "Organization",
+      (node) => node["@type"] === "Organization"
     )
     expect(organization).toMatchObject({
       email: "feedback@pasttime.xyz",
@@ -164,7 +165,7 @@ describe("seo helpers", () => {
           icon: "sudoku",
           tags: ["logic"],
         },
-      ]).itemListElement,
+      ]).itemListElement
     ).toEqual([
       {
         "@type": "ListItem",
@@ -178,7 +179,7 @@ describe("seo helpers", () => {
       breadcrumbJsonLd([
         { name: "Home", path: "/" },
         { name: "Sudoku", path: "/games/sudoku" },
-      ]).itemListElement,
+      ]).itemListElement
     ).toEqual([
       {
         "@type": "ListItem",
@@ -196,7 +197,7 @@ describe("seo helpers", () => {
 
     expect(
       faqPageJsonLd([{ question: "Is Pasttime free?", answer: "Yes." }])
-        .mainEntity,
+        .mainEntity
     ).toEqual([
       {
         "@type": "Question",
@@ -208,7 +209,7 @@ describe("seo helpers", () => {
 
   it("keeps answer-engine crawlers on landing pages", () => {
     expect(AI_CRAWLER_AGENTS).toEqual(
-      expect.arrayContaining(["OAI-SearchBot", "PerplexityBot", "ClaudeBot"]),
+      expect.arrayContaining(["OAI-SearchBot", "PerplexityBot", "ClaudeBot"])
     )
     expect(AI_ROBOT_DISALLOW).toEqual(
       expect.arrayContaining([
@@ -217,7 +218,7 @@ describe("seo helpers", () => {
         "/games/*/play",
         "/games/*/stats",
         "/games/*/room",
-      ]),
+      ])
     )
     expect(SITE_CONTENT_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/)
   })

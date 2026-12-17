@@ -101,8 +101,7 @@ export function useTypeRushGame(
             contentType
           )
     const nextRound =
-      stored ??
-      createTypeRushRound({ mode, contentType, now: Date.now() })
+      stored ?? createTypeRushRound({ mode, contentType, now: Date.now() })
 
     queueMicrotask(() => {
       if (cancelled) return
@@ -158,9 +157,7 @@ export function useTypeRushGame(
 
   const elapsedMs = useLiveElapsed(round)
   const visibleRound = loadedKey === storageKey ? round : null
-  const metrics = visibleRound
-    ? getTypeRushMetrics(visibleRound)
-    : null
+  const metrics = visibleRound ? getTypeRushMetrics(visibleRound) : null
 
   useEngagementRecorder({
     gameId: "type-rush",

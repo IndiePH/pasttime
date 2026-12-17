@@ -10,7 +10,14 @@ import {
   lexiconGuessableKey,
 } from "@/lib/lexicon/constants"
 
-const DOMAIN_ROOT = join(process.cwd(), "..", "..", "packages", "domain", "games")
+const DOMAIN_ROOT = join(
+  process.cwd(),
+  "..",
+  "..",
+  "packages",
+  "domain",
+  "games"
+)
 
 type LexiconShard = { words: string[] }
 
@@ -25,7 +32,7 @@ function parseShardPayload(raw: string): string[] {
 async function readDevAnswersByLength(length: number): Promise<string[]> {
   const raw = await readFile(
     join(DOMAIN_ROOT, "shared", "dictionary.full.enriched.json"),
-    "utf8",
+    "utf8"
   )
   const parsed = JSON.parse(raw) as Record<string, EnrichedEntry[]>
   return listEnrichedAnswerWords(parsed, length)
@@ -34,14 +41,17 @@ async function readDevAnswersByLength(length: number): Promise<string[]> {
 async function readDevGuessableByLength(length: number): Promise<string[]> {
   const raw = await readFile(
     join(DOMAIN_ROOT, "shared", "dictionary.full.json"),
-    "utf8",
+    "utf8"
   )
   const parsed = JSON.parse(raw) as Record<string, string[]>
   return parsed[String(length)] ?? []
 }
 
 async function readDevCrosswordAnswers(): Promise<string[]> {
-  const raw = await readFile(join(DOMAIN_ROOT, "crossword", "corpus.json"), "utf8")
+  const raw = await readFile(
+    join(DOMAIN_ROOT, "crossword", "corpus.json"),
+    "utf8"
+  )
   const parsed = JSON.parse(raw) as Array<{ answer: string }>
   return parsed.map((entry) => entry.answer.toUpperCase())
 }
@@ -62,7 +72,7 @@ async function loadDevDefinitionIndex(): Promise<Map<string, WordDefinition>> {
 
   const raw = await readFile(
     join(DOMAIN_ROOT, "shared", "dictionary.full.enriched.json"),
-    "utf8",
+    "utf8"
   )
   const parsed = JSON.parse(raw) as Record<string, EnrichedEntry[]>
   const index = new Map<string, WordDefinition>()
@@ -85,7 +95,7 @@ async function loadDevDefinitionIndex(): Promise<Map<string, WordDefinition>> {
 }
 
 async function readDevDefinitions(
-  words: readonly string[],
+  words: readonly string[]
 ): Promise<WordDefinition[]> {
   const index = await loadDevDefinitionIndex()
   const defs: WordDefinition[] = []
@@ -127,13 +137,13 @@ export async function fetchTypeShieldWords(): Promise<string[]> {
   try {
     const raw = await readFile(
       join(DOMAIN_ROOT, "shared", "dictionary.full.enriched.json"),
-      "utf8",
+      "utf8"
     )
     const parsed = JSON.parse(raw) as Record<string, EnrichedEntry[]>
     const words = TYPE_SHIELD_LENGTHS.flatMap((length) =>
       listEnrichedAnswerWords(parsed, length).filter((word) =>
-        /^[A-Z]+$/.test(word),
-      ),
+        /^[A-Z]+$/.test(word)
+      )
     )
     if (words.length > 0) {
       typeShieldWords = words
@@ -148,7 +158,7 @@ export async function fetchTypeShieldWords(): Promise<string[]> {
     const raw = await readR2Text(lexiconAnswersKey(length))
     if (!raw) continue
     fromShards.push(
-      ...parseShardPayload(raw).filter((word) => /^[A-Za-z]+$/.test(word)),
+      ...parseShardPayload(raw).filter((word) => /^[A-Za-z]+$/.test(word))
     )
   }
   typeShieldWords = fromShards
@@ -182,7 +192,7 @@ export async function fetchCrosswordAnswers(): Promise<string[]> {
 }
 
 export async function fetchWordDefinitions(
-  words: readonly string[],
+  words: readonly string[]
 ): Promise<WordDefinition[]> {
   const normalized = [...new Set(words.map((word) => word.toUpperCase()))]
   if (normalized.length === 0) {
@@ -197,7 +207,7 @@ export async function fetchWordDefinitions(
       const placeholders = normalized.map(() => "?").join(", ")
       const result = await db
         .prepare(
-          `SELECT word, definition, synonyms, antonyms FROM word_definitions WHERE word IN (${placeholders})`,
+          `SELECT word, definition, synonyms, antonyms FROM word_definitions WHERE word IN (${placeholders})`
         )
         .bind(...normalized)
         .all<{
@@ -207,17 +217,19 @@ export async function fetchWordDefinitions(
           antonyms: string | null
         }>()
 
-      fromD1 = (result.results ?? []).map((row: {
-        word: string
-        definition: string
-        synonyms: string | null
-        antonyms: string | null
-      }) => ({
-        word: row.word,
-        definition: row.definition,
-        synonyms: row.synonyms ? (JSON.parse(row.synonyms) as string[]) : [],
-        antonyms: row.antonyms ? (JSON.parse(row.antonyms) as string[]) : [],
-      }))
+      fromD1 = (result.results ?? []).map(
+        (row: {
+          word: string
+          definition: string
+          synonyms: string | null
+          antonyms: string | null
+        }) => ({
+          word: row.word,
+          definition: row.definition,
+          synonyms: row.synonyms ? (JSON.parse(row.synonyms) as string[]) : [],
+          antonyms: row.antonyms ? (JSON.parse(row.antonyms) as string[]) : [],
+        })
+      )
     }
   } catch (error) {
     // Local next dev often has the D1 binding but an unmigrated/empty DB.

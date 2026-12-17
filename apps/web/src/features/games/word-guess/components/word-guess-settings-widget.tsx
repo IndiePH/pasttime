@@ -20,20 +20,22 @@ interface WordGuessSettingsWidgetProps {
 export function WordGuessSettingsWidget({
   className,
 }: WordGuessSettingsWidgetProps) {
-  const [draftLength, setDraftLength] =
-    React.useState<WordGuessLength>(WORD_GUESS_LENGTH_DEFAULT)
+  const [draftLength, setDraftLength] = React.useState<WordGuessLength>(
+    WORD_GUESS_LENGTH_DEFAULT
+  )
   const [draftHardMode, setDraftHardMode] = React.useState(false)
   const [lettersParam, setLettersParam] = useQueryState(
     "letters",
-    wordGuessSearchParams.letters,
+    wordGuessSearchParams.letters
   )
   const [hardModeParam, setHardModeParam] = useQueryState(
     "hardMode",
-    wordGuessSearchParams.hardMode,
+    wordGuessSearchParams.hardMode
   )
   const appliedLength = Number(lettersParam) as WordGuessLength
   const appliedHardMode: boolean = hardModeParam ?? false
-  const hasPendingChanges = draftLength !== appliedLength || draftHardMode !== appliedHardMode
+  const hasPendingChanges =
+    draftLength !== appliedLength || draftHardMode !== appliedHardMode
 
   const handleOpen = React.useCallback(() => {
     setDraftLength(appliedLength)
@@ -63,18 +65,13 @@ export function WordGuessSettingsWidget({
 
       <div className="flex items-center justify-between gap-4 rounded-lg border p-3">
         <div className="space-y-0.5">
-          <p className="text-sm font-medium">
-            Hard Mode
-          </p>
+          <p className="text-sm font-medium">Hard Mode</p>
           <p className="text-xs text-muted-foreground">
             Correctly placed letters must be reused in the same positions for
             all subsequent guesses.
           </p>
         </div>
-        <Switch
-          checked={draftHardMode}
-          onCheckedChange={setDraftHardMode}
-        />
+        <Switch checked={draftHardMode} onCheckedChange={setDraftHardMode} />
       </div>
     </GameSettingsWidget>
   )

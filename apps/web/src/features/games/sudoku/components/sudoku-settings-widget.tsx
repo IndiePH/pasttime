@@ -15,12 +15,10 @@ interface SudokuSettingsWidgetProps {
   className?: string
 }
 
-export function SudokuSettingsWidget({
-  className,
-}: SudokuSettingsWidgetProps) {
+export function SudokuSettingsWidget({ className }: SudokuSettingsWidgetProps) {
   const [difficultyParam, setDifficultyParam] = useQueryState(
     "difficulty",
-    sudokuSearchParams.difficulty,
+    sudokuSearchParams.difficulty
   )
   const difficulty = difficultyParam as SudokuDifficulty
 

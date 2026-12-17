@@ -16,7 +16,7 @@ import { selectTopPicks, TOP_PICKS_LIMIT } from "@/lib/traffic/top-picks"
 
 function matchingTitle(
   games: readonly GameDefinition[],
-  query: string,
+  query: string
 ): GameDefinition[] {
   const normalized = query.trim().toLowerCase()
   if (!normalized) return [...games]
@@ -32,15 +32,15 @@ export async function HubPage() {
   const ranked = selectTopPicks(
     available,
     await loadGamePathViews(),
-    TOP_PICKS_LIMIT,
+    TOP_PICKS_LIMIT
   )
   const featured = matchingTitle(
     ranked ?? getFeaturedGames("available", TOP_PICKS_LIMIT),
-    query,
+    query
   )
   const comingSoon = filterGamesByTitle(
     filterGamesByStatus("coming_soon"),
-    query,
+    query
   )
 
   return (

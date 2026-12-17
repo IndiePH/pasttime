@@ -20,11 +20,11 @@ describe("crawl files", () => {
     const groups = Array.isArray(rules) ? rules : [rules]
     const ai = groups.find(
       (rule) =>
-        Array.isArray(rule.userAgent) && rule.userAgent.includes("GPTBot"),
+        Array.isArray(rule.userAgent) && rule.userAgent.includes("GPTBot")
     )
     expect(ai?.allow).toBe("/")
     expect(ai?.disallow).toEqual(
-      expect.arrayContaining(["/traffic", "/games/*/play"]),
+      expect.arrayContaining(["/traffic", "/games/*/play"])
     )
   })
 })
@@ -32,7 +32,7 @@ describe("crawl files", () => {
 describe("hub answers", () => {
   it("names games that can be played today", () => {
     const which = hubFaqs().find((faq) =>
-      faq.question.startsWith("Which games"),
+      faq.question.startsWith("Which games")
     )
     expect(which?.answer).toContain("Type Shield")
     expect(which?.answer).toContain("Reversi")

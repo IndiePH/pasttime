@@ -16,7 +16,7 @@ export function PlayClockReadout({
 
   return (
     <p
-      className="shrink-0 font-mono text-base leading-none font-semibold tabular-nums tracking-tight text-foreground"
+      className="shrink-0 font-mono text-base leading-none font-semibold tracking-tight text-foreground tabular-nums"
       aria-label="Elapsed time"
     >
       {formatPlayElapsed(elapsedMs)}

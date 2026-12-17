@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
 
   const availableRoutes: MetadataRoute.Sitemap = GAME_REGISTRY.filter(
-    (game) => game.status === "available",
+    (game) => game.status === "available"
   ).map((game) => ({
     url: `${SITE_URL}${gamePath(game.id)}`,
     lastModified,
@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const comingSoonRoutes: MetadataRoute.Sitemap = GAME_REGISTRY.filter(
-    (game) => game.status === "coming_soon",
+    (game) => game.status === "coming_soon"
   ).map((game) => ({
     url: `${SITE_URL}${gamePath(game.id)}`,
     lastModified,

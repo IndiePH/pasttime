@@ -71,7 +71,9 @@ export function SudokuGrid({
   const conflicts = useMemo(() => findConflictIndexes(cells), [cells])
 
   const selectedDigit =
-    selectedIndex !== null && cells[selectedIndex] && cells[selectedIndex].value !== 0
+    selectedIndex !== null &&
+    cells[selectedIndex] &&
+    cells[selectedIndex].value !== 0
       ? cells[selectedIndex].value
       : null
 
@@ -121,7 +123,9 @@ export function SudokuGrid({
           const isSelected = selectedIndex === index
           const isConflict = cell.value !== 0 && conflicts.has(index)
           const isSameDigit =
-            !isSelected && selectedDigit !== null && cell.value === selectedDigit
+            !isSelected &&
+            selectedDigit !== null &&
+            cell.value === selectedDigit
 
           return (
             <div
@@ -136,13 +140,20 @@ export function SudokuGrid({
                 !disabled && "cursor-pointer",
                 disabled && "cursor-not-allowed",
                 // Thick 3×3 box borders (outer edges handled by the container border).
-                col % 3 === 0 && col !== 0 && "border-l-2 border-l-foreground/50 dark:border-l-white/50",
-                row % 3 === 0 && row !== 0 && "border-t-2 border-t-foreground/50 dark:border-t-white/50",
+                col % 3 === 0 &&
+                  col !== 0 &&
+                  "border-l-2 border-l-foreground/50 dark:border-l-white/50",
+                row % 3 === 0 &&
+                  row !== 0 &&
+                  "border-t-2 border-t-foreground/50 dark:border-t-white/50",
                 cell.given ? "text-foreground" : "text-primary",
                 isSameDigit && "bg-primary/10",
                 isSelected && "bg-primary/20 ring-2 ring-ring",
-                isConflict && "bg-destructive/10 text-destructive dark:text-destructive",
-                !disabled && !isSelected && "hover:bg-muted/60 dark:hover:bg-muted/30",
+                isConflict &&
+                  "bg-destructive/10 text-destructive dark:text-destructive",
+                !disabled &&
+                  !isSelected &&
+                  "hover:bg-muted/60 dark:hover:bg-muted/30"
               )}
               onClick={() => {
                 if (!disabled) onSelect(index)

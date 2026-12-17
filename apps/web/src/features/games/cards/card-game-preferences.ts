@@ -7,7 +7,7 @@ import {
 export const CARD_VARIANT_STORAGE_KEY = "games:cards:variant"
 
 export function readCardVariant(
-  get: <T>(key: string) => T | null,
+  get: <T>(key: string) => T | null
 ): PlayingCardVariant {
   const stored = get<string>(CARD_VARIANT_STORAGE_KEY)
   return stored && isPlayingCardVariant(stored)
@@ -17,7 +17,7 @@ export function readCardVariant(
 
 export function writeCardVariant(
   set: (key: string, value: unknown) => void,
-  variant: PlayingCardVariant,
+  variant: PlayingCardVariant
 ): void {
   set(CARD_VARIANT_STORAGE_KEY, variant)
 }

@@ -17,9 +17,7 @@ interface StaticPageProps {
 
 function renderContent(content: ReactNode) {
   if (typeof content === "string") {
-    return (
-      <p className="leading-relaxed text-muted-foreground">{content}</p>
-    )
+    return <p className="leading-relaxed text-muted-foreground">{content}</p>
   }
 
   if (Array.isArray(content)) {
@@ -27,25 +25,20 @@ function renderContent(content: ReactNode) {
       <div className="space-y-3">
         {content.map((paragraph, index) =>
           typeof paragraph === "string" ? (
-            <p
-              key={index}
-              className="leading-relaxed text-muted-foreground"
-            >
+            <p key={index} className="leading-relaxed text-muted-foreground">
               {paragraph}
             </p>
           ) : (
             <div key={index} className="leading-relaxed text-muted-foreground">
               {paragraph}
             </div>
-          ),
+          )
         )}
       </div>
     )
   }
 
-  return (
-    <div className="leading-relaxed text-muted-foreground">{content}</div>
-  )
+  return <div className="leading-relaxed text-muted-foreground">{content}</div>
 }
 
 export function StaticPage({

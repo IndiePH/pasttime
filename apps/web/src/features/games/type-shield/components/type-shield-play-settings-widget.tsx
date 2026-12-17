@@ -23,8 +23,14 @@ interface TypeShieldPlaySettingsWidgetProps {
 export function TypeShieldPlaySettingsWidget({
   className,
 }: TypeShieldPlaySettingsWidgetProps) {
-  const { cometEffects, setCometEffects, difficulty, setDifficulty, mode, setMode } =
-    useTypeShieldPlayPreferences()
+  const {
+    cometEffects,
+    setCometEffects,
+    difficulty,
+    setDifficulty,
+    mode,
+    setMode,
+  } = useTypeShieldPlayPreferences()
   const [draftEffects, setDraftEffects] = React.useState(cometEffects)
   const [draftDifficulty, setDraftDifficulty] =
     React.useState<TypeShieldDifficulty>(difficulty)
@@ -116,7 +122,11 @@ export function TypeShieldPlaySettingsWidget({
         <legend className="text-xs font-medium text-muted-foreground">
           Difficulty
         </legend>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Difficulty">
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Difficulty"
+        >
           {TYPE_SHIELD_DIFFICULTIES.map((option) => (
             <Button
               key={option}

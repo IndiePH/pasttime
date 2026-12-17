@@ -1,5 +1,8 @@
 import { generateSudoku } from "@pasttime/domain/games/sudoku"
-import type { SudokuDifficulty, SudokuPuzzle } from "@pasttime/domain/games/sudoku"
+import type {
+  SudokuDifficulty,
+  SudokuPuzzle,
+} from "@pasttime/domain/games/sudoku"
 
 import type {
   SudokuGenerateRequest,
@@ -16,14 +19,16 @@ const SUDOKU_WORKER_TIMEOUT_MS = 8000
  */
 export function generateSudokuInWorker(
   difficulty: SudokuDifficulty,
-  seed: number,
+  seed: number
 ): Promise<SudokuPuzzle> {
   if (typeof Worker === "undefined") {
     return Promise.resolve(generateSudoku({ difficulty, seed }))
   }
 
   return new Promise<SudokuPuzzle>((resolve, reject) => {
-    const worker = new Worker(new URL("../workers/sudoku-generate.worker.ts", import.meta.url))
+    const worker = new Worker(
+      new URL("../workers/sudoku-generate.worker.ts", import.meta.url)
+    )
 
     const settle = (fn: () => void) => {
       clearTimeout(timeoutId)

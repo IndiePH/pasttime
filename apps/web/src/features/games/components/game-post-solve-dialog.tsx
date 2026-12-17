@@ -69,9 +69,7 @@ export function GamePostSolveActionStack({
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <div className="mx-auto flex w-60 flex-col gap-2">{children}</div>
-  )
+  return <div className="mx-auto flex w-60 flex-col gap-2">{children}</div>
 }
 
 export function ViewResultsLink({ visible, onClick }: ViewResultsLinkProps) {

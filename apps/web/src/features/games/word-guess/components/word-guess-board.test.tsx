@@ -32,10 +32,12 @@ describe("WordGuessBoard cell selection", () => {
         activeRowIndex={1}
         selectedColumn={1}
         onSelectColumn={onSelectColumn}
-      />,
+      />
     )
 
-    fireEvent.click(screen.getByRole("gridcell", { name: "C, correct position" }))
+    fireEvent.click(
+      screen.getByRole("gridcell", { name: "C, correct position" })
+    )
     expect(onSelectColumn).not.toHaveBeenCalled()
 
     fireEvent.click(screen.getByRole("gridcell", { name: "A, pending guess" }))
@@ -46,7 +48,7 @@ describe("WordGuessBoard cell selection", () => {
     expect(onSelectColumn).toHaveBeenCalledWith(2)
 
     expect(
-      screen.getByRole("gridcell", { name: "P, pending guess, selected" }),
+      screen.getByRole("gridcell", { name: "P, pending guess, selected" })
     ).toHaveAttribute("aria-selected", "true")
   })
 })

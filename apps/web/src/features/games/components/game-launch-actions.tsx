@@ -90,7 +90,12 @@ export function GameLaunchActions({
             <PlatformLink href={playHref}>{playLabel}</PlatformLink>
           </Button>
           {secondaryAction ? (
-            <Button type="button" variant="secondary" className="w-full" asChild>
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-full"
+              asChild
+            >
               <PlatformLink href={secondaryAction.href}>
                 {secondaryAction.label}
               </PlatformLink>

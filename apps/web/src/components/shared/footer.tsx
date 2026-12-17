@@ -33,7 +33,9 @@ export function Footer() {
           <FeedbackWidget />
         </nav>
         <div className="flex flex-col items-center justify-between gap-2 sm:flex-row sm:text-left">
-          <p>© {new Date().getFullYear()} Pasttime. Play more, think sharper.</p>
+          <p>
+            © {new Date().getFullYear()} Pasttime. Play more, think sharper.
+          </p>
           <p className="text-xs">Free to play · No download required</p>
         </div>
       </div>

@@ -43,7 +43,10 @@ const ThemeContext = React.createContext<ThemeContextValue | null>(null)
 const themeListeners = new Set<() => void>()
 
 let cachedPreference: ThemePreference = DEFAULT_PREFERENCE
-let cachedResolvedPreset: ThemePreset = resolvePreset(DEFAULT_PREFERENCE, "light")
+let cachedResolvedPreset: ThemePreset = resolvePreset(
+  DEFAULT_PREFERENCE,
+  "light"
+)
 let cachedSystemMode: ColorMode = "light"
 let cacheHydrated = false
 
@@ -128,7 +131,10 @@ function subscribeTheme(onStoreChange: () => void) {
 
   const media = window.matchMedia("(prefers-color-scheme: dark)")
   const onMedia = () => {
-    if (cachedPreference.mode === "system" || readStoredPreference().mode === "system") {
+    if (
+      cachedPreference.mode === "system" ||
+      readStoredPreference().mode === "system"
+    ) {
       syncCacheFromStorage()
       applyPreference(cachedPreference)
       onStoreChange()
@@ -166,13 +172,13 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
   const preference = React.useSyncExternalStore(
     subscribeTheme,
     getPreferenceSnapshot,
-    () => serverPreferenceSnapshot,
+    () => serverPreferenceSnapshot
   )
 
   const resolvedPreset = React.useSyncExternalStore(
     subscribeTheme,
     getResolvedPresetSnapshot,
-    () => serverPresetSnapshot,
+    () => serverPresetSnapshot
   )
 
   const setPreference = React.useCallback((next: ThemePreference) => {
@@ -191,7 +197,7 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
     (mode: ModePreference) => {
       setPreference({ ...cachedPreference, mode })
     },
-    [setPreference],
+    [setPreference]
   )
 
   const setFamily = React.useCallback(
@@ -207,7 +213,7 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
             : (supported[0] ?? "light")
       setPreference({ family, mode: nextMode })
     },
-    [setPreference],
+    [setPreference]
   )
 
   const value = React.useMemo<ThemeContextValue>(
@@ -223,12 +229,10 @@ function ThemeProvider({ children }: { children: React.ReactNode }) {
       families: AVAILABLE_THEME_FAMILIES,
       modesForCurrentFamily: modesForFamily(preference.family),
     }),
-    [preference, resolvedPreset, setMode, setFamily],
+    [preference, resolvedPreset, setMode, setFamily]
   )
 
-  return (
-    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-  )
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
 const fallbackThemeContext: ThemeContextValue = {

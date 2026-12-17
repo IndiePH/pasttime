@@ -20,11 +20,12 @@ interface SolitaireSettingsWidgetProps {
 export function SolitaireSettingsWidget({
   className,
 }: SolitaireSettingsWidgetProps) {
-  const [draftMode, setDraftMode] =
-    React.useState<SolitaireMode>(SOLITAIRE_MODE_DEFAULT)
+  const [draftMode, setDraftMode] = React.useState<SolitaireMode>(
+    SOLITAIRE_MODE_DEFAULT
+  )
   const [modeParam, setModeParam] = useQueryState(
     "mode",
-    solitaireSearchParams.mode,
+    solitaireSearchParams.mode
   )
   const appliedMode = parseSolitaireMode(modeParam)
   const hasPendingChanges = draftMode !== appliedMode

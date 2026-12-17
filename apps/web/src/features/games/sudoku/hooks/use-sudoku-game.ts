@@ -47,14 +47,18 @@ function randomSudokuSeed(): number {
  */
 function applySudokuMutation(
   state: SudokuGameState,
-  mutate: (state: SudokuGameState) => SudokuGameState,
+  mutate: (state: SudokuGameState) => SudokuGameState
 ): SudokuGameState {
   const next = mutate(state)
   if (next === state) return state
 
   const now = Date.now()
   if (state.status === "playing") {
-    return { ...next, elapsedMs: next.elapsedMs + (now - state.startedAt), startedAt: now }
+    return {
+      ...next,
+      elapsedMs: next.elapsedMs + (now - state.startedAt),
+      startedAt: now,
+    }
   }
   if (next.status === "playing") {
     return { ...next, startedAt: now }
@@ -62,11 +66,14 @@ function applySudokuMutation(
   return next
 }
 
-export function useSudokuGame(difficulty: SudokuDifficulty, mode: SudokuRoundMode) {
+export function useSudokuGame(
+  difficulty: SudokuDifficulty,
+  mode: SudokuRoundMode
+) {
   const storage = useStorage()
   const storageKey = useMemo(
     () => getSudokuStorageKey(difficulty, mode),
-    [difficulty, mode],
+    [difficulty, mode]
   )
 
   const [state, setState] = useState<SudokuGameState | null>(null)
@@ -77,7 +84,11 @@ export function useSudokuGame(difficulty: SudokuDifficulty, mode: SudokuRoundMod
   useEffect(() => {
     let cancelled = false
 
-    const stored = parseStoredSudokuGame(storage.get<unknown>(storageKey), difficulty, mode)
+    const stored = parseStoredSudokuGame(
+      storage.get<unknown>(storageKey),
+      difficulty,
+      mode
+    )
     if (stored) {
       queueMicrotask(() => {
         if (cancelled) return
@@ -90,7 +101,8 @@ export function useSudokuGame(difficulty: SudokuDifficulty, mode: SudokuRoundMod
       }
     }
 
-    const seed = mode === "daily" ? getDailySeed(new Date()) : randomSudokuSeed()
+    const seed =
+      mode === "daily" ? getDailySeed(new Date()) : randomSudokuSeed()
 
     void generateSudokuInWorker(difficulty, seed)
       .then((puzzle) => {
@@ -103,7 +115,9 @@ export function useSudokuGame(difficulty: SudokuDifficulty, mode: SudokuRoundMod
         if (cancelled) return
         setLoadedKey(null)
         setError(
-          cause instanceof Error ? cause.message : "Failed to generate sudoku puzzle",
+          cause instanceof Error
+            ? cause.message
+            : "Failed to generate sudoku puzzle"
         )
       })
 
@@ -134,7 +148,7 @@ export function useSudokuGame(difficulty: SudokuDifficulty, mode: SudokuRoundMod
 
   const selectCell = useCallback((index: number) => {
     setState((prev) =>
-      prev ? applySudokuMutation(prev, (s) => selectSudokuCell(s, index)) : prev,
+      prev ? applySudokuMutation(prev, (s) => selectSudokuCell(s, index)) : prev
     )
   }, [])
 
@@ -149,20 +163,26 @@ export function useSudokuGame(difficulty: SudokuDifficulty, mode: SudokuRoundMod
   }, [])
 
   const clearCell = useCallback(() => {
-    setState((prev) => (prev ? applySudokuMutation(prev, clearSudokuCell) : prev))
+    setState((prev) =>
+      prev ? applySudokuMutation(prev, clearSudokuCell) : prev
+    )
   }, [])
 
   const toggleCandidateMode = useCallback(() => {
     setState((prev) =>
       prev
-        ? applySudokuMutation(prev, (s) => setSudokuCandidateMode(s, !s.candidateMode))
-        : prev,
+        ? applySudokuMutation(prev, (s) =>
+            setSudokuCandidateMode(s, !s.candidateMode)
+          )
+        : prev
     )
   }, [])
 
   const setAutoCandidates = useCallback((on: boolean) => {
     setState((prev) =>
-      prev ? applySudokuMutation(prev, (s) => setSudokuAutoCandidates(s, on)) : prev,
+      prev
+        ? applySudokuMutation(prev, (s) => setSudokuAutoCandidates(s, on))
+        : prev
     )
   }, [])
 

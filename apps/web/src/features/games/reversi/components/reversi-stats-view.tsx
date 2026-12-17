@@ -20,9 +20,7 @@ import { GameSessionHeader } from "@/features/games/components/game-session-head
 import { PlatformLink } from "@/platform/navigation"
 import type { GameDefinition } from "@pasttime/domain/games"
 
-import {
-  loadReversiMatches,
-} from "../hooks/use-reversi-match-history"
+import { loadReversiMatches } from "../hooks/use-reversi-match-history"
 
 interface ReversiStatsViewProps {
   game: GameDefinition
@@ -62,11 +60,13 @@ export function ReversiStatsView({ game }: ReversiStatsViewProps) {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base">Record</CardTitle>
-            <CardDescription>Black · local computer match history</CardDescription>
+            <CardDescription>
+              Black · local computer match history
+            </CardDescription>
           </CardHeader>
           <CardContent className="text-center">
             <p
-              className="text-5xl font-bold tabular-nums tracking-wide"
+              className="text-5xl font-bold tracking-wide tabular-nums"
               aria-label={`${stats.wins} wins, ${stats.losses} losses, ${stats.draws} draws`}
             >
               {stats.wins}–{stats.losses}–{stats.draws}
@@ -111,7 +111,9 @@ function StatsFooter({ game }: { game: GameDefinition }) {
   return (
     <GamePlayFooterActions>
       <Button variant="outline" className="w-full" asChild>
-        <PlatformLink href={`/games/${game.id}/play`}>Play {game.title}</PlatformLink>
+        <PlatformLink href={`/games/${game.id}/play`}>
+          Play {game.title}
+        </PlatformLink>
       </Button>
       <Button variant="outline" className="w-full" asChild>
         <PlatformLink href={`/games/${game.id}`}>Back To Setup</PlatformLink>

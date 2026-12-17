@@ -57,7 +57,8 @@ export async function POST(request: Request) {
   if (decision.action === "ignore") return noContent()
 
   const visitor =
-    visitorId(cookieStore.get(TRAFFIC_VISITOR_COOKIE)?.value) ?? createVisitorId()
+    visitorId(cookieStore.get(TRAFFIC_VISITOR_COOKIE)?.value) ??
+    createVisitorId()
 
   try {
     const stored = await recordTrafficHit({

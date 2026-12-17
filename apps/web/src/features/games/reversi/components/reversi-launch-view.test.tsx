@@ -47,7 +47,7 @@ describe("ReversiLaunchView", () => {
 
     expect(screen.getByRole("link", { name: "Stats" })).toHaveAttribute(
       "href",
-      "/games/reversi/stats",
+      "/games/reversi/stats"
     )
   })
 })

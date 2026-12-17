@@ -23,7 +23,7 @@ export function HubEditorial() {
   const faqs = hubFaqs()
   return (
     <section
-      className="mt-16 space-y-12 border-t border-border/60 pb-16 pt-12"
+      className="mt-16 space-y-12 border-t border-border/60 pt-12 pb-16"
       aria-labelledby="hub-editorial-heading"
     >
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-4">
@@ -72,9 +72,9 @@ export function HubEditorial() {
             How Pasttime stays free
           </h3>
           <p className="leading-relaxed text-muted-foreground">
-            Browser games on this site are free to play. Banner ads from Adsterra
-            support the site. The Word Guess Android app is supported by Unity
-            LevelPlay advertising, described in its{" "}
+            Browser games on this site are free to play. Banner ads from
+            Adsterra support the site. The Word Guess Android app is supported
+            by Unity LevelPlay advertising, described in its{" "}
             <a
               href="/word-guess/policy"
               className="underline underline-offset-4 hover:text-foreground"
@@ -99,9 +99,9 @@ export function HubEditorial() {
             page.
           </p>
           <p className="leading-relaxed text-muted-foreground">
-            Prefer a short reset or a longer streak. Playable titles stay in
-            Top picks and All games. Coming soon cards are labeled separately
-            and link to background pages until those games launch.
+            Prefer a short reset or a longer streak. Playable titles stay in Top
+            picks and All games. Coming soon cards are labeled separately and
+            link to background pages until those games launch.
           </p>
         </div>
       </div>
@@ -118,8 +118,7 @@ export function HubEditorial() {
           </li>
           <li>
             Use the same browser if you want local streaks and unfinished boards
-            to stick around. Clearing site data resets that device-only
-            history.
+            to stick around. Clearing site data resets that device-only history.
           </li>
           <li>
             Check Stats after a few finishes if you like streaks and guess
@@ -136,7 +135,9 @@ export function HubEditorial() {
           {faqs.map((faq) => (
             <section key={faq.question} className="space-y-2">
               <h4 className="font-medium tracking-tight">{faq.question}</h4>
-              <p className="leading-relaxed text-muted-foreground">{faq.answer}</p>
+              <p className="leading-relaxed text-muted-foreground">
+                {faq.answer}
+              </p>
             </section>
           ))}
         </div>

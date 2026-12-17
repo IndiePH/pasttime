@@ -17,7 +17,7 @@ export function gameIdFromTrafficPath(path: string): string | null {
 export function selectTopPicks(
   games: readonly GameDefinition[],
   pathViews: readonly { path: string; views: number }[] | null,
-  limit = TOP_PICKS_LIMIT,
+  limit = TOP_PICKS_LIMIT
 ): GameDefinition[] | null {
   if (!pathViews) return null
 

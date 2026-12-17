@@ -9,10 +9,7 @@ import type {
 } from "@pasttime/domain/games/sudoku"
 
 import { SudokuPlayPreferencesProvider } from "@/features/games/sudoku/context/sudoku-play-preferences-context"
-import {
-  formatSudokuElapsed,
-  SudokuPlaySessionReady,
-} from "./sudoku-play-view"
+import { formatSudokuElapsed, SudokuPlaySessionReady } from "./sudoku-play-view"
 
 // ---------------------------------------------------------------------------
 // Mock @/infrastructure/storage with a simple Map, same pattern as the
@@ -46,15 +43,10 @@ const MOCK_GAME: GameDefinition = {
 
 /** A valid Latin-square solution (each row/col/3x3 box has 1-9 once). */
 const SOLVED_GRID = [
-  1, 2, 3, 4, 5, 6, 7, 8, 9,
-  4, 5, 6, 7, 8, 9, 1, 2, 3,
-  7, 8, 9, 1, 2, 3, 4, 5, 6,
-  2, 3, 4, 5, 6, 7, 8, 9, 1,
-  5, 6, 7, 8, 9, 1, 2, 3, 4,
-  8, 9, 1, 2, 3, 4, 5, 6, 7,
-  3, 4, 5, 6, 7, 8, 9, 1, 2,
-  6, 7, 8, 9, 1, 2, 3, 4, 5,
-  9, 1, 2, 3, 4, 5, 6, 7, 8,
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 4, 5, 6, 7, 8, 9, 1, 2, 3, 7, 8, 9, 1, 2, 3, 4, 5,
+  6, 2, 3, 4, 5, 6, 7, 8, 9, 1, 5, 6, 7, 8, 9, 1, 2, 3, 4, 8, 9, 1, 2, 3, 4, 5,
+  6, 7, 3, 4, 5, 6, 7, 8, 9, 1, 2, 6, 7, 8, 9, 1, 2, 3, 4, 5, 9, 1, 2, 3, 4, 5,
+  6, 7, 8,
 ]
 
 const PUZZLE: SudokuPuzzle = {
@@ -67,7 +59,7 @@ const PUZZLE: SudokuPuzzle = {
 
 function buildState(
   mode: SudokuRoundMode,
-  status: SudokuGameState["status"],
+  status: SudokuGameState["status"]
 ): SudokuGameState {
   const won = status === "won"
   return {
@@ -89,7 +81,10 @@ function buildState(
   }
 }
 
-function renderSession(mode: SudokuRoundMode, status: SudokuGameState["status"]) {
+function renderSession(
+  mode: SudokuRoundMode,
+  status: SudokuGameState["status"]
+) {
   return render(
     <SudokuPlayPreferencesProvider>
       <SudokuPlaySessionReady
@@ -105,7 +100,7 @@ function renderSession(mode: SudokuRoundMode, status: SudokuGameState["status"])
         setAutoCandidates={vi.fn()}
         undo={vi.fn()}
       />
-    </SudokuPlayPreferencesProvider>,
+    </SudokuPlayPreferencesProvider>
   )
 }
 
@@ -122,7 +117,9 @@ describe("SudokuPlaySessionReady — win-state CTAs", () => {
     expect(screen.queryByText("View Stats")).not.toBeInTheDocument()
 
     expect(screen.getByRole("button", { name: "New Game" })).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: "Back To Setup" })).toBeInTheDocument()
+    expect(
+      screen.getByRole("link", { name: "Back To Setup" })
+    ).toBeInTheDocument()
   })
 
   it("random mode, won: exactly one CTA group — no duplicate New Game/Back-To-Setup pair in the banner", () => {
@@ -135,22 +132,34 @@ describe("SudokuPlaySessionReady — win-state CTAs", () => {
 
     // Exactly one "New Game" (footer) — no "New Endless" duplicate in the banner.
     expect(screen.getAllByRole("button", { name: "New Game" })).toHaveLength(1)
-    expect(screen.queryByRole("button", { name: "New Endless" })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole("button", { name: "New Endless" })
+    ).not.toBeInTheDocument()
 
     // Exactly one "Back To Setup" (footer) — no "Back To Launch" duplicate.
-    expect(screen.getAllByRole("link", { name: "Back To Setup" })).toHaveLength(1)
-    expect(screen.queryByRole("link", { name: "Back To Launch" })).not.toBeInTheDocument()
+    expect(screen.getAllByRole("link", { name: "Back To Setup" })).toHaveLength(
+      1
+    )
+    expect(
+      screen.queryByRole("link", { name: "Back To Launch" })
+    ).not.toBeInTheDocument()
   })
 
   it("daily mode, won: opens results dialog, View Stats in dialog, no replay CTA", () => {
     renderSession("daily", "won")
 
     expect(screen.getAllByText(/Solved in/).length).toBeGreaterThanOrEqual(1)
-    expect(screen.getByRole("dialog", { name: "Nice work!" })).toBeInTheDocument()
+    expect(
+      screen.getByRole("dialog", { name: "Nice work!" })
+    ).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "View Stats" })).toBeInTheDocument()
 
-    expect(screen.queryByRole("button", { name: "New Game" })).not.toBeInTheDocument()
-    expect(screen.queryByRole("button", { name: "New Endless" })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole("button", { name: "New Game" })
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole("button", { name: "New Endless" })
+    ).not.toBeInTheDocument()
   })
 })
 

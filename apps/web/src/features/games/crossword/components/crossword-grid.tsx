@@ -70,9 +70,7 @@ export function CrosswordGrid({
   // Focus the active cell whenever it changes (click + keyboard moves).
   useEffect(() => {
     if (activeCell) {
-      cellRefs.current
-        .get(cellKey(activeCell.row, activeCell.col))
-        ?.focus()
+      cellRefs.current.get(cellKey(activeCell.row, activeCell.col))?.focus()
     }
   }, [activeCell])
 
@@ -82,7 +80,7 @@ export function CrosswordGrid({
   const hasWordInDir = (
     row: number,
     col: number,
-    dir: CrosswordDirection,
+    dir: CrosswordDirection
   ): boolean => {
     if (!puzzle) return false
     return findClueAtCell(puzzle, { row, col }, dir) !== null
@@ -91,11 +89,7 @@ export function CrosswordGrid({
   // ------------------------------------------------------------------
   //  handleKeyDown — the full NYT key matrix (per locked decisions)
   // ------------------------------------------------------------------
-  const handleKeyDown = (
-    e: React.KeyboardEvent,
-    row: number,
-    col: number,
-  ) => {
+  const handleKeyDown = (e: React.KeyboardEvent, row: number, col: number) => {
     const cell = { row, col }
 
     // --- Letter a–z (D-06 advance, D-07 overwrite) ---
@@ -166,8 +160,7 @@ export function CrosswordGrid({
       const isDown = e.key === "ArrowDown"
 
       const isParallel =
-        (isAcross && (isLeft || isRight)) ||
-        (!isAcross && (isUp || isDown))
+        (isAcross && (isLeft || isRight)) || (!isAcross && (isUp || isDown))
 
       if (isParallel) {
         // Move one physical cell in the arrow direction.
@@ -249,9 +242,7 @@ export function CrosswordGrid({
         const isInActiveWord = activeWordCells.has(key)
         const isLetter = !isBlock
         const ringColor =
-          isLetter &&
-          isActive &&
-          showDirectionBorderColor
+          isLetter && isActive && showDirectionBorderColor
             ? direction === "across"
               ? "ring-ring"
               : "ring-primary"
@@ -281,10 +272,7 @@ export function CrosswordGrid({
                 isActive &&
                 `border-foreground ring-2 ${ringColor} dark:border-white`,
               // Word-span tint (D-14): non-active cells in the active word
-              !isBlock &&
-                !isActive &&
-                isInActiveWord &&
-                "bg-primary/15",
+              !isBlock && !isActive && isInActiveWord && "bg-primary/15",
               // Hover on non-active, non-block cells (applies after tint)
               isLetter &&
                 !isActive &&
@@ -292,7 +280,7 @@ export function CrosswordGrid({
               // Error overrides tint (D-18) — kept LAST so tailwind-merge
               // lets bg-destructive/10 win over bg-primary/15
               isError &&
-                "border-destructive/60 bg-destructive/10 text-destructive dark:border-destructive dark:text-destructive",
+                "border-destructive/60 bg-destructive/10 text-destructive dark:border-destructive dark:text-destructive"
             )}
             onClick={(e) => {
               if (!isBlock) {

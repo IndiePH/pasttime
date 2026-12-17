@@ -38,7 +38,9 @@ export function TypeShieldStage({ round, now, shake }: TypeShieldStageProps) {
   const ambient = reduceMotion !== true
   const locked = getTypeShieldLockedComet(round)
   const remainingMs =
-    round.mode === "survival" && round.status === "playing" && round.startedAt > 0
+    round.mode === "survival" &&
+    round.status === "playing" &&
+    round.startedAt > 0
       ? Math.max(0, TYPE_SHIELD_SURVIVAL_MS - (now - round.startedAt))
       : null
 
@@ -55,9 +57,7 @@ export function TypeShieldStage({ round, now, shake }: TypeShieldStageProps) {
         <motion.g
           key={shake}
           animate={
-            !effects || shake === 0
-              ? { x: 0 }
-              : { x: [0, -14, 12, -8, 6, 0] }
+            !effects || shake === 0 ? { x: 0 } : { x: [0, -14, 12, -8, 6, 0] }
           }
           transition={{ duration: 0.42 }}
         >
@@ -83,7 +83,10 @@ export function TypeShieldStage({ round, now, shake }: TypeShieldStageProps) {
           </span>
         </p>
         {remainingMs !== null ? (
-          <p className="font-semibold tabular-nums" aria-label={`Time left ${formatRemaining(remainingMs)}`}>
+          <p
+            className="font-semibold tabular-nums"
+            aria-label={`Time left ${formatRemaining(remainingMs)}`}
+          >
             {formatRemaining(remainingMs)}
           </p>
         ) : (
@@ -105,23 +108,29 @@ function formatRemaining(remainingMs: number): string {
   return `${minutes}:${String(seconds).padStart(2, "0")}`
 }
 
-const STARS: ReadonlyArray<{ x: number; y: number; r: number; delay: number }> = [
-  { x: 90, y: 70, r: 1.4, delay: 0.4 },
-  { x: 180, y: 210, r: 1.1, delay: 1.6 },
-  { x: 340, y: 96, r: 1.8, delay: 0 },
-  { x: 470, y: 180, r: 1.2, delay: 2.2 },
-  { x: 610, y: 64, r: 1.3, delay: 1.1 },
-  { x: 780, y: 150, r: 1.6, delay: 3.4 },
-  { x: 940, y: 86, r: 1.2, delay: 0.8 },
-  { x: 1080, y: 190, r: 1.5, delay: 2.8 },
-  { x: 1240, y: 72, r: 1.1, delay: 1.4 },
-  { x: 1380, y: 160, r: 1.7, delay: 0.2 },
-  { x: 1510, y: 110, r: 1.2, delay: 2.4 },
-  { x: 560, y: 280, r: 1, delay: 3.1 },
-  { x: 1320, y: 250, r: 1, delay: 1.9 },
-]
+const STARS: ReadonlyArray<{ x: number; y: number; r: number; delay: number }> =
+  [
+    { x: 90, y: 70, r: 1.4, delay: 0.4 },
+    { x: 180, y: 210, r: 1.1, delay: 1.6 },
+    { x: 340, y: 96, r: 1.8, delay: 0 },
+    { x: 470, y: 180, r: 1.2, delay: 2.2 },
+    { x: 610, y: 64, r: 1.3, delay: 1.1 },
+    { x: 780, y: 150, r: 1.6, delay: 3.4 },
+    { x: 940, y: 86, r: 1.2, delay: 0.8 },
+    { x: 1080, y: 190, r: 1.5, delay: 2.8 },
+    { x: 1240, y: 72, r: 1.1, delay: 1.4 },
+    { x: 1380, y: 160, r: 1.7, delay: 0.2 },
+    { x: 1510, y: 110, r: 1.2, delay: 2.4 },
+    { x: 560, y: 280, r: 1, delay: 3.1 },
+    { x: 1320, y: 250, r: 1, delay: 1.9 },
+  ]
 
-const MOTES: ReadonlyArray<{ x: number; y: number; delay: number; duration: number }> = [
+const MOTES: ReadonlyArray<{
+  x: number
+  y: number
+  delay: number
+  duration: number
+}> = [
   { x: 240, y: 460, delay: 0, duration: 19 },
   { x: 690, y: 390, delay: 5, duration: 23 },
   { x: 1120, y: 510, delay: 2, duration: 17 },
@@ -146,11 +155,21 @@ function Sky({ ambient }: { ambient: boolean }) {
           <stop offset="0%" stopColor="#1d4d3a" />
           <stop offset="100%" stopColor="#0c2418" />
         </linearGradient>
-        <filter id="type-shield-haze" x="-40%" y="-80%" width="180%" height="260%">
+        <filter
+          id="type-shield-haze"
+          x="-40%"
+          y="-80%"
+          width="180%"
+          height="260%"
+        >
           <feGaussianBlur stdDeviation="16" />
         </filter>
       </defs>
-      <rect width={STAGE_WIDTH} height={STAGE_HEIGHT} fill="url(#type-shield-sky)" />
+      <rect
+        width={STAGE_WIDTH}
+        height={STAGE_HEIGHT}
+        fill="url(#type-shield-sky)"
+      />
       <Drift ambient={ambient} />
       <Moon ambient={ambient} />
       {STARS.map((star) => (
@@ -161,14 +180,15 @@ function Sky({ ambient }: { ambient: boolean }) {
           r={star.r}
           fill="#d7e7ff"
           initial={false}
-          animate={
-            ambient
-              ? { opacity: [0.28, 0.9, 0.28] }
-              : { opacity: 0.62 }
-          }
+          animate={ambient ? { opacity: [0.28, 0.9, 0.28] } : { opacity: 0.62 }}
           transition={
             ambient
-              ? { duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: star.delay }
+              ? {
+                  duration: 5.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: star.delay,
+                }
               : { duration: 0 }
           }
         />
@@ -182,9 +202,7 @@ function Sky({ ambient }: { ambient: boolean }) {
           fill="#c5d8ef"
           initial={false}
           animate={
-            ambient
-              ? { y: [0, -70], opacity: [0, 0.45, 0] }
-              : { opacity: 0.2 }
+            ambient ? { y: [0, -70], opacity: [0, 0.45, 0] } : { opacity: 0.2 }
           }
           transition={
             ambient
@@ -244,8 +262,20 @@ function Drift({ ambient }: { ambient: boolean }) {
             : { duration: 0 }
         }
       />
-      <PassingLight ambient={ambient} y={168} length={64} duration={26} delay={1} />
-      <PassingLight ambient={ambient} y={286} length={48} duration={34} delay={12} />
+      <PassingLight
+        ambient={ambient}
+        y={168}
+        length={64}
+        duration={26}
+        delay={1}
+      />
+      <PassingLight
+        ambient={ambient}
+        y={286}
+        length={48}
+        duration={34}
+        delay={12}
+      />
     </>
   )
 }
@@ -327,7 +357,12 @@ function Horizon({ ambient }: { ambient: boolean }) {
         d="M0 820 L0 752 C160 708 340 768 520 742 C680 720 740 792 860 804 C980 792 1120 714 1300 746 C1440 770 1520 724 1600 738 L1600 820 Z"
         fill="#08140f"
       />
-      <g stroke="#c5ddd2" strokeOpacity="0.45" fill="none" strokeLinecap="round">
+      <g
+        stroke="#c5ddd2"
+        strokeOpacity="0.45"
+        fill="none"
+        strokeLinecap="round"
+      >
         <line x1="128" y1="738" x2="112" y2="692" strokeWidth="1.4" />
         <path d="M96 688 C108 714 132 714 144 688" strokeWidth="1.3" />
       </g>
@@ -438,7 +473,7 @@ function CometMarker({
               <span
                 key={`${comet.id}-${index}`}
                 className={cometCharacterClass(
-                  getTypingCharacterStatus(comet.typing, index),
+                  getTypingCharacterStatus(comet.typing, index)
                 )}
               >
                 {character}
@@ -475,14 +510,16 @@ function cometFlight(comet: TypeShieldComet): {
   const impactX = DOME_CENTER_X + (comet.lane - 0.5) * DOME_RADIUS * 1.5
   const dx = impactX - DOME_CENTER_X
   const inside = DOME_RADIUS * DOME_RADIUS - dx * dx
-  const surface =
-    inside > 0 ? DOME_CENTER_Y - Math.sqrt(inside) : DOME_CENTER_Y
+  const surface = inside > 0 ? DOME_CENTER_Y - Math.sqrt(inside) : DOME_CENTER_Y
   const spawnY = 54
   const impactY = Math.max(spawnY + 40, surface - DOME_RADIUS * 0.08)
   return { spawnX, spawnY, impactX, impactY }
 }
 
-function cometPoint(comet: TypeShieldComet, now: number): { x: number; y: number } {
+function cometPoint(
+  comet: TypeShieldComet,
+  now: number
+): { x: number; y: number } {
   const flight = cometFlight(comet)
   const progress = getTypeShieldCometProgress(comet, now)
   return {

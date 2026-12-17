@@ -43,7 +43,10 @@ function contentAnchor(main: HTMLElement): HTMLElement | null {
   return null
 }
 
-function placementFor(anchor: HTMLElement, shell: HTMLElement): Placement | null {
+function placementFor(
+  anchor: HTMLElement,
+  shell: HTMLElement
+): Placement | null {
   const rect = anchor.getBoundingClientRect()
   const top = Math.round(rect.top + window.scrollY)
   let room = window.innerHeight - rect.top - 12
@@ -88,9 +91,12 @@ export function PageSideBanner() {
       if (playField instanceof HTMLElement) {
         const next = placementFor(playField, shell)
         setPlacement((current) =>
-          current && next && current.top === next.top && current.height === next.height
+          current &&
+          next &&
+          current.top === next.top &&
+          current.height === next.height
             ? current
-            : next,
+            : next
         )
         return
       }
@@ -116,9 +122,12 @@ export function PageSideBanner() {
       const anchor = contentAnchor(main)
       const next = anchor ? placementFor(anchor, shell) : null
       setPlacement((current) =>
-        current && next && current.top === next.top && current.height === next.height
+        current &&
+        next &&
+        current.top === next.top &&
+        current.height === next.height
           ? current
-          : next,
+          : next
       )
     }
 

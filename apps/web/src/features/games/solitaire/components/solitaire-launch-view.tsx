@@ -3,7 +3,10 @@
 import { useQueryState } from "nuqs"
 
 import type { GameDefinition } from "@pasttime/domain/games"
-import { parseSolitaireMode, solitairePlayPath } from "@pasttime/domain/games/solitaire"
+import {
+  parseSolitaireMode,
+  solitairePlayPath,
+} from "@pasttime/domain/games/solitaire"
 import { GameLaunchActions } from "@/features/games/components/game-launch-actions"
 import { GamePageShell } from "@/features/games/components/game-page-shell"
 import { GameSessionHeader } from "@/features/games/components/game-session-header"
@@ -30,7 +33,7 @@ export function SolitaireLaunchView({ game }: SolitaireLaunchViewProps) {
           game={game}
           playHref={solitairePlayPath(
             mode,
-            isDailyCompleted ? "random" : "daily",
+            isDailyCompleted ? "random" : "daily"
           )}
           dailyCompleted={isDailyCompleted}
           statsHref="/games/solitaire/stats"

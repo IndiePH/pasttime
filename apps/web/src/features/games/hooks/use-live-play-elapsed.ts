@@ -9,7 +9,7 @@ import {
 
 /** Ticks once a second while `status` is playing. Reads the clock inside the effect. */
 export function useLivePlayElapsed(
-  clock: (PlayClock & { status: string }) | null,
+  clock: (PlayClock & { status: string }) | null
 ): number {
   const [elapsedMs, setElapsedMs] = useState(0)
 

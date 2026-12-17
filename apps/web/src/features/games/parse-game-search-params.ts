@@ -1,13 +1,11 @@
 import { getGameModule } from "@/features/games/module-registry"
 
-type SearchParamsInput = Promise<
-  Record<string, string | string[] | undefined>
->
+type SearchParamsInput = Promise<Record<string, string | string[] | undefined>>
 
 /** Align nuqs SSR with the request URL so client hooks hydrate cleanly. */
 export async function parseGameSearchParams(
   slug: string,
-  searchParams: SearchParamsInput,
+  searchParams: SearchParamsInput
 ) {
   const gameModule = getGameModule(slug)
   if (gameModule?.parseSearchParams) {
