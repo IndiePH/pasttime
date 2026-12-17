@@ -2,11 +2,12 @@ import type { GameDefinition } from "@pasttime/domain/games"
 import { cn } from "@/lib/utils"
 
 import { GamePlaySettings } from "./game-play-settings"
+import type { GamePlayLayout } from "./game-play-shell"
 import { GameSessionHeader } from "./game-session-header"
 
 export const gamePlaySettingsClassName = "mt-4 landscape:mt-3"
 
-export type GamePlayContentLayout = "default" | "board"
+export type GamePlayContentLayout = GamePlayLayout
 
 const contentLayoutClassNames: Record<GamePlayContentLayout, string> = {
   default: "mt-3 w-full max-w-lg text-left",

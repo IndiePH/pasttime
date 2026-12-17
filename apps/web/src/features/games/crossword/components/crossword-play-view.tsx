@@ -1,6 +1,16 @@
 "use client"
 
-import { Component, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react"
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from "react"
 import { useQueryState } from "nuqs"
 
 import { cn } from "@/lib/utils"
@@ -28,11 +38,19 @@ import { PlayClockReadout } from "@/features/games/components/play-clock-readout
 import { isNewDay } from "@pasttime/domain/daily"
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
 import { GameContentPanel } from "@/features/games/components/game-content-panel"
+import {
+  GamePlayCard,
+  GamePlayCardContent,
+  GamePlayCardHeader,
+} from "@/features/games/components/game-play-card"
 import { GameDailyRolloverBanner } from "@/features/games/components"
 import { GamePlayFooterActions } from "@/features/games/components/game-play-footer-actions"
 import { GamePlaySection } from "@/features/games/components/game-play-section"
 import { GamePlayShell } from "@/features/games/components/game-play-shell"
-import { CrosswordPlayPreferencesProvider, useCrosswordPlayPreferences } from "@/features/games/crossword/context/crossword-play-preferences-context"
+import {
+  CrosswordPlayPreferencesProvider,
+  useCrosswordPlayPreferences,
+} from "@/features/games/crossword/context/crossword-play-preferences-context"
 import { IS_CROSSWORD_DEV } from "@/features/games/crossword/context/dev-flag"
 import { CrosswordGrid } from "@/features/games/crossword/components/crossword-grid"
 import { useCrosswordGame } from "@/features/games/crossword/hooks/use-crossword-game"
@@ -76,13 +94,10 @@ export function CrosswordClues({
   const liRefs = useRef<Map<string, HTMLLIElement>>(new Map())
   const blinkTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const setLiRef = useCallback(
-    (el: HTMLLIElement | null, key: string) => {
-      if (el) liRefs.current.set(key, el)
-      else liRefs.current.delete(key)
-    },
-    [],
-  )
+  const setLiRef = useCallback((el: HTMLLIElement | null, key: string) => {
+    if (el) liRefs.current.set(key, el)
+    else liRefs.current.delete(key)
+  }, [])
 
   // Scroll active clue into view and optionally blink
   useEffect(() => {
@@ -93,7 +108,7 @@ export function CrosswordClues({
     if (!li) return
 
     const reduced = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)",
+      "(prefers-reduced-motion: reduce)"
     ).matches
     li.scrollIntoView({
       block: "nearest",
@@ -136,12 +151,11 @@ export function CrosswordClues({
                 className={cn(
                   "cursor-pointer text-sm",
                   isActiveClue &&
-                    "rounded-sm bg-primary/10 font-semibold text-foreground",
+                    "rounded-sm bg-primary/10 font-semibold text-foreground"
                 )}
                 onClick={() => onClueClick?.(clue)}
               >
-                <span className="font-medium">{clue.number}.</span>{" "}
-                {clue.text}
+                <span className="font-medium">{clue.number}.</span> {clue.text}
               </li>
             )
           })}
@@ -161,12 +175,11 @@ export function CrosswordClues({
                 className={cn(
                   "cursor-pointer text-sm",
                   isActiveClue &&
-                    "rounded-sm bg-primary/10 font-semibold text-foreground",
+                    "rounded-sm bg-primary/10 font-semibold text-foreground"
                 )}
                 onClick={() => onClueClick?.(clue)}
               >
-                <span className="font-medium">{clue.number}.</span>{" "}
-                {clue.text}
+                <span className="font-medium">{clue.number}.</span> {clue.text}
               </li>
             )
           })}
@@ -200,7 +213,9 @@ export function CrosswordPlaySession({
       <Card className="crossword-vars mx-auto w-full text-left">
         <CardHeader>
           <CardTitle>Could not load crossword</CardTitle>
-          <CardDescription>{crossword.loadError ?? "Unknown error"}</CardDescription>
+          <CardDescription>
+            {crossword.loadError ?? "Unknown error"}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <Button type="button" onClick={crossword.retryLoad}>
@@ -278,8 +293,11 @@ function CrosswordPlaySessionReady({
   }, [gameState.status, gameState.puzzle, gameState.inputs, mode])
 
   const isDailyWin = gameState.status === "won" && mode === "daily"
-  const { open: resultsOpen, setOpen: setResultsOpen, canReview } =
-    useDailyPostSolveDialog(isDailyWin)
+  const {
+    open: resultsOpen,
+    setOpen: setResultsOpen,
+    canReview,
+  } = useDailyPostSolveDialog(isDailyWin)
   const rankings = usePostSolveRankings("crossword", resultsOpen)
 
   // Keep the clues panel the same height as the grid panel (scroll inside).
@@ -321,7 +339,10 @@ function CrosswordPlaySessionReady({
 
     // Check on focus — common case: user returns to tab after midnight
     const handleFocus = () => {
-      if (dailySeedRef.current !== null && isNewDay(dailySeedRef.current, Date.now())) {
+      if (
+        dailySeedRef.current !== null &&
+        isNewDay(dailySeedRef.current, Date.now())
+      ) {
         setShowRollover(true)
       }
     }
@@ -351,7 +372,7 @@ function CrosswordPlaySessionReady({
     (cell: { row: number; col: number }, dir: CrosswordDirection) => {
       return findClueAtCell(gameState.puzzle, cell, dir) !== null
     },
-    [gameState.puzzle],
+    [gameState.puzzle]
   )
 
   // Handle cell click: re-click on the active cell flips direction (D-02)
@@ -384,7 +405,7 @@ function CrosswordPlaySessionReady({
       setDirection,
       setActiveCell,
       otherDirectionHasWord,
-    ],
+    ]
   )
 
   // Handle clue click: navigate to the clue's starting cell and set direction
@@ -393,7 +414,7 @@ function CrosswordPlaySessionReady({
       setActiveCell({ row: clue.row, col: clue.col })
       setDirection(clue.direction)
     },
-    [setActiveCell, setDirection],
+    [setActiveCell, setDirection]
   )
 
   const subtitle = `${modeLabel} · ${mode === "daily" ? "Daily Puzzle" : "Random Puzzle"}`
@@ -419,7 +440,7 @@ function CrosswordPlaySessionReady({
           ) : null}
           <Button variant="outline" className="w-full" asChild>
             <PlatformLink href={crosswordLaunchPath(gridSize)}>
-            Back To Setup
+              Back To Setup
             </PlatformLink>
           </Button>
         </GamePlayFooterActions>
@@ -437,161 +458,156 @@ function CrosswordPlaySessionReady({
             />
           </div>
         )}
-        <Card
-          className="crossword-vars mx-auto overflow-visible py-0 text-left"
-          style={{ "--crossword-grid-size": gridSize, paddingBlock: SIDE_INSET } as CSSProperties}
+        <GamePlayCard
+          inset={SIDE_INSET}
+          className="crossword-vars"
+          style={{ "--crossword-grid-size": gridSize } as CSSProperties}
         >
-        <CardHeader
-          className="gap-3"
-          style={{ paddingInline: SIDE_INSET }}
-        >
-          <div className="flex items-center justify-between gap-3">
-            <CardTitle>Crossword</CardTitle>
-            <PlayClockReadout clock={gameState} />
-          </div>
-          <CardDescription className="max-w-2xl landscape:hidden">
-            Fill the grid using the across and down clues. Click a cell, then
-            type letters. Backspace clears.
-          </CardDescription>
-          <div className="flex flex-wrap items-center gap-2 py-0.5 text-sm">
-            <Badge variant="outline" className="leading-normal">
-              {gridSize}×{gridSize}
-            </Badge>
-            <Badge variant="outline" className="leading-normal">
-              {modeLabelBadge}
-            </Badge>
-            <Badge variant="outline" className="leading-normal">
-              {gameState.status === "won" ? "Solved" : "Solving"}
-            </Badge>
-          </div>
-        </CardHeader>
-        <CardContent className="px-0 pt-4 landscape:pt-3">
-          <div className="mx-auto flex w-fit max-w-full flex-col items-center gap-2">
-            <div className="flex w-full flex-col items-center landscape:flex-row landscape:items-start">
-              <div ref={gridPanelRef} className="w-fit max-w-full">
-                <GameContentPanel sideInset={SIDE_INSET} className="pb-2.5">
-                  <CrosswordGrid
-                    gridSize={gridSize}
-                    inputs={gameState.inputs}
-                    activeCell={gameState.activeCell}
-                    showErrors={IS_CROSSWORD_DEV && showErrors}
-                    blocks={blocks}
-                    onCellChange={updateInput}
-                    onCellClick={handleCellClick}
-                    gridData={gameState.puzzle.grid}
-                    direction={direction}
-                    onDirectionChange={setDirection}
-                    activeClue={activeClue}
-                    showWordSpanHighlight={showWordSpanHighlight}
-                    showCornerArrowGlyph={showCornerArrowGlyph}
-                    showDirectionBorderColor={showDirectionBorderColor}
-                    puzzle={gameState.puzzle}
-                  />
-                </GameContentPanel>
-              </div>
-
-              <div
-                className="w-full min-h-0 overflow-y-auto landscape:w-72 landscape:shrink-0"
-                style={{
-                  paddingInline: SIDE_INSET,
-                  height: cluesHeight,
-                  maxHeight: cluesHeight ?? "60vh",
-                }}
-              >
-                <CrosswordClues
-                  across={gameState.puzzle.across}
-                  down={gameState.puzzle.down}
-                  activeClue={
-                    activeClue
-                      ? {
-                          direction: activeClue.direction,
-                          number: activeClue.number,
-                        }
-                      : null
-                  }
-                  blinkActiveClue={blinkActiveClue}
-                  onClueClick={handleClueClick}
-                />
-              </div>
+          <GamePlayCardHeader>
+            <div className="flex items-center justify-between gap-3">
+              <CardTitle>Crossword</CardTitle>
+              <PlayClockReadout clock={gameState} />
             </div>
+            <CardDescription className="max-w-2xl landscape:hidden">
+              Fill the grid using the across and down clues. Click a cell, then
+              type letters. Backspace clears.
+            </CardDescription>
+            <div className="flex flex-wrap items-center gap-2 py-0.5 text-sm">
+              <Badge variant="outline" className="leading-normal">
+                {gridSize}×{gridSize}
+              </Badge>
+              <Badge variant="outline" className="leading-normal">
+                {modeLabelBadge}
+              </Badge>
+              <Badge variant="outline" className="leading-normal">
+                {gameState.status === "won" ? "Solved" : "Solving"}
+              </Badge>
+            </div>
+          </GamePlayCardHeader>
+          <GamePlayCardContent>
+            <div className="mx-auto flex w-fit max-w-full flex-col items-center gap-2">
+              <div className="flex w-full flex-col items-center landscape:flex-row landscape:items-start">
+                <div ref={gridPanelRef} className="w-fit max-w-full">
+                  <GameContentPanel sideInset={SIDE_INSET} className="pb-2.5">
+                    <CrosswordGrid
+                      gridSize={gridSize}
+                      inputs={gameState.inputs}
+                      activeCell={gameState.activeCell}
+                      showErrors={IS_CROSSWORD_DEV && showErrors}
+                      blocks={blocks}
+                      onCellChange={updateInput}
+                      onCellClick={handleCellClick}
+                      gridData={gameState.puzzle.grid}
+                      direction={direction}
+                      onDirectionChange={setDirection}
+                      activeClue={activeClue}
+                      showWordSpanHighlight={showWordSpanHighlight}
+                      showCornerArrowGlyph={showCornerArrowGlyph}
+                      showDirectionBorderColor={showDirectionBorderColor}
+                      puzzle={gameState.puzzle}
+                    />
+                  </GameContentPanel>
+                </div>
 
-            {(() => {
-              if (gameState.status === "won" && mode === "daily") {
-                return (
-                  <div className="flex w-full flex-col items-center gap-2">
+                <div
+                  className="min-h-0 w-full overflow-y-auto px-[var(--game-play-inset)] landscape:w-72 landscape:shrink-0"
+                  style={{
+                    height: cluesHeight,
+                    maxHeight: cluesHeight ?? "60vh",
+                  }}
+                >
+                  <CrosswordClues
+                    across={gameState.puzzle.across}
+                    down={gameState.puzzle.down}
+                    activeClue={
+                      activeClue
+                        ? {
+                            direction: activeClue.direction,
+                            number: activeClue.number,
+                          }
+                        : null
+                    }
+                    blinkActiveClue={blinkActiveClue}
+                    onClueClick={handleClueClick}
+                  />
+                </div>
+              </div>
+
+              {(() => {
+                if (gameState.status === "won" && mode === "daily") {
+                  return (
+                    <div className="flex w-full flex-col items-center gap-2">
+                      <p
+                        className="text-sm text-muted-foreground"
+                        role="status"
+                        aria-live="polite"
+                      >
+                        Puzzle solved. Nice work!
+                      </p>
+                      <ViewResultsLink
+                        visible={canReview}
+                        onClick={() => setResultsOpen(true)}
+                      />
+                    </div>
+                  )
+                }
+                if (gameState.status === "won") {
+                  return (
                     <p
-                      className="text-sm text-muted-foreground"
+                      className="min-h-5 w-full px-[var(--game-play-inset)] text-center text-sm text-muted-foreground"
                       role="status"
                       aria-live="polite"
                     >
                       Puzzle solved. Nice work!
                     </p>
-                    <ViewResultsLink
-                      visible={canReview}
-                      onClick={() => setResultsOpen(true)}
-                    />
-                  </div>
-                )
-              }
-              if (gameState.status === "won") {
+                  )
+                }
                 return (
                   <p
-                    className="min-h-5 w-full text-center text-sm text-muted-foreground"
-                    style={{ paddingInline: SIDE_INSET }}
+                    className="min-h-5 w-full px-[var(--game-play-inset)] text-center text-sm text-muted-foreground"
                     role="status"
                     aria-live="polite"
                   >
-                    Puzzle solved. Nice work!
+                    {`${gameState.puzzle.across.length + gameState.puzzle.down.length} clues to solve.`}
                   </p>
                 )
-              }
-              return (
-                <p
-                  className="min-h-5 w-full text-center text-sm text-muted-foreground"
-                  style={{ paddingInline: SIDE_INSET }}
-                  role="status"
-                  aria-live="polite"
-                >
-                  {`${gameState.puzzle.across.length + gameState.puzzle.down.length} clues to solve.`}
-                </p>
-              )
-            })()}
-          </div>
-        </CardContent>
-      </Card>
+              })()}
+            </div>
+          </GamePlayCardContent>
+        </GamePlayCard>
 
-      <GamePostSolveDialog
-        open={resultsOpen}
-        onOpenChange={setResultsOpen}
-        title="Nice work!"
-        description="Daily crossword complete"
-        footer={
-          <GamePostSolveActionStack>
-            {dailyShareText ? (
-              <GameShareCopyButton
-                shareText={dailyShareText}
-                className="w-full gap-2"
-              />
-            ) : null}
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full"
-              onClick={() => setResultsOpen(false)}
-            >
-              Close
-            </Button>
-          </GamePostSolveActionStack>
-        }
-      >
-        <ComparativeRankingsList rankings={rankings} />
-        {dailyShareText ? (
-          <CrosswordShareVisual
-            puzzle={gameState.puzzle}
-            inputs={gameState.inputs}
-          />
-        ) : null}
-      </GamePostSolveDialog>
+        <GamePostSolveDialog
+          open={resultsOpen}
+          onOpenChange={setResultsOpen}
+          title="Nice work!"
+          description="Daily crossword complete"
+          footer={
+            <GamePostSolveActionStack>
+              {dailyShareText ? (
+                <GameShareCopyButton
+                  shareText={dailyShareText}
+                  className="w-full gap-2"
+                />
+              ) : null}
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => setResultsOpen(false)}
+              >
+                Close
+              </Button>
+            </GamePostSolveActionStack>
+          }
+        >
+          <ComparativeRankingsList rankings={rankings} />
+          {dailyShareText ? (
+            <CrosswordShareVisual
+              puzzle={gameState.puzzle}
+              inputs={gameState.inputs}
+            />
+          ) : null}
+        </GamePostSolveDialog>
       </>
     </GamePlaySection>
   )
@@ -630,8 +646,8 @@ export class CrosswordPlaySessionErrorBoundary extends Component<
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              Could not generate a puzzle for this size. Try a different size
-              or try again.
+              Could not generate a puzzle for this size. Try a different size or
+              try again.
             </p>
             <Button
               type="button"
@@ -661,7 +677,7 @@ export function CrosswordPlayView({ game, modeLabel }: CrosswordPlayViewProps) {
   const isMounted = useSyncExternalStore(
     () => () => {},
     () => true,
-    () => false,
+    () => false
   )
 
   const handleErrorRetry = useCallback(() => {

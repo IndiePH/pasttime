@@ -1,15 +1,8 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import {
-  GameLaunchActions,
-  JsonLd,
-  SiteShell,
-} from "@/components/shared"
-import {
-  GAME_REGISTRY,
-  gamePath,
-  getGameById,
-} from "@pasttime/domain/games"
+import { JsonLd, SiteShell } from "@/components/shared"
+import { GAME_REGISTRY, gamePath, getGameById } from "@pasttime/domain/games"
+import { GameLaunchFallback } from "@/features/games/components/game-launch-fallback"
 import { GameLaunchSettings } from "@/features/games/components/game-launch-settings"
 import { GamePageShell } from "@/features/games/components/game-page-shell"
 import { GameSessionHeader } from "@/features/games/components/game-session-header"
@@ -96,7 +89,7 @@ export default async function GamePage({ params, searchParams }: PageProps) {
       <GamePageShell>
         <GameSessionHeader game={game} subtitle={game.description} />
         <GameLaunchSettings game={game} className="mt-6" />
-        <GameLaunchActions game={game} />
+        <GameLaunchFallback game={game} />
       </GamePageShell>
       <GameOverviewSection gameId={game.id} gameTitle={game.title} />
     </SiteShell>

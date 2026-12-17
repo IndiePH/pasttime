@@ -29,6 +29,11 @@ import {
 } from "@/features/games/lexicon/use-word-guess-lexicon"
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
 import { GameContentPanel } from "@/features/games/components/game-content-panel"
+import {
+  GamePlayCard,
+  GamePlayCardContent,
+  GamePlayCardHeader,
+} from "@/features/games/components/game-play-card"
 import { GamePlayFooterActions } from "@/features/games/components/game-play-footer-actions"
 import { GamePlaySection } from "@/features/games/components/game-play-section"
 import { GamePlayShell } from "@/features/games/components/game-play-shell"
@@ -49,7 +54,10 @@ import { usePostSolveRankings } from "@/features/games/hooks/use-post-solve-rank
 import { buildWordGuessShareText } from "@pasttime/domain/games/word-guess"
 import { WordGuessBoard } from "@/features/games/word-guess/components/word-guess-board"
 import { WordGuessKeyboard } from "@/features/games/word-guess/components/word-guess-keyboard"
-import { WordGuessPlayPreferencesProvider, useWordGuessPlayPreferences } from "@/features/games/word-guess/context/word-guess-play-preferences-context"
+import {
+  WordGuessPlayPreferencesProvider,
+  useWordGuessPlayPreferences,
+} from "@/features/games/word-guess/context/word-guess-play-preferences-context"
 import { useWordGuessGame } from "@/features/games/word-guess/hooks/use-word-guess-game"
 import { wordGuessSearchParams } from "@/features/games/word-guess/search-params"
 import { useStorage } from "@/infrastructure/storage"
@@ -111,7 +119,7 @@ function WordGuessPlayCard({
   const modeLabelText = formatWordGuessRoundModeLabel(roundMode)
   const attemptDisplay = Math.min(
     isPlaying ? attemptsUsed + 1 : attemptsUsed,
-    round.maxTries,
+    round.maxTries
   )
   const shakeRowIndex = isPlaying ? (invalidWordShake?.rowIndex ?? null) : null
   const shakeTrigger = invalidWordShake?.trigger ?? 0
@@ -122,13 +130,16 @@ function WordGuessPlayCard({
   const { definition: answerDefinition, loading: definitionLoading } =
     useWordDefinition(round.answer, roundComplete)
 
-  const { open: resultsOpen, setOpen: setResultsOpen, canReview } =
-    useDailyPostSolveDialog(isDailyComplete)
+  const {
+    open: resultsOpen,
+    setOpen: setResultsOpen,
+    canReview,
+  } = useDailyPostSolveDialog(isDailyComplete)
 
   const rankings = usePostSolveRankings(
     "word-guess",
     undefined,
-    round.status === "won" ? round.guesses.length : undefined,
+    round.status === "won" ? round.guesses.length : undefined
   )
 
   const shareText =
@@ -146,99 +157,90 @@ function WordGuessPlayCard({
 
   return (
     <>
-      <Card
-        className="word-guess-vars mx-auto overflow-visible py-0 text-left"
-        style={{ paddingBlock: SIDE_INSET }}
-      >
-      <CardHeader
-        className="gap-3 landscape:flex-row landscape:items-start landscape:justify-between landscape:space-y-0"
-        style={{ paddingInline: SIDE_INSET }}
-      >
-        <div className="space-y-1.5">
-          <CardTitle>Game board</CardTitle>
-          <CardDescription className="max-w-2xl landscape:hidden">
-            Guess the hidden word in six tries. Tap a tile to edit one letter.
-            Enter submits and Backspace deletes.
-          </CardDescription>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 py-0.5 text-sm landscape:justify-end">
-          <Badge variant="outline" className="leading-normal">
-            Attempt {attemptDisplay} / {round.maxTries}
-          </Badge>
-          <Badge variant="outline" className="leading-normal">
-            {modeLabelText}
-          </Badge>
-          <Badge variant="outline" className="leading-normal">
-            {formatWordLengthLabel(wordLength)}
-          </Badge>
-          {hardMode && (
-            <Badge variant="default" className="leading-normal">
-              Hard Mode
-            </Badge>
-          )}
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4 px-0 pt-4 landscape:space-y-3 landscape:pt-3">
-        <GameContentPanel sideInset={SIDE_INSET}>
-          <div className="flex justify-center">
-            <WordGuessBoard
-              rows={boardRows}
-              shakeRowIndex={shakeRowIndex}
-              shakeTrigger={shakeTrigger}
-              flipRowIndex={effectiveFlipRowIndex}
-              flipTrigger={flipTrigger}
-              activeRowIndex={isPlaying ? attemptsUsed : null}
-              selectedColumn={selectedColumn}
-              onSelectColumn={isPlaying ? selectColumn : undefined}
-            />
+      <GamePlayCard inset={SIDE_INSET} className="word-guess-vars">
+        <GamePlayCardHeader className="landscape:flex-row landscape:items-start landscape:justify-between landscape:space-y-0">
+          <div className="space-y-1.5">
+            <CardTitle>Game board</CardTitle>
+            <CardDescription className="max-w-2xl landscape:hidden">
+              Guess the hidden word in six tries. Tap a tile to edit one letter.
+              Enter submits and Backspace deletes.
+            </CardDescription>
           </div>
-        </GameContentPanel>
-
-        <div
-          className="flex flex-col items-center gap-2"
-          style={{ paddingInline: SIDE_INSET }}
-        >
-          <p
-            className="min-h-5 w-full text-center text-sm text-muted-foreground"
-            role="status"
-            aria-live="polite"
-          >
-            {feedback ?? "\u00A0"}
-          </p>
-
-          {round.status === "lost" ? (
-            <p className="text-center text-sm text-muted-foreground">
-              Out of tries.
-            </p>
-          ) : null}
-
-          {roundMode !== "daily" && roundComplete ? (
-            <div className="w-full max-w-sm pt-1">
-              <WordDefinitionBlock
-                word={round.answer}
-                definition={answerDefinition}
-                loading={definitionLoading}
+          <div className="flex flex-wrap items-center gap-2 py-0.5 text-sm landscape:justify-end">
+            <Badge variant="outline" className="leading-normal">
+              Attempt {attemptDisplay} / {round.maxTries}
+            </Badge>
+            <Badge variant="outline" className="leading-normal">
+              {modeLabelText}
+            </Badge>
+            <Badge variant="outline" className="leading-normal">
+              {formatWordLengthLabel(wordLength)}
+            </Badge>
+            {hardMode && (
+              <Badge variant="default" className="leading-normal">
+                Hard Mode
+              </Badge>
+            )}
+          </div>
+        </GamePlayCardHeader>
+        <GamePlayCardContent className="space-y-4 landscape:space-y-3">
+          <GameContentPanel sideInset={SIDE_INSET}>
+            <div className="flex justify-center">
+              <WordGuessBoard
+                rows={boardRows}
+                shakeRowIndex={shakeRowIndex}
+                shakeTrigger={shakeTrigger}
+                flipRowIndex={effectiveFlipRowIndex}
+                flipTrigger={flipTrigger}
+                activeRowIndex={isPlaying ? attemptsUsed : null}
+                selectedColumn={selectedColumn}
+                onSelectColumn={isPlaying ? selectColumn : undefined}
               />
             </div>
-          ) : null}
+          </GameContentPanel>
 
-          <ViewResultsLink
-            visible={canReview}
-            onClick={() => setResultsOpen(true)}
-          />
-        </div>
+          <div className="flex flex-col items-center gap-2 px-[var(--game-play-inset)]">
+            <p
+              className="min-h-5 w-full text-center text-sm text-muted-foreground"
+              role="status"
+              aria-live="polite"
+            >
+              {feedback ?? "\u00A0"}
+            </p>
 
-        <div style={{ paddingInline: SIDE_INSET }}>
-          <WordGuessKeyboard
-            keyStates={keyboardStates}
-            disabled={!isPlaying}
-            onLetter={addLetter}
-            onEnter={submitGuess}
-            onBackspace={removeLetter}
-          />
-        </div>
-      </CardContent>
-    </Card>
+            {round.status === "lost" ? (
+              <p className="text-center text-sm text-muted-foreground">
+                Out of tries.
+              </p>
+            ) : null}
+
+            {roundMode !== "daily" && roundComplete ? (
+              <div className="w-full max-w-sm pt-1">
+                <WordDefinitionBlock
+                  word={round.answer}
+                  definition={answerDefinition}
+                  loading={definitionLoading}
+                />
+              </div>
+            ) : null}
+
+            <ViewResultsLink
+              visible={canReview}
+              onClick={() => setResultsOpen(true)}
+            />
+          </div>
+
+          <div className="px-[var(--game-play-inset)]">
+            <WordGuessKeyboard
+              keyStates={keyboardStates}
+              disabled={!isPlaying}
+              onLetter={addLetter}
+              onEnter={submitGuess}
+              onBackspace={removeLetter}
+            />
+          </div>
+        </GamePlayCardContent>
+      </GamePlayCard>
 
       <GamePostSolveDialog
         open={resultsOpen}
@@ -287,7 +289,10 @@ function WordGuessPlaySession({
   game: GameDefinition
   modeLabel: string
 }) {
-  const [hardModeParam] = useQueryState("hardMode", wordGuessSearchParams.hardMode)
+  const [hardModeParam] = useQueryState(
+    "hardMode",
+    wordGuessSearchParams.hardMode
+  )
   const appliedHardMode: boolean = hardModeParam ?? false
   const lexicon = useWordGuessLexicon(wordLength)
 
@@ -368,7 +373,13 @@ function WordGuessPlaySessionReady({
             </Button>
           )}
           <Button variant="outline" className="w-full" asChild>
-            <PlatformLink href={wordGuessLaunchPath(wordLength, roundMode, appliedHardMode ? true : undefined)}>
+            <PlatformLink
+              href={wordGuessLaunchPath(
+                wordLength,
+                roundMode,
+                appliedHardMode ? true : undefined
+              )}
+            >
               Back To Setup
             </PlatformLink>
           </Button>
@@ -386,10 +397,7 @@ function WordGuessPlaySessionReady({
 }
 
 export function WordGuessPlayView({ game, modeLabel }: WordGuessPlayViewProps) {
-  const [lettersParam] = useQueryState(
-    "letters",
-    wordGuessSearchParams.letters,
-  )
+  const [lettersParam] = useQueryState("letters", wordGuessSearchParams.letters)
   const [modeParam] = useQueryState("mode", wordGuessSearchParams.mode)
   const wordLength = Number(lettersParam) as WordGuessLength
   const roundMode = modeParam as WordGuessRoundMode
@@ -397,7 +405,7 @@ export function WordGuessPlayView({ game, modeLabel }: WordGuessPlayViewProps) {
   const isMounted = React.useSyncExternalStore(
     () => () => {},
     () => true,
-    () => false,
+    () => false
   )
   const storage = useStorage()
 

@@ -38,10 +38,7 @@ function formatAccuracy(accuracy: number): string {
 
 export function TypeRushPlayView({ game, modeLabel }: TypeRushPlayViewProps) {
   const [modeParam] = useQueryState("mode", typeRushSearchParams.mode)
-  const [contentParam] = useQueryState(
-    "content",
-    typeRushSearchParams.content
-  )
+  const [contentParam] = useQueryState("content", typeRushSearchParams.content)
   const [freshParam] = useQueryState("fresh", typeRushSearchParams.fresh)
   const mode = modeParam as TypeRushRoundMode
   const contentType = contentParam as TypeRushContentType
@@ -102,8 +99,7 @@ export function TypeRushPlayView({ game, modeLabel }: TypeRushPlayViewProps) {
   const isPlaying = round.status === "playing"
 
   return (
-    <>
-      <GamePlayShell game={game}>
+    <GamePlayShell game={game}>
       <GameSessionHeader
         game={game}
         subtitle={`${modeLabel} · ${formatTypeRushRoundModeLabel(mode)} · ${formatTypeRushContentTypeLabel(contentType)}`}
@@ -114,7 +110,7 @@ export function TypeRushPlayView({ game, modeLabel }: TypeRushPlayViewProps) {
         <CardHeader className="gap-3">
           <div className="flex items-center justify-between gap-3">
             <CardTitle>Type Rush</CardTitle>
-            <span className="font-mono text-sm tabular-nums text-muted-foreground">
+            <span className="font-mono text-sm text-muted-foreground tabular-nums">
               {formatPlayElapsed(metrics.elapsedMs)}
             </span>
           </div>
@@ -204,6 +200,5 @@ export function TypeRushPlayView({ game, modeLabel }: TypeRushPlayViewProps) {
         </Button>
       </GamePlayFooterActions>
     </GamePlayShell>
-    </>
   )
 }

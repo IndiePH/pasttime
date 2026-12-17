@@ -1,7 +1,6 @@
 export { FeedbackWidget } from "./feedback-widget"
 export { Footer } from "./footer"
 export { GameCard, type GameCardSize } from "./game-card"
-export { GameLaunchActions } from "./game-launch-actions"
 export { Header } from "./header"
 export { JsonLd } from "./json-ld"
 export { ModeToggle } from "./mode-toggle"

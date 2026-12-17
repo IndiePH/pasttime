@@ -28,6 +28,11 @@ import {
 
 import { GameBoardLoading } from "@/features/games/components/game-board-loading"
 import { GameContentPanel } from "@/features/games/components/game-content-panel"
+import {
+  GamePlayCard,
+  GamePlayCardContent,
+  GamePlayCardHeader,
+} from "@/features/games/components/game-play-card"
 import { GamePlayFooterActions } from "@/features/games/components/game-play-footer-actions"
 import { GamePlaySection } from "@/features/games/components/game-play-section"
 import { GamePlayShell } from "@/features/games/components/game-play-shell"
@@ -115,8 +120,11 @@ export function SudokuPlaySessionReady({
   const isDailyWin = isWon && mode === "daily"
   const cells: SudokuCell[] = state.cells
 
-  const { open: resultsOpen, setOpen: setResultsOpen, canReview } =
-    useDailyPostSolveDialog(isDailyWin)
+  const {
+    open: resultsOpen,
+    setOpen: setResultsOpen,
+    canReview,
+  } = useDailyPostSolveDialog(isDailyWin)
   const rankings = usePostSolveRankings("sudoku", resultsOpen)
   const shareText = isDailyWin
     ? buildSudokuShareText({
@@ -160,14 +168,8 @@ export function SudokuPlaySessionReady({
         </GamePlayFooterActions>
       }
     >
-      <Card
-        className="sudoku-vars mx-auto overflow-visible py-0 text-left"
-        style={{ paddingBlock: SIDE_INSET }}
-      >
-        <CardHeader
-          className="gap-3"
-          style={{ paddingInline: SIDE_INSET }}
-        >
+      <GamePlayCard inset={SIDE_INSET} className="sudoku-vars">
+        <GamePlayCardHeader>
           <div className="flex items-center justify-between gap-3">
             <CardTitle>Sudoku</CardTitle>
             <PlayClockReadout clock={state} />
@@ -187,8 +189,8 @@ export function SudokuPlaySessionReady({
               {isWon ? "Solved" : "Solving"}
             </Badge>
           </div>
-        </CardHeader>
-        <CardContent className="space-y-4 px-0 pt-4 landscape:space-y-3 landscape:pt-3">
+        </GamePlayCardHeader>
+        <GamePlayCardContent className="space-y-4 landscape:space-y-3">
           <GameContentPanel sideInset={SIDE_INSET}>
             <SudokuGrid
               cells={cells}
@@ -201,7 +203,7 @@ export function SudokuPlaySessionReady({
             />
           </GameContentPanel>
 
-          <div style={{ paddingInline: SIDE_INSET }}>
+          <div className="px-[var(--game-play-inset)]">
             <SudokuNumberPad
               disabled={!isPlaying}
               candidateMode={state.candidateMode}
@@ -215,14 +217,14 @@ export function SudokuPlaySessionReady({
 
           {isWon ? (
             <div
-              className="flex w-full flex-col items-center gap-3"
-              style={{ paddingInline: SIDE_INSET }}
+              className="flex w-full flex-col items-center gap-3 px-[var(--game-play-inset)]"
               role="status"
               aria-live="polite"
             >
               <p className="text-center text-sm text-muted-foreground">
-                Solved in <strong>{formatSudokuElapsed(state.elapsedMs)}</strong>.
-                Nice work!
+                Solved in{" "}
+                <strong>{formatSudokuElapsed(state.elapsedMs)}</strong>. Nice
+                work!
               </p>
               {mode === "daily" ? (
                 <ViewResultsLink
@@ -242,8 +244,7 @@ export function SudokuPlaySessionReady({
             </div>
           ) : (
             <p
-              className="min-h-5 w-full text-center text-sm text-muted-foreground"
-              style={{ paddingInline: SIDE_INSET }}
+              className="min-h-5 w-full px-[var(--game-play-inset)] text-center text-sm text-muted-foreground"
               role="status"
               aria-live="polite"
             >
@@ -252,8 +253,8 @@ export function SudokuPlaySessionReady({
                 : "\u00A0"}
             </p>
           )}
-        </CardContent>
-      </Card>
+        </GamePlayCardContent>
+      </GamePlayCard>
 
       <GamePostSolveDialog
         open={resultsOpen}
@@ -341,7 +342,7 @@ function SudokuPlaySession({
 export function SudokuPlayView({ game, modeLabel }: SudokuPlayViewProps) {
   const [difficultyParam] = useQueryState(
     "difficulty",
-    sudokuSearchParams.difficulty,
+    sudokuSearchParams.difficulty
   )
   const [modeParam] = useQueryState("mode", sudokuSearchParams.mode)
 
@@ -351,7 +352,7 @@ export function SudokuPlayView({ game, modeLabel }: SudokuPlayViewProps) {
   const isMounted = React.useSyncExternalStore(
     () => () => {},
     () => true,
-    () => false,
+    () => false
   )
 
   if (!isMounted) {

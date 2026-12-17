@@ -1,10 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  PlatformLink,
-  usePlatformRouter,
-} from "@/platform/navigation"
+import { PlatformLink, usePlatformRouter } from "@/platform/navigation"
 
 import { Button } from "@/components/ui/button"
 import type { GameDefinition } from "@pasttime/domain/games"
@@ -17,7 +14,7 @@ import {
 import { GameHowToPlay } from "@/features/games/components/game-how-to-play"
 import { JoinRoomPanel } from "@/features/games/components/join-room-panel"
 
-export function GameLaunchActions({ game }: { game: GameDefinition }) {
+export function GameLaunchFallback({ game }: { game: GameDefinition }) {
   const router = usePlatformRouter()
   const [showJoinPanel, setShowJoinPanel] = React.useState(false)
 
@@ -54,7 +51,9 @@ export function GameLaunchActions({ game }: { game: GameDefinition }) {
             ) : (
               <>
                 <Button type="button" className="w-full" asChild>
-                  <PlatformLink href={gamePlayPath(game.id)}>Play Solo</PlatformLink>
+                  <PlatformLink href={gamePlayPath(game.id)}>
+                    Play Solo
+                  </PlatformLink>
                 </Button>
                 <Button
                   type="button"
