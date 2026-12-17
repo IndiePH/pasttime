@@ -157,7 +157,7 @@ function WordGuessPlayCard({
 
   return (
     <>
-      <GamePlayCard inset={SIDE_INSET} className="word-guess-vars">
+      <GamePlayCard inset={SIDE_INSET}>
         <GamePlayCardHeader className="landscape:flex-row landscape:items-start landscape:justify-between landscape:space-y-0">
           <div className="space-y-1.5">
             <CardTitle>Game board</CardTitle>
@@ -302,7 +302,7 @@ function WordGuessPlaySession({
 
   if (lexicon.status === "error") {
     return (
-      <Card className="word-guess-vars mx-auto w-full text-left">
+      <Card className="mx-auto w-full text-left">
         <CardHeader>
           <CardTitle>Could not load dictionary</CardTitle>
           <CardDescription>{lexicon.error}</CardDescription>

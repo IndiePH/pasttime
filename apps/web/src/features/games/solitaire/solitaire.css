@@ -1,0 +1,23 @@
+.klondike-scale,
+.klondike-vars,
+.klondike-board {
+  --game-card-w: clamp(2.75rem, 4.5vw, 4.25rem);
+  --game-card-gap: calc(var(--game-card-w) * 0.12);
+  --game-stack-step: calc(var(--game-card-w) * 0.32);
+  --klondike-board-w: calc(7 * var(--game-card-w) + 6 * var(--game-card-gap));
+  --klondike-panel-w: calc(
+    var(--klondike-board-w) + var(--game-card-w) * 0.35 * 2
+  );
+}
+
+.klondike-vars {
+  width: min(var(--klondike-panel-w), calc(100vw - 1.5rem));
+}
+
+@media (orientation: landscape) and (min-height: 320px) {
+  .klondike-scale,
+  .klondike-vars,
+  .klondike-board {
+    --game-card-w: clamp(3rem, 5.25vw, 5.5rem);
+  }
+}

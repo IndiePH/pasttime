@@ -2,6 +2,11 @@
 @source "../../../../packages/domain";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../features/games/word-guess/word-guess.css";
+@import "../features/games/reversi/reversi.css";
+@import "../features/games/solitaire/solitaire.css";
+@import "../features/games/crossword/crossword.css";
+@import "../features/games/sudoku/sudoku.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -283,95 +288,6 @@
     }
 }
 
-@keyframes word-guess-row-shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20% {
-    transform: translateX(-8px);
-  }
-  40% {
-    transform: translateX(8px);
-  }
-  60% {
-    transform: translateX(-6px);
-  }
-  80% {
-    transform: translateX(6px);
-  }
-}
-
-.word-guess-row-shake {
-  animation: word-guess-row-shake 320ms ease-in-out;
-}
-
-/* ── Word Guess tile flip animation ────────────────────────────── */
-
-@keyframes word-guess-tile-flip {
-  0% {
-    transform: perspective(400px) rotateX(0deg);
-  }
-  50% {
-    transform: perspective(400px) rotateX(-90deg);
-  }
-  100% {
-    transform: perspective(400px) rotateX(0deg);
-  }
-}
-
-.word-guess-tile-flip {
-  animation: word-guess-tile-flip 400ms ease-in-out;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-}
-
-/* Stagger animation delay for tile columns */
-.word-guess-tile-flip-delay-0 { animation-delay: 0ms; }
-.word-guess-tile-flip-delay-1 { animation-delay: 80ms; }
-.word-guess-tile-flip-delay-2 { animation-delay: 160ms; }
-.word-guess-tile-flip-delay-3 { animation-delay: 240ms; }
-.word-guess-tile-flip-delay-4 { animation-delay: 320ms; }
-.word-guess-tile-flip-delay-5 { animation-delay: 400ms; }
-.word-guess-tile-flip-delay-6 { animation-delay: 480ms; }
-.word-guess-tile-flip-delay-7 { animation-delay: 560ms; }
-.word-guess-tile-flip-delay-8 { animation-delay: 640ms; }
-.word-guess-tile-flip-delay-9 { animation-delay: 720ms; }
-
-@media (prefers-reduced-motion: reduce) {
-  .word-guess-tile-flip {
-    animation: none;
-  }
-}
-
-@keyframes reversi-disc-place {
-  0% {
-    transform: scale(0.2);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes reversi-disc-flip {
-  0% {
-    transform: perspective(120px) rotateY(0deg);
-    background-color: var(--reversi-from);
-  }
-  49% {
-    transform: perspective(120px) rotateY(90deg);
-    background-color: var(--reversi-from);
-  }
-  51% {
-    transform: perspective(120px) rotateY(90deg);
-    background-color: var(--reversi-to);
-  }
-  100% {
-    transform: perspective(120px) rotateY(180deg);
-    background-color: var(--reversi-to);
-  }
-}
-
 /* Board play pages: hug measured content, grow vertically when taller. */
 .game-play-board {
   box-sizing: border-box;
@@ -379,88 +295,6 @@
   max-width: 100%;
   min-height: calc(100dvh - 12.5rem);
   height: auto;
-}
-
-.klondike-scale,
-.klondike-vars,
-.klondike-board {
-  --game-card-w: clamp(2.75rem, 4.5vw, 4.25rem);
-  --game-card-gap: calc(var(--game-card-w) * 0.12);
-  --game-stack-step: calc(var(--game-card-w) * 0.32);
-  --klondike-board-w: calc(7 * var(--game-card-w) + 6 * var(--game-card-gap));
-  --klondike-panel-w: calc(
-    var(--klondike-board-w) + var(--game-card-w) * 0.35 * 2
-  );
-}
-
-.klondike-vars {
-  width: min(var(--klondike-panel-w), calc(100vw - 1.5rem));
-}
-
-/* ── Word Guess board sizing ───────────────────────────────────────── */
-
-.word-guess-vars {
-  /* No specific sizing needed, inherits from board layout */
-}
-
-/* ── Crossword board sizing ────────────────────────────────────────── */
-
-/*
- * Cell size is grid-size aware so a board of any size (5–15) fits the
- * viewport. The preferred value is the smaller of a generous viewport-
- * scaled growth term and the per-cell share of the available width, then
- * capped (max) for readability and floored (min) for tap targets.
- * `--crossword-grid-size` is set inline per puzzle (default 15).
- */
-.crossword-vars {
-  --crossword-grid-size: 15;
-  --crossword-cell-w: clamp(
-    1.3rem,
-    min(6vw, calc((100vw - 3.5rem) / var(--crossword-grid-size))),
-    2.75rem
-  );
-}
-
-.crossword-grid {
-  width: fit-content;
-}
-
-.crossword-cell {
-  width: var(--crossword-cell-w);
-  height: var(--crossword-cell-w);
-}
-
-@media (orientation: landscape) and (min-height: 320px) {
-  .crossword-vars {
-    /* reserve the clues column + gutters so board + clues sit side-by-side */
-    --crossword-cell-w: clamp(
-      1.6rem,
-      min(4.2vw, calc((100vw - 22rem) / var(--crossword-grid-size))),
-      3.25rem
-    );
-  }
-}
-
-/* ── Sudoku board sizing ──────────────────────────────────────────── */
-
-/* Fixed 9×9 grid — cell size only needs to scale with viewport width. */
-.sudoku-vars {
-  --sudoku-cell-w: clamp(1.85rem, 8vw, 2.75rem);
-}
-
-.sudoku-grid {
-  width: fit-content;
-}
-
-.sudoku-cell {
-  width: var(--sudoku-cell-w);
-  height: var(--sudoku-cell-w);
-}
-
-@media (orientation: landscape) and (min-height: 320px) {
-  .sudoku-vars {
-    --sudoku-cell-w: clamp(2rem, 4.5vw, 3rem);
-  }
 }
 
 /* ── Landscape board overrides (shared) ──────────────────────────── */
@@ -479,11 +313,5 @@
     min-height: calc(100dvh - 8.75rem);
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
-  }
-
-  .klondike-scale,
-  .klondike-vars,
-  .klondike-board {
-    --game-card-w: clamp(3rem, 5.25vw, 5.5rem);
   }
 }
