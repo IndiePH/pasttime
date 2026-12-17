@@ -47,8 +47,8 @@ import {
   buildGameShareUrl,
   GameShareCopyButton,
 } from "@/features/games/components/game-share-copy-button"
-import { WordDefinitionBlock } from "@/features/games/components/word-definition-block"
-import { WordGuessShareVisual } from "@/features/games/components/word-guess-share-visual"
+import { WordDefinitionBlock } from "@/features/games/word-guess/components/word-definition-block"
+import { WordGuessShareVisual } from "@/features/games/word-guess/components/word-guess-share-visual"
 import { useDailyPostSolveDialog } from "@/features/games/hooks/use-daily-post-solve-dialog"
 import { usePostSolveRankings } from "@/features/games/hooks/use-post-solve-rankings"
 import { buildWordGuessShareText } from "@pasttime/domain/games/word-guess"

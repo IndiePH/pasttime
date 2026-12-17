@@ -60,7 +60,7 @@ import {
   ViewResultsLink,
 } from "@/features/games/components/game-post-solve-dialog"
 import { ComparativeRankingsList } from "@/features/games/components/comparative-rankings-list"
-import { CrosswordShareVisual } from "@/features/games/components/crossword-share-visual"
+import { CrosswordShareVisual } from "@/features/games/crossword/components/crossword-share-visual"
 import {
   buildGameShareUrl,
   GameShareCopyButton,

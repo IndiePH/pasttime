@@ -23,7 +23,7 @@ export function CrosswordShareVisual({
     >
       <div className="inline-flex min-w-min flex-col items-center gap-px text-[0.25rem] leading-none sm:text-[0.3125rem]">
         {lines.map((line, index) => (
-          <p key={index} className="whitespace-nowrap text-center">
+          <p key={index} className="text-center whitespace-nowrap">
             {line}
           </p>
         ))}
