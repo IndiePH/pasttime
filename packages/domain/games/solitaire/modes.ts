@@ -18,7 +18,7 @@ export function isSolitaireMode(value: string): value is SolitaireMode {
 }
 
 export function parseSolitaireMode(
-  raw: string | null | undefined,
+  raw: string | null | undefined
 ): SolitaireMode {
   if (raw && isSolitaireMode(raw)) {
     return raw
@@ -51,7 +51,8 @@ export const SOLITAIRE_MODE_INFO: Record<SolitaireMode, SolitaireModeInfo> = {
   },
   freecell: {
     label: "FreeCell",
-    tagline: "All cards face up. Use four free cells to win.",
+    tagline:
+      "All cards face up. Use four free cells to build four foundations.",
   },
 }
 

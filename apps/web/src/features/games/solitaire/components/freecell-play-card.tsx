@@ -32,7 +32,7 @@ export function FreeCellPlayCard({ session }: FreeCellPlayCardProps) {
         </div>
         <CardDescription className="max-w-2xl landscape:hidden">
           All cards are face up. Build four suited foundations from ace to king
-          and use the four free cells. Tap a card, then tap a valid destination.
+          using the four free cells. Tap a card, then tap a valid destination.
           Double-tap to send a card to a foundation.
         </CardDescription>
         <div className="flex flex-wrap items-center gap-2 py-0.5 text-sm">

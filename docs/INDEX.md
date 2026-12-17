@@ -208,7 +208,7 @@ for what a game *is*.
 | `games/solitaire/round.ts` | Daily and random round values |
 | `games/solitaire/card.ts` | Shared solitaire card type and color helpers |
 | `games/solitaire/deck.ts` | Shared deck creation and seeded shuffle |
-| `games/solitaire/share.ts` | Klondike and FreeCell daily share text. No card identities. |
+| `games/solitaire/share.ts` | Daily share text for Klondike and FreeCell. No card identities. |
 | `games/solitaire/klondike/types.ts` | Game types |
 | `games/solitaire/klondike/deal.ts` | Deal layout |
 | `games/solitaire/klondike/daily.ts` | UTC daily seed and storage keys for Draw 1 and Draw 3 |

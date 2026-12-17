@@ -45,9 +45,9 @@ cells and eight tableau columns instead of the Klondike stock/waste row.
 
 - Deal: 52 cards face up. Columns 1–4 hold 7 cards; columns 5–8 hold 6 cards.
 - Tableau builds down by alternating color. Any card can start an empty column.
+- Free cells hold one card each.
 - Foundations build up by suit from ace to king. The top card of a foundation
-  can move back to a tableau column or an empty free cell. Free cells hold one
-  card each.
+  can move back to a tableau column or an empty free cell.
 - Sequence capacity is `(empty free cells + 1) × 2^(empty columns)`. An empty
   destination column is not counted as extra workspace.
 - Daily seed: `hashSeed(getDailySeed(date) + 401)`, separate from Klondike

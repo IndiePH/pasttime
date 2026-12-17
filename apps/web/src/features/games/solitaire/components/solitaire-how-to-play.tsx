@@ -171,21 +171,19 @@ function FreeCellRules() {
   return (
     <div className="space-y-3 text-sm">
       <p className="text-muted-foreground">
-        All cards are face up from the start. Use four free cells to temporarily
-        hold cards as you build the four foundations.
+        All cards are face up. Use the four free cells to hold cards while you
+        build the four foundations.
       </p>
 
       <section>
         <h3 className="font-medium">How a turn works</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-muted-foreground">
           <li>
-            Tap a card to select it, then tap a valid destination (tableau, free
-            cell, or foundation) to move it.
+            Tap a card to select it, then tap a valid destination to move it.
           </li>
-          <li>Free cells can each hold one card as a temporary workspace.</li>
           <li>
-            Build tableau columns in descending order with alternating colors
-            (like Klondike).
+            You can also drag a card directly to its destination. Double-tap a
+            card to auto-move it to a foundation.
           </li>
         </ol>
       </section>
@@ -194,16 +192,21 @@ function FreeCellRules() {
         <h3 className="font-medium">Rules</h3>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-muted-foreground">
           <li>
-            You can move multiple cards at once from a tableau column, as long
-            as you have enough free cells and empty tableau slots.
+            <strong>Tableau:</strong> Build columns down, alternating red and
+            black suits. Any card can start an empty column.
           </li>
           <li>
-            Each free cell holds at most one card. A card in a free cell can be
-            moved to a tableau column or a foundation.
+            <strong>Free cells:</strong> Each free cell holds one card. A card
+            in a free cell can move to a tableau column or a foundation.
           </li>
           <li>
-            Foundations build up from Ace to King by suit. The top card of a
-            foundation can move back to a tableau column or an empty free cell.
+            <strong>Foundations:</strong> Build up from Ace to King by suit. The
+            top card of a foundation can move back to a tableau column or an
+            empty free cell.
+          </li>
+          <li>
+            <strong>Moving stacks:</strong> You can move a sequence of cards at
+            once if you have enough free cells and empty tableau columns.
           </li>
           <li>Nearly every deal is winnable with good strategy.</li>
         </ul>
