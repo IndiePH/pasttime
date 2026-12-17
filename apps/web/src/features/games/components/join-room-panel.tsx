@@ -71,7 +71,7 @@ export function JoinRoomPanel({
         spellCheck={false}
         value={code}
         onChange={handleCodeChange}
-        placeholder="ABC123"
+        placeholder="ABC234"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? "room-code-error" : undefined}
         className="mt-3 w-full rounded-lg border border-border bg-background/80 px-3 py-2.5 text-center font-mono text-lg tracking-[0.3em] uppercase placeholder:tracking-normal placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"

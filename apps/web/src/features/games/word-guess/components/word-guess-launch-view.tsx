@@ -69,7 +69,8 @@ export function WordGuessLaunchView({ game }: WordGuessLaunchViewProps) {
           }
           statsHref="/games/word-guess/stats"
           onCreateRoom={handleCreateRoom}
-          onJoinRoom={() => {}}
+          showJoinRoom
+          roomHrefForCode={(code) => wordGuessRoomPath(code, wordLength, mode)}
         />
       </GamePageShell>
       <GameOverviewSection gameId={game.id} gameTitle={game.title} />

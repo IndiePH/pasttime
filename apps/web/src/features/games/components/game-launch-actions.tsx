@@ -26,8 +26,10 @@ interface GameLaunchActionsProps {
   statsHref?: string
   /** Multiplayer: create room handler. */
   onCreateRoom?: () => void
-  /** Multiplayer: join room handler. */
-  onJoinRoom?: () => void
+  /** Multiplayer: show the Join Room flow. */
+  showJoinRoom?: boolean
+  /** Multiplayer: override the room URL (e.g. preserve game settings). */
+  roomHrefForCode?: (code: string) => string
 }
 
 export function GameLaunchActions({
@@ -38,7 +40,8 @@ export function GameLaunchActions({
   secondaryAction,
   statsHref,
   onCreateRoom,
-  onJoinRoom,
+  showJoinRoom,
+  roomHrefForCode,
 }: GameLaunchActionsProps) {
   const [showJoinPanel, setShowJoinPanel] = React.useState(false)
 
@@ -51,28 +54,13 @@ export function GameLaunchActions({
     return "Play"
   }, [playLabelProp, dailyCompleted])
 
-  // Room handlers with internal panel state
-  const handleCreateRoom = React.useCallback(() => {
-    onCreateRoom?.()
-  }, [onCreateRoom])
-
-  const handleJoinRoom = React.useCallback(() => {
-    setShowJoinPanel(true)
-    onJoinRoom?.()
-  }, [onJoinRoom])
-
-  const handleJoinCancel = React.useCallback(() => {
-    setShowJoinPanel(false)
-  }, [])
-
-  // Render join room panel when active
   if (showJoinPanel) {
     return (
       <>
         <JoinRoomPanel
           gameId={game.id}
-          roomHrefForCode={() => ""}
-          onCancel={handleJoinCancel}
+          roomHrefForCode={roomHrefForCode}
+          onCancel={() => setShowJoinPanel(false)}
         />
         <Button variant="outline" className="mt-6 w-60 self-center" asChild>
           <PlatformLink href="/">Back To Catalog</PlatformLink>
@@ -106,17 +94,17 @@ export function GameLaunchActions({
               type="button"
               variant="secondary"
               className="w-full"
-              onClick={handleCreateRoom}
+              onClick={onCreateRoom}
             >
               Create Room
             </Button>
           ) : null}
-          {onJoinRoom ? (
+          {showJoinRoom ? (
             <Button
               type="button"
               variant="outline"
               className="w-full"
-              onClick={handleJoinRoom}
+              onClick={() => setShowJoinPanel(true)}
             >
               Join Room
             </Button>
